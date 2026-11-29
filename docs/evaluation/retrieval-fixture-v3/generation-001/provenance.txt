@@ -1,0 +1,1 @@
+Generation 001. Fresh Codex CLI session using the ChatGPT subscription. Sole user prompt: docs/retrieval-fixture-author.md at 76e14f3a333c0b9f327bdf2d842973f1cd5eda8d.
