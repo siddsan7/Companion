@@ -39,15 +39,19 @@ const costOf = (model, usage) => {
 
 // Cumulative across every run on this PC, so repeated runs cannot together pass the cap.
 class SpendLedger {
-  constructor({ cap, file = ledgerFile }) { Object.assign(this, { cap, file }); }
+  constructor({ cap, file = ledgerFile }) {
+    if (!Number.isFinite(cap) || cap <= 0) throw Error(`Spend cap must be a positive number of dollars, got ${cap}.`);
+    Object.assign(this, { cap, file });
+  }
   total() {
     let text = '';
     try { text = fs.readFileSync(this.file, 'utf8'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
     return text.split('\n').filter(Boolean).reduce((sum, line) => sum + JSON.parse(line).costUsd, 0);
   }
-  // Refuses a call whose worst case (full input estimate plus max_tokens of output) could pass the cap.
-  reserve(model, text) {
-    const price = prices[model], worst = ([...text].length / 2 * price.input + maxTokens * price.output) / 1e6;
+  // Refuses a call whose worst case (system text and input at two characters per token,
+  // plus the full output allowance) could pass the cap. Calls run one at a time.
+  reserve(model, text, outputTokens = maxTokens) {
+    const price = prices[model], worst = (([...systemText].length + [...text].length) / 2 * price.input + outputTokens * price.output) / 1e6;
     const spent = this.total();
     if (spent + worst > this.cap) throw Error(`Spend cap reached: $${spent.toFixed(4)} spent, a worst-case call costs $${worst.toFixed(4)}, cap $${this.cap}. Remaining candidates stay unsent.`);
   }
@@ -58,14 +62,17 @@ class SpendLedger {
 }
 
 // Returns judge(text) -> { reply, model, settings, usage, costUsd, elapsedMs, stopReason, requestId }.
-// One call per package, no automatic rerolls (D56-I04). The SDK's own retries cover
-// transport errors and rate limits only; they never resample a completed reply.
+// One call per package, no automatic rerolls (D56-I04).
+// The key goes only to the first-party API host, whatever ANTHROPIC_BASE_URL says, and
+// requests are not retried, so a lost response can never be billed twice unrecorded.
+function createClient() {
+  const Anthropic = require('@anthropic-ai/sdk').default;
+  return new Anthropic({ apiKey: readKey(), baseURL: 'https://api.anthropic.com', maxRetries: 0 });
+}
+
 function createJudge({ model, effort, ledger, client }) {
   if (!prices[model]) throw Error(`No price recorded for ${model}; add it before spending.`);
-  if (!client) {
-    const Anthropic = require('@anthropic-ai/sdk').default;
-    client = new Anthropic({ apiKey: readKey() });
-  }
+  client ||= createClient();
   const settings = { effort, maxTokens, thinking: 'adaptive (model default)', fallbacks: 'none: a fallback would change the model under test' };
   return async function judge(text) {
     ledger.reserve(model, text);
@@ -82,4 +89,4 @@ function createJudge({ model, effort, ledger, client }) {
   };
 }
 
-module.exports = { createJudge, SpendLedger, readKey, prices, costOf, systemText, maxTokens, keyFile, ledgerFile };
+module.exports = { createJudge, createClient, SpendLedger, readKey, prices, costOf, systemText, maxTokens, keyFile, ledgerFile };

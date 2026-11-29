@@ -43,6 +43,30 @@ test('gate measured alone: a judge answering from the labels scores 1.000 and se
   // A repeat near miss carries the earlier outcome for its condition in the package.
   const repeat = calls.find(call => call.kind === 'near-miss:repeat');
   expect(repeat.text).toMatch(/## Earlier outcomes for this condition\n- .*: meets\./);
+  // After an edit, outcomes on the earlier condition version are not carried over (as in
+  // production, which scopes history to the condition version).
+  const v2 = require('./fixtures/revisit-replay/fixture-v2.json');
+  const edited = await labelledGate(v2, async () => ({ reply: JSON.stringify({ outcome: 'does not meet', reason: 'Test.', quote: '' }) }));
+  const f5 = edited.calls.find(call => call.step === 'F5');
+  expect(f5.conditionVersion).toBe(2);
+  expect(f5.text).toContain('## Earlier outcomes for this condition\nNone.');
+});
+
+test('a proposed run with a failed relay request is recorded as failed, not scored', async () => {
+  test.setTimeout(120000);
+  const { runCell } = require('../scripts/revisit-gate-eval.cjs');
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'companion-spend-')), 'spend.jsonl');
+  const subset = { ...fixture, timelines: fixture.timelines.filter(timeline => ['B-decoder', 'N1-unrelated', 'N2-no-conditions'].includes(timeline.id)) };
+  const calls = [];
+  // A cap below one worst-case Haiku call makes every relay request fail inside the app.
+  await expect(runCell({ cell: 'proposed', fixture: subset, model: 'claude-haiku-5-5', effort: 'low', ledger: new SpendLedger({ cap: 0.000001, file }), calls, client: {} })).rejects.toThrow(/gate request\(s\) failed; first: Spend cap reached/);
+  expect(calls.length).toBeGreaterThan(0);
+  expect(new SpendLedger({ cap: 1, file }).total()).toBe(0);
+});
+
+test('spend ledger rejects a missing or malformed cap', () => {
+  expect(() => new SpendLedger({ cap: Number('abc') })).toThrow(/positive number/);
+  expect(() => new SpendLedger({ cap: 0 })).toThrow(/positive number/);
 });
 
 test('gate measured alone: unparseable replies are attributed as invalid, not as wrong judgments', async () => {

@@ -29,11 +29,14 @@ async function labelledGate(fixture, judge, { onCall } = {}) {
         const [decisionRef, conditionRef] = ref.split('/'), draft = drafts.get(decisionRef);
         const condition = draft.conditions.find(item => item.ref === conditionRef);
         const passages = [{ start: 1, end: 1, text: step.text }];
+        // Earlier outcomes are scoped to this condition version, as in production
+        // (app/revisit.js conditionId), so a judgment on an edited trigger is not carried over.
+        const historyKey = `${ref}@${versions.get(ref)}`;
         const text = buildPackage({
           decision: { title: draft.title, choice: draft.choice, reasons: draft.reasons || [] },
           condition: { label: condition.label, trigger: condition.trigger, action: condition.action },
           candidate: { evidence: { title: `${step.evidence}.md`, provenance: 'Authored fixture capture (synthetic).' }, passages },
-          history: history.get(ref) || []
+          history: history.get(historyKey) || []
         });
         const response = await judge(text);
         let parsed = null, parseError = null;
@@ -41,7 +44,7 @@ async function labelledGate(fixture, judge, { onCall } = {}) {
         const call = { timeline: timeline.id, step: step.id, condition: ref, conditionVersion: versions.get(ref), evidence: step.evidence, kind: step.kind, text, ...response, parsed, parseError };
         calls.push(call); onCall?.(call);
         if (!parsed) continue;
-        history.set(ref, [...(history.get(ref) || []), { at: step.at, outcome: parsed.outcome, passage: step.text }]);
+        history.set(historyKey, [...(history.get(historyKey) || []), { at: step.at, outcome: parsed.outcome, passage: step.text }]);
         if (parsed.outcome === 'meets') notices.push({ decision: decisionRef, condition: conditionRef, conditionVersion: versions.get(ref), evidence: step.evidence });
       }
       steps.push(notices);

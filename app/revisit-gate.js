@@ -82,7 +82,7 @@ class ControlledGate {
     // evaluation script answers with a hosted-model reply. The app never holds a key.
     if (fixture.relay !== undefined) {
       if (typeof fixture.relay !== 'string' || !/^http:\/\/127\.0\.0\.1:\d{1,5}\/gate$/.test(fixture.relay)) throw Error('Gate relay must be a loopback /gate URL.');
-      const response = await fetch(fixture.relay, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, mode }) });
+      const response = await fetch(fixture.relay, { method: 'POST', redirect: 'error', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, mode }) });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) throw Error(`Gate request failed: ${body.error || response.status}`);
       return { reply: body.reply, model: body.model, usage: body.usage ?? null, evidence: 'api-relay-evaluation-not-production' };

@@ -46,19 +46,24 @@ async function startRelay(judge, calls) {
 
 const summary = score => ({ setF1: score.setF1, precision: score.precision, recall: score.recall, tp: score.tp, fp: score.fp, fn: score.fn, repeats: score.repeats, falseTriggerRate: score.falseTriggerRate, updateHitRate: score.updateHitRate, byKind: score.byKind, errors: score.errors.map(error => ({ timeline: error.timeline, step: error.step, type: error.type, kind: error.kind ?? null })) });
 
-async function runCell({ cell, fixture, model, effort, ledger }) {
-  const judge = createJudge({ model, effort, ledger });
+// Records every call in the caller's array as it happens, so a failed run keeps them.
+async function runCell({ cell, fixture, model, effort, ledger, calls, client }) {
+  const judge = createJudge({ model, effort, ledger, client });
   if (cell === 'labelled') {
-    const { raised, calls } = await labelledGate(fixture, judge, { onCall: call => process.stdout.write(call.parseError ? 'x' : call.parsed.outcome === 'meets' ? 'M' : '.') });
+    const { raised } = await labelledGate(fixture, judge, { onCall: call => { calls.push(call); process.stdout.write(call.parseError ? 'x' : call.parsed.outcome === 'meets' ? 'M' : '.'); } });
     const score = replay.score(fixture, raised, { attribute: { falseAlarm: 'gate false alarm', miss: labelledMissAttribution(calls) } });
-    return { score, calls, raised };
+    return { score, raised };
   }
-  const calls = [], relay = await startRelay(async text => { const result = await judge(text); process.stdout.write('g'); return result; }, calls);
+  const relay = await startRelay(async text => { const result = await judge(text); process.stdout.write('g'); return result; }, calls);
   try {
     const { _electron: electron } = require('@playwright/test');
     const runs = await runReplay(fixture, { electron, gate: { chatReady: true, workerIsolation: true, relay: relay.url }, automatic: true, statusTimeoutMs: 15 * 60 * 1000 });
+    // The app absorbs a failed gate request and leaves the candidate pending, so a run
+    // with any failed request is incomplete and must not be scored as passed.
+    const failed = calls.filter(call => call.error);
+    if (failed.length) throw Error(`${failed.length} gate request(s) failed; first: ${failed[0].error}`);
     const score = cells(fixture, runs, { gateRan: true }).proposed.score;
-    return { score, calls, runs };
+    return { score, runs };
   } finally { await relay.close(); }
 }
 
@@ -80,14 +85,15 @@ async function run(args) {
     process.stdout.write(`${model} ${cell} fixture-v${fixture.version} repeat ${repeat}: `);
     const started = new Date().toISOString(), spentBefore = ledger.total();
     let result, failure = null;
-    try { result = await runCell({ cell, fixture, model, effort, ledger }); }
+    const calls = [];
+    try { result = await runCell({ cell, fixture, model, effort, ledger, calls }); }
     catch (error) { failure = error.message; }
     const record = {
-      fixture: fixturePath, fixtureVersion: fixture.version, sha256: replay.fixtureHash(fixture), cell, model, effort, repeat, commit, dirty, started, finished: new Date().toISOString(),
+      harness, fixture: fixturePath, fixtureVersion: fixture.version, sha256: replay.fixtureHash(fixture), cell, model, effort, repeat, commit, dirty, started, finished: new Date().toISOString(),
       status: failure ? 'failed' : 'passed', failure,
       // From the spend ledger, so calls made before a failure are still counted.
       score: result && summary(result.score), costUsd: ledger.total() - spentBefore,
-      calls: result?.calls ?? [],
+      calls,
       ...(result?.runs && { runs: result.runs }), ...(result?.raised && { raised: result.raised })
     };
     const file = `${outDir}/v${fixture.version}-${cell}-${model}-r${repeat}-${started.replace(/[:.]/g, '')}.json`;
@@ -101,41 +107,48 @@ async function run(args) {
 const pct = value => value === null || value === undefined ? 'n/a' : `${(value * 100).toFixed(1)}%`;
 const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
 const sd = values => { if (values.length < 2) return null; const m = mean(values); return Math.sqrt(values.reduce((s, v) => s + (v - m) ** 2, 0) / (values.length - 1)); };
+// Harness 1 labelled runs passed earlier outcomes from every version of an edited condition;
+// production scopes them to the condition version. Those runs are kept but not scored.
+const harness = 2;
+const superseded = record => record.cell === 'labelled' && !(record.harness >= 2);
 const cellNames = { labelled: 'Labelled evidence, gate decides (gate measured alone)', proposed: 'Retrieved evidence, gate decides (proposed system)' };
 
 async function report() {
   const files = (await fs.readdir(path.join(repo, outDir))).filter(name => name.endsWith('.json')).sort();
-  const records = [];
-  for (const name of files) records.push({ file: `${outDir}/${name}`, ...JSON.parse(await fs.readFile(path.join(repo, outDir, name), 'utf8')) });
+  const all = [];
+  for (const name of files) all.push({ file: `${outDir}/${name}`, ...JSON.parse(await fs.readFile(path.join(repo, outDir, name), 'utf8')) });
+  const records = all.filter(record => !superseded(record)), old = all.filter(superseded);
   const groups = new Map();
   for (const record of records) {
-    const key = `${record.fixture}|${record.cell}|${record.model}|${record.effort}`;
+    const key = `${record.fixture}|${record.sha256}|${record.cell}|${record.model}|${record.effort}`;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(record);
   }
   const fixtures = [...new Set(records.map(record => `${record.fixture}|${record.sha256}`))];
-  const total = records.reduce((sum, record) => sum + (record.costUsd || 0), 0);
+  const total = all.reduce((sum, record) => sum + (record.costUsd || 0), 0);
   const generationDir = path.join(repo, outDir, 'fixture-generation');
   const generations = [];
   for (const name of (await fs.readdir(generationDir).catch(() => [])).filter(name => name.endsWith('.json')).sort()) generations.push(JSON.parse(await fs.readFile(path.join(generationDir, name), 'utf8')));
   const generationCost = generations.reduce((sum, item) => sum + item.costUsd, 0);
   const lines = [];
   for (const fixtureKey of fixtures) {
-    const [fixturePath, sha] = fixtureKey.split('|');
+    const [fixturePath, sha] = fixtureKey.split('|'), inFixture = ([key]) => key.startsWith(`${fixtureKey}|`);
     lines.push(`### \`${fixturePath}\``, '', `sha256 \`${sha}\``, '');
-    lines.push('| Cell | Model (effort) | Runs | Set-F1 mean (sd) | Set-F1 min–max | Precision mean | Recall mean | Mean TP / FP / FN | Invalid replies | Mean latency per call | Cost |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
-    for (const [key, group] of [...groups].filter(([key]) => key.startsWith(`${fixturePath}|`)).sort()) {
-      const [, cell, model, effort] = key.split('|'), passed = group.filter(record => record.status === 'passed');
+    lines.push('| Cell | Model (effort) | Runs | Set-F1 mean (sd) | Set-F1 min–max | Precision mean | Recall mean | Mean TP / FP / FN | Update hit rate mean | Invalid replies | Mean latency per call | Cost |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+    for (const [key, group] of [...groups].filter(inFixture).sort()) {
+      const [, , cell, model, effort] = key.split('|'), passed = group.filter(record => record.status === 'passed');
       const f1 = passed.map(record => record.score.setF1), calls = passed.flatMap(record => record.calls.filter(call => call.elapsedMs));
-      const invalid = passed.reduce((sum, record) => sum + record.score.errors.filter(error => error.type === 'invalid gate reply').length, 0);
+      // Every unparseable reply, due or not; the proposed system's parse happens inside the app.
+      const invalid = cell === 'labelled' ? passed.reduce((sum, record) => sum + record.calls.filter(call => call.parseError).length, 0) : 'not counted';
       const failed = group.length - passed.length;
-      if (!passed.length) { lines.push(`| ${cellNames[cell]} | ${model} (${effort}) | 0 passed, ${failed} failed | | | | | | | | |`); continue; }
+      if (!passed.length) { lines.push(`| ${cellNames[cell]} | ${model} (${effort}) | 0 passed, ${failed} failed | | | | | | | | | |`); continue; }
+      const hit = passed.map(r => r.score.updateHitRate).filter(value => value !== null);
       const deviation = sd(f1);
-      lines.push(`| ${cellNames[cell]} | ${model} (${effort}) | ${passed.length}${failed ? ` (+${failed} failed)` : ''} | ${mean(f1).toFixed(3)}${deviation === null ? '' : ` (${deviation.toFixed(3)})`} | ${Math.min(...f1).toFixed(3)}–${Math.max(...f1).toFixed(3)} | ${pct(mean(passed.map(r => r.score.precision ?? 0)))} | ${pct(mean(passed.map(r => r.score.recall ?? 0)))} | ${['tp', 'fp', 'fn'].map(k => mean(passed.map(r => r.score[k])).toFixed(1)).join(' / ')} | ${invalid} | ${calls.length ? `${(mean(calls.map(c => c.elapsedMs)) / 1000).toFixed(1)} s` : 'n/a'} | $${group.reduce((s, r) => s + (r.costUsd || 0), 0).toFixed(4)} |`);
+      lines.push(`| ${cellNames[cell]} | ${model} (${effort}) | ${passed.length}${failed ? ` (+${failed} failed)` : ''} | ${mean(f1).toFixed(3)}${deviation === null ? '' : ` (${deviation.toFixed(3)})`} | ${Math.min(...f1).toFixed(3)}–${Math.max(...f1).toFixed(3)} | ${pct(mean(passed.map(r => r.score.precision ?? 0)))} | ${pct(mean(passed.map(r => r.score.recall ?? 0)))} | ${['tp', 'fp', 'fn'].map(k => mean(passed.map(r => r.score[k])).toFixed(1)).join(' / ')} | ${hit.length ? pct(mean(hit)) : 'n/a'} | ${invalid} | ${calls.length ? `${(mean(calls.map(c => c.elapsedMs)) / 1000).toFixed(1)} s` : 'n/a'} | $${group.reduce((s, r) => s + (r.costUsd || 0), 0).toFixed(4)} |`);
     }
     lines.push('', '#### Error attribution, summed over runs', '', '| Cell | Model | Error label | Count |', '| --- | --- | --- | --- |');
-    for (const [key, group] of [...groups].filter(([key]) => key.startsWith(`${fixturePath}|`)).sort()) {
-      const [, cell, model] = key.split('|'), counts = {};
+    for (const [key, group] of [...groups].filter(inFixture).sort()) {
+      const [, , cell, model] = key.split('|'), counts = {};
       for (const record of group.filter(r => r.status === 'passed')) for (const error of record.score.errors) { const label = `${error.type}${error.kind ? ` (${error.kind})` : ''}`; counts[label] = (counts[label] || 0) + 1; }
       for (const [label, count] of Object.entries(counts).sort()) lines.push(`| ${cell} | ${model} | ${label} | ${count} |`);
     }
@@ -173,7 +186,7 @@ Read from the raw replies of the runs above; counts are over 5 runs per model, c
 
 Not changed in response: the gate prompt, retrieval and fixtures are untouched, because tuning against frozen fixtures is out of scope. A clarified repeat rule or a JSON-only reply format would need a new fixture version to be measured fairly.
 
-${failures.length ? `## Failed runs\n\n${failures.map(record => `- \`${record.file}\`: ${record.failure}`).join('\n')}\n` : ''}
+${old.length ? `## Superseded runs\n\n${old.length} earlier "gate measured alone" runs are kept in \`${outDir}/\` but not scored above. Their packages carried earlier outcomes from every version of an edited condition, while production scopes earlier outcomes to the current condition version. An independent review found the difference; the cell was rerun with version-scoped history. Their cost is included in the spend total.\n\n` : ''}${failures.length ? `## Failed runs\n\n${failures.map(record => `- \`${record.file}\`: ${record.failure}`).join('\n')}\n` : ''}
 ## Raw outputs
 
 Each run's packages, replies, parse results, usage, latency and scores are in \`${outDir}/\`. Source commit and whether the app or scripts had uncommitted changes are recorded per run.
@@ -194,4 +207,4 @@ async function main() {
   await report();
 }
 if (require.main === module) main().catch(error => { console.error(error.message); process.exit(1); });
-module.exports = { startRelay, report };
+module.exports = { startRelay, report, runCell };
