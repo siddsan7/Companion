@@ -145,7 +145,7 @@ function score(fixture, raised, { attribute } = {}) {
         if (item.entry.updated) updatedDue++;
         if (item.matched) continue;
         totals.fn++; bump(item.entry.kind, 'fn');
-        errors.push({ timeline: timeline.id, step: step.id, type: attribute?.miss ? attribute.miss(item.entry, t) : 'miss', kind: item.entry.kind, due: item.entry });
+        errors.push({ timeline: timeline.id, step: step.id, type: attribute?.miss ? attribute.miss(item.entry, t, s) : 'miss', kind: item.entry.kind, due: item.entry });
       }
     });
     if (timeline.negative && fired) negativeFired++;
@@ -179,4 +179,62 @@ function documentSearch(notes, evidenceText) {
   return [...hits.values()];
 }
 
-module.exports = { validateFixture, fixtureHash, labelSteps, perfectAnswers, labelledMatch, score, documentSearch, triggerKinds, nearMissKinds, key };
+// Stage records (retrieval plan 4.1). A run records every candidate's state at the end
+// of each step (candidateStates), so a due pair is judged by what had happened by the
+// step in which it became due, not by its state at the end of the timeline.
+const sameTarget = (candidate, entry) => candidate.decision === entry.decision && candidate.condition === entry.condition &&
+  candidate.conditionVersion === entry.conditionVersion && candidate.evidence === entry.evidence;
+// The furthest stage one candidate reached, as recorded by the runner.
+function candidateStage(candidate) {
+  if (candidate.outcome) return `gate: ${candidate.outcome}`;
+  if (candidate.status === 'duplicate') return 'duplicate, not sent';
+  if (candidate.status === 'withdrawn') return 'withdrawn';
+  if (candidate.invalidReplies) return 'sent, invalid reply';
+  if (candidate.attempts) return 'sent, no reply';
+  return 'not sent';
+}
+function stageTrace(fixture, runs) {
+  if (!runs.every(run => run.records.every(record => Array.isArray(record.candidateStates)))) return null;
+  const rows = [];
+  fixture.timelines.forEach((timeline, t) => labelSteps(timeline).forEach(({ step, added }, s) => {
+    // A same-step deletion is recorded separately (atCapture); judge the stage before it.
+    const record = runs[t].records[s], states = record.atCapture?.candidateStates || record.candidateStates;
+    for (const entry of added) {
+      if (entry.evidence.startsWith('clock:')) continue;
+      const candidate = states.find(item => sameTarget(item, entry));
+      const notice = [...record.notices, ...(record.atCapture?.notices || [])].some(item => key(item) === key(entry));
+      rows.push({ timeline: timeline.id, step: step.id, kind: entry.kind, due: entry, stage: candidate ? candidateStage(candidate) : 'no candidate', notice });
+    }
+  }));
+  return rows;
+}
+// Candidate volume per evidence event and per evidence-condition pair. A pair is one
+// active evidence condition considered for one evidence event. "For the gate" leaves out
+// candidates already marked duplicate or withdrawn in the step that created them, as the
+// retrieval-stage score does, except that a capture deleted in the same step counts as it
+// stood before the deletion: with the gate open, it is sent before it is deleted. Such a
+// candidate is off target when the step's labels do not say its evidence meets its
+// condition: the gate must reject it.
+const evidenceClass = (timeline, step) => timeline.negative ? 'negative timeline' : step.kind.startsWith('trigger:') ? 'true trigger' : step.kind.startsWith('near-miss:') ? 'near miss' : 'unrelated';
+const volumeFields = ['events', 'pairs', 'created', 'forGate', 'offTarget'];
+function retrievalVolume(fixture, runs) {
+  const classes = {}, perEvent = [];
+  let wrongCondition = 0;
+  fixture.timelines.forEach((timeline, t) => timeline.steps.forEach((step, s) => {
+    if (step.type !== 'evidence') return;
+    const record = runs[t].records[s], name = evidenceClass(timeline, step);
+    const pairs = record.events.filter(event => event.evidence === step.evidence).reduce((sum, event) => sum + event.considered, 0);
+    const created = record.candidates.filter(candidate => candidate.evidence === step.evidence);
+    const statusBeforeRemoval = candidate => record.atCapture?.candidateStates.find(item => sameTarget(item, candidate))?.status ?? candidate.status;
+    const forGate = created.filter(candidate => !['duplicate', 'withdrawn'].includes(statusBeforeRemoval(candidate)));
+    const offTarget = forGate.filter(candidate => !(step.meets || []).includes(`${candidate.decision}/${candidate.condition}`)).length;
+    if (name === 'true trigger') wrongCondition += offTarget;
+    const row = classes[name] ||= Object.fromEntries(volumeFields.map(field => [field, 0]));
+    row.events++; row.pairs += pairs; row.created += created.length; row.forGate += forGate.length; row.offTarget += offTarget;
+    perEvent.push(forGate.length);
+  }));
+  const total = Object.fromEntries(volumeFields.map(field => [field, Object.values(classes).reduce((sum, row) => sum + row[field], 0)]));
+  return { classes, total, wrongCondition, maxPerEvent: perEvent.length ? Math.max(...perEvent) : 0 };
+}
+
+module.exports = { validateFixture, fixtureHash, labelSteps, perfectAnswers, labelledMatch, score, documentSearch, triggerKinds, nearMissKinds, key, candidateStage, stageTrace, retrievalVolume };
