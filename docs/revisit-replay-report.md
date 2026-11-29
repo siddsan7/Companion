@@ -10,12 +10,12 @@ Every number below is **on these authored fixtures only**. The fixture is small,
 | --- | --- |
 | Fixture | `tests/fixtures/revisit-replay/fixture-v1.json`, version 1, sha256 `213f829b2186c63324af0f40d75e3260efc7dec1fe52550c8f7a9a7351418a54` |
 | Fixture content | 12 true triggers, 12 near misses, 2 negative timelines, 8 timelines |
-| Source commit | `2f82a386b6fce4af36a703718ae8547fba9b3096` |
+| Source commit | `0c7713e47367902ac3f5879a4ea84168b4966686` |
 | Model and settings | none: no model was called in this run |
 | Gate | closed: production chat readiness has not passed (D46-I10) |
 | Perfect-answer audit (D51-I04) | Set-F1 1.000 (12 / 0 / 0) |
-| Raw outputs | `docs/evaluation/revisit-replay/fixture-v1-2f82a386b6fc.json` |
-| Generated | 2026-11-21T10:01:09.772Z |
+| Raw outputs | `docs/evaluation/revisit-replay/fixture-v1-0c7713e47367.json` |
+| Generated | 2026-11-29T04:03:04.236Z |
 
 ## D53 comparison
 
@@ -65,6 +65,28 @@ The proposed system's retrieval stage ran for real in this replay. A candidate i
 | candidate on a near miss | 4 |
 | retrieval miss | 4 |
 | stale-state error | 2 |
+
+### Proposed system: retrieval volume (model-free)
+
+A pair is one active evidence condition considered for one capture. "For the gate" leaves out candidates already marked duplicate or withdrawn in the step that created them; a capture deleted in the same step counts as it stood before the deletion, because an open gate is sent it first. This is why near-miss candidates here can exceed the retrieval-stage false positives above, which leave deleted captures out. A candidate for the gate is **off target** when the labels do not say its capture meets its condition; the gate must reject it, and each one would cost a model request.
+
+| Evidence | Events | Pairs considered | Candidates created | For the gate | Off target | For the gate per pair |
+| --- | --- | --- | --- | --- | --- | --- |
+| true trigger | 8 | 8 | 4 | 4 | 0 | 0.500 |
+| near miss | 12 | 10 | 10 | 8 | 8 | 0.800 |
+| negative timeline | 5 | 3 | 0 | 0 | 0 | 0.000 |
+| **all** | 25 | 21 | 14 | 12 | 8 | 0.571 |
+
+Most candidates for the gate from one capture: 1. Off-target candidates for a different condition on a true-trigger capture: 0.
+
+### Proposed system: stage reached at the due step
+
+Each due evidence notice, judged by what had happened by the end of the step in which it became due. A capture deleted in the same step is judged as it stood before the deletion.
+
+| Kind | Stage reached by the end of the due step | Notice raised in that step | Count |
+| --- | --- | --- | --- |
+| trigger:cue | not sent | no | 4 |
+| trigger:paraphrase | no candidate | no | 4 |
 
 ### Proposed system: time-based notices (model-free)
 
