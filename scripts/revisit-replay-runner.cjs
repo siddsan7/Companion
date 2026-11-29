@@ -75,7 +75,7 @@ async function runTimeline(timeline, { electron, gate = null, automatic = false,
       await clock(step.at);
       const before = await readState(), noticeIds = new Set((before?.notices || []).map(n => n.id)), candidateIds = new Set((before?.candidates || []).map(c => c.id));
       const eventIds = new Set((before?.events || []).map(e => e.id));
-      let baseline = [], atCapture = null;
+      let baseline = [], atCapture = null, ledgerAtCapture = null;
       if (step.type === 'decision' || step.type === 'edit-condition' || step.type === 'withdraw') {
         if (step.type === 'decision') drafts.set(step.decision, structuredClone(step.draft));
         const draft = drafts.get(step.decision);
@@ -86,6 +86,20 @@ async function runTimeline(timeline, { electron, gate = null, automatic = false,
         for (const condition of draft.conditions) conditionRefs.set(latest.conditions.find(item => item.label === condition.label).id, condition.ref);
       }
       if (step.type === 'evidence') {
+        // Retrieval plan step 2: the ledger the matcher sees at this capture, read before
+        // the capture is saved, so evaluation-only arms can score the same conditions
+        // offline. Fixture labels are kept next to the system IDs.
+        ledgerAtCapture = (await view()).decisions.map(decision => ({
+          id: decision.id, blocked: decision.blocked,
+          latest: {
+            ref: decisionRefs.get(decision.id), decision_id: decision.latest.decision_id, version: decision.latest.version, state: decision.latest.state,
+            choice: decision.latest.choice, reasons: decision.latest.reasons,
+            conditions: decision.latest.conditions.map(condition => ({
+              ref: conditionRefs.get(condition.id), id: condition.id, version: condition.version, state: condition.state, kind: condition.kind,
+              label: condition.label, trigger: condition.trigger, cue_terms: condition.cue_terms
+            }))
+          }
+        }));
         await page.getByLabel('Thought or link').fill(step.text);
         await page.getByRole('button', { name: 'Save capture', exact: true }).click();
         await waitStatus('Capture saved.'); await clearStatus();
@@ -126,7 +140,7 @@ async function runTimeline(timeline, { electron, gate = null, automatic = false,
         evidence: evidenceRefs.get(`${candidate.evidence.key}#${candidate.evidence.digest}`), status: candidate.status, reasons: candidate.reasons
       }));
       const events = (after?.events || []).filter(event => !eventIds.has(event.id)).map(event => ({ evidence: evidenceKeys.get(event.evidence.key), outcome: event.outcome, considered: event.considered }));
-      records.push({ step: step.id, type: step.type, notices, candidates, events, baseline, candidateStates: candidateStates(after), ...(atCapture ? { atCapture } : {}) });
+      records.push({ step: step.id, type: step.type, notices, candidates, events, baseline, candidateStates: candidateStates(after), ...(atCapture ? { atCapture } : {}), ...(ledgerAtCapture ? { ledgerAtCapture } : {}) });
     }
     // Candidate status can change after the step that created it (gate replies, removal).
     const final = await readState();

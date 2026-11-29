@@ -5,3 +5,4 @@ test-results/
 playwright-report/
 *.log
 app/native/.build/
+.retrieval-cache/
