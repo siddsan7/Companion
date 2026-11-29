@@ -5,7 +5,19 @@ Two candidate-retrieval methods from step 2 of the [retrieval plan](../../docs/r
 - **Arm C** (`lexical.cjs`): BM25-style ranking of each active evidence condition (trigger, label, decision choice and reasons) against a capture, with word rarity from the frozen list in `data/` and a fixed length normalisation.
 - **Arm E** (`embedding.cjs`): cosine similarity between the condition trigger and each paragraph or sentence of a capture, from the `sentence-transformers/all-MiniLM-L6-v2` model run locally by `onnxruntime-web` (WebAssembly, one thread). No network at match time.
 
-Both arms keep every candidate of the current matcher and only add candidates (top *k* above a floor or τ, ties by condition ID). Settings live in `config.json`; they are development settings until step 3 freezes them.
+Both arms keep every candidate of the current matcher. Each adds up to *k* pairs at or above its score threshold. Ties break by condition ID. The development sweep reads `config.json`. The held-out comparison reads [freeze.json](freeze.json), which pins both methods, the decision table and the notice-stage policy.
+
+## Frozen comparison
+
+The commit that first adds `freeze.json` fixes the scoring rules. The later commit that adds the accepted fixture must descend from it. Inspect that order with `git log --reverse --oneline -- scripts/retrieval-arms/freeze.json tests/fixtures/revisit-replay/fixture-v3.json`.
+
+In step 4, give a fresh author session the [author prompt](../../docs/retrieval-fixture-author.md). Follow the [acceptance rules](../../docs/retrieval-fixture-acceptance.md) before scoring. In step 5, use the committed fixture, its approved hash and a new output directory:
+
+```powershell
+node scripts/retrieval-arms/score-comparison.cjs <fixture.json> <approved-sha256> <new-output-directory>
+```
+
+The retrieval choice is provisional until the separate notice comparison is complete. Its spend cap requires approval after the retrieval run.
 
 ## Running
 

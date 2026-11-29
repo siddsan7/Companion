@@ -173,3 +173,30 @@ test('D55 determinism: controlled replies attribute a gate miss and a retrieval 
   const second = await runReplay(subset, { electron, gate, automatic: true });
   expect(renderReport(subset, second, { ...meta, gateRan: true })).toBe(renderReport(subset, first, { ...meta, gateRan: true }));
 });
+
+test('Comparison quotas count due pairs once and reject a trigger with missing labels', () => {
+  const { validateCoverage } = require('../scripts/retrieval-arms/validate-comparison.cjs');
+  const cases = structuredClone(require('./fixtures/revisit-replay/development/retrieval-dev-cases.json'));
+  const timeline = cases.timelines[0];
+  const capture = timeline.steps.find(step => step.kind === 'trigger:paraphrase');
+  const condition = timeline.steps[1].draft.conditions[0];
+  const secondDue = { decision: timeline.steps[1].decision, condition: condition.ref, conditionVersion: 1, evidence: capture.evidence };
+  capture.due.push(secondDue);
+  expect(() => replay.validateFixture(cases)).toThrow(/6 triggers, 5 near misses/);
+  capture.due.pop();
+  capture.meets = [];
+  for (const step of timeline.steps) step.due = step.due.filter(pair => pair.evidence !== capture.evidence);
+  expect(replay.validateFixture(cases).triggers).toBe(4);
+  expect(replay.score(cases, cases.timelines.map(replay.perfectAnswers)).setF1).toBe(1);
+  expect(() => validateCoverage(cases)).toThrow(/trigger kind must agree with newly due pairs/);
+  expect(() => validateCoverage(cases)).toThrow(/found 2/);
+});
+
+test('Comparison acceptance uses production cue matching and checks negative timeline exposure', () => {
+  const { validateCoverage } = require('../scripts/retrieval-arms/validate-comparison.cjs');
+  expect(() => validateCoverage(fixture)).toThrow(/N2-no-conditions: no capture with an active evidence condition/);
+  const cases = structuredClone(require('./fixtures/revisit-replay/development/retrieval-dev-cases.json'));
+  const capture = cases.timelines[0].steps.find(step => step.kind === 'trigger:paraphrase');
+  capture.text += ' ARTWORK/CACHE';
+  expect(() => validateCoverage(cases)).toThrow(/paraphrase contains a cue/);
+});

@@ -42,7 +42,7 @@ Rule 2 (set after reading rule 1's result; these are the proposed settings): the
 | E sentences τ=0.35 k=1 | v2 | 4 / 4 | 6 / 6 | 19 / 19 | 4 (4) | 11 / 0 / 0 / 0 | 0 (5) | 26 | 0.808 | 1 | 0 |
 | E sentences τ=0.35 k=1 | dev | 3 / 3 | 2 / 2 | 4 / 4 | 5 (5) | 4 / 0 / 0 / 0 | 2 (2) | 36 | 0.250 | 2 | 2 |
 
-Most v1 + v2 paraphrase triggers any arm E setting retrieves, ignoring volume: 8 of 8. Arm E scoring time for the whole sweep: 6 s.
+Most v1 + v2 paraphrase triggers any arm E setting retrieves, ignoring volume: 8 of 8.
 
 ## Arm C, every setting
 

@@ -1,0 +1,102 @@
+{
+  "scope": "Retrieval comparison on these authored fixtures. The control is the current cue-term and link matcher. Each arm is the control plus one local method.",
+  "codeCommit": "1d90f3763369edf848cf7db5b0253dd0fbf8a78b",
+  "code": {
+    "control": "app/revisit-match.js and app/revisit.js",
+    "C": "scripts/retrieval-arms/lexical.cjs",
+    "E": "scripts/retrieval-arms/embedding.cjs",
+    "shared": "scripts/retrieval-arms/common.cjs and evaluate.cjs",
+    "dependencies": "package-lock.json at codeCommit"
+  },
+  "lexical": {
+    "arm": "C",
+    "wordList": {
+      "file": "data/en_50k.txt",
+      "sha256": "5351ff405b1126ef555791dd4d9798a48e3e9a501a9fc481a9da957752cfb458",
+      "source": "https://github.com/hermitdave/FrequencyWords, commit 525f9b560de45753a5ea01069454e72e9aa541c6, content/2018/en/en_50k.txt",
+      "licence": "CC-BY-SA-4.0 (word data); see README.md"
+    },
+    "fold": "none",
+    "ignoreNumbers": true,
+    "k1": 1.2,
+    "b": 0.75,
+    "averageLength": 40,
+    "floor": 20,
+    "k": 1
+  },
+  "embedding": {
+    "arm": "E",
+    "model": {
+      "name": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "licence": "Apache-2.0",
+      "dir": ".retrieval-cache/models/all-MiniLM-L6-v2",
+      "files": {
+        "model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    },
+    "runtime": "onnxruntime-web 1.31.1 (WebAssembly, one thread)",
+    "maxTokens": 256,
+    "sentences": true,
+    "tau": 0.35,
+    "k": 1
+  },
+  "selection": {
+    "scope": "Score active evidence conditions on the latest active, unblocked decision version. Keep every control candidate. Exclude pairs already found by the control before ranking.",
+    "units": "C scores each paragraph against the trigger, label, choice and reasons. E scores each paragraph and each sentence of multi-sentence paragraphs against the trigger alone.",
+    "tieBreak": "Keep the first highest-scoring passage in source order, paragraph before its sentences. Include scores equal to the floor or tau. Sort by descending score, then ascending condition ID in JavaScript string order. Keep the first k per capture and record the rest.",
+    "duplicate": "Within a timeline, count an added candidate as a duplicate if the same condition version already has a candidate for the same normalized capture text. Use the same recorded control replay, including condition IDs, for both arms."
+  },
+  "sendPolicy": {
+    "automaticOptInBeforeFirstCapture": true,
+    "separateNewMethodOptInBeforeFirstCapture": true,
+    "capPerAutomaticCheck": 10,
+    "maxPackageCodePoints": 32000,
+    "queue": "Use app/revisit.js at codeCommit. Among eligible pending candidates, order by createdAt, evidence.key, condition ID with @version, then candidate ID, all ascending with localeCompare. Use the same shared cap and queue for every method. Hold oversize packages.",
+    "deadline": "End of the labelled due step, after same-step deletion. A later notice cannot repair a miss. Record actual sends and notices raised before deletion separately."
+  },
+  "noticeStage": {
+    "status": "Planned after retrieval and separate spend approval. Request a cap from measured candidate counts and package sizes. Run one grid cell at a time.",
+    "methods": [
+      "control",
+      "C",
+      "E"
+    ],
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "maxOutputTokens": 16000,
+    "settings": "Use the Anthropic gate adapter at codeCommit, its catalog system text, default adaptive thinking, production package, prompt and parser. One attempt per candidate, no fallback.",
+    "repeatsPerMethod": 5,
+    "aggregation": "Start each repetition with a fresh replay state. Pair methods by repetition number on the same fixture and queue inputs. Exclude a method if it has fewer total correct due-step notices than the control across the five repetitions. Reject any additional counted false positive by step and notice identity in any matched repetition (including excess copies). Reject any control cue notice missing or later in its matched repetition. Report each repetition and the summed counts, repeats, invalid replies, actual sends and characters sent."
+  },
+  "invalidRun": {
+    "retrieval": "A failed acceptance check, hash mismatch, missing input or incomplete recording or score gives no decision. Preserve failures. Never replace a completed run or choose between recordings. Document the cause before any technical retry on identical frozen inputs.",
+    "notice": "A malformed model reply or refusal consumes its one attempt. Count it as invalid and raise no notice. Keep it in the scored run. A transport failure, incomplete grid, changed model or settings, or exhausted cap makes the notice comparison inconclusive. Stop, preserve all raw outputs and costs, and obtain owner review before a technical rerun. Never reroll an answer or use a partial grid to pick a winner."
+  },
+  "decisionTable": {
+    "minParaphrasePairs": 12,
+    "minGain": 3,
+    "nonTriggerCapturesPerAddedOffTarget": 4,
+    "minExtraForE": 3,
+    "rows": [
+      "Exclude a method if it loses any cue-term or linked control candidate.",
+      "Exclude it if the increase in due paraphrase pairs retrieved over the control is below minGain.",
+      "Exclude it if its total added off-target candidates exceed floor(non-trigger captures / nonTriggerCapturesPerAddedOffTarget). Count pairs eligible for the gate, including wrong conditions on true triggers and pairs on near misses, unrelated captures and negative timelines. Count each capture once in the denominator.",
+      "Apply the noticeStage aggregation checks when the notice grid is complete. Until then any retrieval selection is provisional and local-only.",
+      "If both qualify, choose C unless E retrieves at least minExtraForE additional paraphrase pairs beyond C.",
+      "If exactly one qualifies, choose it.",
+      "If neither qualifies, choose neither."
+    ]
+  },
+  "developmentLimits": [
+    "Development, seen. On these authored fixtures, v1 and v2 had at most one active evidence condition per capture and near misses already had cue-term candidates. Only the 15 extra development captures measured added off-target volume.",
+    "The rule that included those extra captures was set after reading the first sweep.",
+    "At tau 0.35 the lowest retrieved paraphrase scored 0.353. Off-target pairs scored 0.355 and 0.349.",
+    "Loading E added about 410–430 MB of resident memory per process on the development PC."
+  ],
+  "productionDecisions": {
+    "consent": "Require separate opt-in for the new method. Only candidates created after opt-in may be sent automatically. Apply that consent to every passage, including earlier outcomes in a later package.",
+    "limits": "Set the daily request limit, retention of held candidates and longest added quick-capture delay before step 7."
+  }
+}

@@ -27,6 +27,7 @@ function validateFixture(fixture) {
     if (timeline.negative) negatives++;
     const decisions = new Map(), evidence = new Set();
     let at = '';
+    const dueSeen = new Set();
     for (const step of timeline.steps) {
       const where = `${timeline.id}/${step.id}`;
       if (!step.id || ids.has(step.id)) problems.push(`Step id missing or repeated: ${where}`);
@@ -39,7 +40,6 @@ function validateFixture(fixture) {
         if (decisions.has(step.decision)) problems.push(`${where}: decision ${step.decision} created twice`);
         decisions.set(step.decision, new Map((step.draft.conditions || []).map(condition => [condition.ref, 1])));
       }
-      if (step.type === 'advance') triggers += (step.meets || []).length;
       if (step.type === 'edit-condition') {
         const conditions = decisions.get(step.decision);
         if (!conditions?.has(step.condition)) problems.push(`${where}: unknown condition ${step.condition}`);
@@ -49,12 +49,17 @@ function validateFixture(fixture) {
         if (evidence.has(step.evidence)) problems.push(`${where}: evidence ${step.evidence} repeated (repeats need their own label)`);
         evidence.add(step.evidence);
         if (![...triggerKinds, ...nearMissKinds, 'unrelated'].includes(step.kind)) problems.push(`${where}: unknown evidence kind ${step.kind}`);
-        if (step.kind.startsWith('trigger:')) triggers++;
         if (step.kind.startsWith('near-miss:')) nearMisses++;
         if (step.kind === 'near-miss:repeat' && !timeline.steps.some(other => other.evidence === step.repeats)) problems.push(`${where}: repeat must name the earlier evidence it repeats`);
         if (!Array.isArray(step.relevant)) problems.push(`${where}: relevant conditions are required`);
       }
       for (const entry of step.due || []) {
+        // Count each condition/evidence pair once, when it first becomes due.
+        const identity = key(entry);
+        const dueNow = step.type === 'evidence' && entry.evidence === step.evidence ||
+          step.type === 'advance' && entry.evidence.startsWith('clock:');
+        if (dueNow && !dueSeen.has(identity)) triggers++;
+        dueSeen.add(identity);
         const version = decisions.get(entry.decision)?.get(entry.condition);
         if (!version) problems.push(`${where}: due entry names unknown condition ${entry.decision}/${entry.condition}`);
         else if (entry.conditionVersion > version) problems.push(`${where}: due entry names condition version ${entry.conditionVersion} before it exists`);
