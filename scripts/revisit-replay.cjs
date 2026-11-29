@@ -12,12 +12,18 @@ const { runTimeline } = require('./revisit-replay-runner.cjs');
 
 const percent = value => value === null || value === undefined ? 'n/a' : `${(value * 100).toFixed(1)}%`;
 
-// Raises the error labels of D55 for misses, using the recorded stage outputs.
+// Raises the error labels of D55 for misses, using the recorded stage outputs: the
+// candidate's state at the end of the step in which the notice became due when the run
+// recorded it, otherwise (older raw outputs) its state at the end of the timeline.
 function missAttribution(runs) {
-  return (entry, timelineIndex) => {
+  return (entry, timelineIndex, stepIndex) => {
     if (entry.evidence.startsWith('clock:')) return 'due check miss';
-    const candidate = runs[timelineIndex].finalCandidates.find(item => item.decision === entry.decision && item.condition === entry.condition && item.conditionVersion === entry.conditionVersion && item.evidence === entry.evidence);
+    const record = runs[timelineIndex].records[stepIndex];
+    const states = replay.statesAtDue(record, entry) || runs[timelineIndex].finalCandidates;
+    const candidate = states.find(item => item.decision === entry.decision && item.condition === entry.condition && item.conditionVersion === entry.conditionVersion && item.evidence === entry.evidence);
     if (!candidate) return 'retrieval miss';
+    // A malformed reply returns the candidate to pending; only stage records can tell.
+    if (candidate.invalidReplies && !candidate.outcome) return 'invalid gate reply';
     return ['pending', 'held', 'held-oversize', 'sending'].includes(candidate.status) ? 'gate not run' : 'gate miss';
   };
 }
@@ -44,8 +50,27 @@ function cells(fixture, runs, { gateRan }) {
     // Model-free stage diagnostics from the proposed system's own records (D55-I01).
     // Candidates that never reach the gate (duplicates, removed evidence) are excluded.
     retrieval: replay.score(only(fixture, entry => !entry.evidence.startsWith('clock:')), stepsOf(record => record.candidates.filter(candidate => !['duplicate', 'withdrawn'].includes(candidate.status))), { attribute: { falseAlarm: 'candidate on a near miss', miss: missAttribution(runs) } }),
-    timeBased: replay.score(only(fixture, entry => entry.evidence.startsWith('clock:')), timeNotices)
+    timeBased: replay.score(only(fixture, entry => entry.evidence.startsWith('clock:')), timeNotices),
+    // Retrieval plan 4.1: candidate volume, and the stage each due evidence notice reached
+    // by the end of its own step (null for raw outputs recorded before stage records).
+    volume: replay.retrievalVolume(fixture, runs),
+    trace: replay.stageTrace(fixture, runs)
   };
+}
+function volumeTable(volume) {
+  const ratio = (a, b) => b ? (a / b).toFixed(3) : 'n/a';
+  const row = (name, v) => `| ${name} | ${v.events} | ${v.pairs} | ${v.created} | ${v.forGate} | ${v.offTarget} | ${ratio(v.forGate, v.pairs)} |`;
+  const names = ['true trigger', 'near miss', 'unrelated', 'negative timeline'].filter(name => volume.classes[name]);
+  return ['| Evidence | Events | Pairs considered | Candidates created | For the gate | Off target | For the gate per pair |', '| --- | --- | --- | --- | --- | --- | --- |',
+    ...names.map(name => row(name, volume.classes[name])), row('**all**', volume.total)].join('\n');
+}
+function traceTable(trace) {
+  const counts = new Map();
+  for (const row of trace) { const name = `${row.kind}|${row.stage}|${row.notice ? 'yes' : 'no'}`; counts.set(name, (counts.get(name) || 0) + 1); }
+  const order = replay.triggerKinds;
+  const rows = [...counts].sort(([a], [b]) => order.indexOf(a.split('|')[0]) - order.indexOf(b.split('|')[0]) || a.localeCompare(b))
+    .map(([name, count]) => { const [kind, stage, notice] = name.split('|'); return `| ${kind} | ${stage} | ${notice} | ${count} |`; });
+  return ['| Kind | Stage reached by the end of the due step | Notice raised in that step | Count |', '| --- | --- | --- | --- |', ...(rows.length ? rows : ['| none | | | 0 |'])].join('\n');
 }
 // The same fixture with only some due entries, for scoring one stage on its own.
 const only = (fixture, keep) => ({ ...fixture, timelines: fixture.timelines.map(timeline => ({ ...timeline, steps: timeline.steps.map(step => ({ ...step, due: step.due.filter(keep) })) })) });
@@ -123,6 +148,20 @@ The proposed system's retrieval stage ran for real in this replay. A candidate i
 
 ${errorTable(result.retrieval)}
 
+### Proposed system: retrieval volume (model-free)
+
+A pair is one active evidence condition considered for one capture. "For the gate" leaves out candidates already marked duplicate or withdrawn in the step that created them; a capture deleted in the same step counts as it stood before the deletion, because an open gate is sent it first. This is why near-miss candidates here can exceed the retrieval-stage false positives above, which leave deleted captures out. A candidate for the gate is **off target** when the labels do not say its capture meets its condition; the gate must reject it, and each one would cost a model request.
+
+${volumeTable(result.volume)}
+
+Most candidates for the gate from one capture: ${result.volume.maxPerEvent}. Off-target candidates for a different condition on a true-trigger capture: ${result.volume.wrongCondition}.${result.volume.deletedWithoutSnapshot ? ` These raw outputs predate stage records, so ${result.volume.deletedWithoutSnapshot} capture(s) deleted in their own step are counted after the deletion and the gate counts are low by their candidates.` : ''}
+${result.trace ? `
+### Proposed system: stage reached at the due step
+
+Each due evidence notice, judged by what had happened by the end of the step in which it became due. A capture deleted in the same step is judged as it stood before the deletion.
+
+${traceTable(result.trace)}
+` : ''}
 ### Proposed system: time-based notices (model-free)
 
 Time-based conditions need no model and ran for real: Set-F1 ${result.timeBased.setF1.toFixed(3)}, TP / FP / FN ${result.timeBased.tp} / ${result.timeBased.fp} / ${result.timeBased.fn}, update hit rate ${percent(result.timeBased.updateHitRate)}.

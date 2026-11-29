@@ -56,11 +56,26 @@ async function runTimeline(timeline, { electron, gate = null, automatic = false,
       decision: decisionRefs.get(notice.decision.id), condition: conditionRefs.get(notice.condition.id), conditionVersion: notice.condition.version,
       evidence: notice.evidence.clock ? `clock:${notice.evidence.clock}` : evidenceRefs.get(`${notice.evidence.key}#${notice.evidence.digest}`) || `unlabelled:${notice.evidence.key}`
     });
+    // Every candidate's stage at a moment in the run, under a label that is stable across
+    // steps (c1, c2, ... in creation order). A request skipped after an earlier one
+    // stopped the batch is recorded by the app as a "not sent" attempt and is not counted.
+    // An invalid reply is a failed attempt that carries the model's reply; a transport
+    // failure carries none.
+    const candidateLabels = new Map();
+    const candidateStates = state => (state?.candidates || []).map(candidate => {
+      if (!candidateLabels.has(candidate.id)) candidateLabels.set(candidate.id, `c${candidateLabels.size + 1}`);
+      return {
+        candidate: candidateLabels.get(candidate.id),
+        decision: decisionRefs.get(candidate.decision.id), condition: conditionRefs.get(candidate.condition.id), conditionVersion: candidate.condition.version,
+        evidence: evidenceRefs.get(`${candidate.evidence.key}#${candidate.evidence.digest}`), status: candidate.status, outcome: candidate.outcome || null,
+        attempts: candidate.attempts.filter(attempt => attempt.status !== 'not sent').length, invalidReplies: candidate.attempts.filter(attempt => attempt.status === 'failed' && attempt.reply !== undefined).length
+      };
+    });
     for (const step of timeline.steps) {
       await clock(step.at);
       const before = await readState(), noticeIds = new Set((before?.notices || []).map(n => n.id)), candidateIds = new Set((before?.candidates || []).map(c => c.id));
       const eventIds = new Set((before?.events || []).map(e => e.id));
-      let baseline = [];
+      let baseline = [], atCapture = null;
       if (step.type === 'decision' || step.type === 'edit-condition' || step.type === 'withdraw') {
         if (step.type === 'decision') drafts.set(step.decision, structuredClone(step.draft));
         const draft = drafts.get(step.decision);
@@ -87,6 +102,13 @@ async function runTimeline(timeline, { electron, gate = null, automatic = false,
         }
         baseline = documentSearch(notes, step.text).map(hit => ({ decision: hit.decision, condition: null, conditionVersion: null, evidence: step.evidence, matchedVersion: hit.matchedVersion, shared: hit.shared }));
         if (step.deleteAfter) {
+          // Record what retrieval and the gate did before the same-step deletion hides it.
+          const beforeRemoval = await readState();
+          atCapture = {
+            evidence: step.evidence,
+            notices: (beforeRemoval?.notices || []).filter(notice => !noticeIds.has(notice.id)).map(mapNotice),
+            candidateStates: candidateStates(beforeRemoval)
+          };
           await page.locator('#captures article', { hasText: step.text }).getByRole('button', { name: 'Delete capture', exact: true }).click();
           await page.getByLabel('Capture deletion preview').getByRole('button', { name: 'Confirm capture deletion', exact: true }).click();
           await waitStatus('Capture deleted'); await clearStatus();
@@ -104,7 +126,7 @@ async function runTimeline(timeline, { electron, gate = null, automatic = false,
         evidence: evidenceRefs.get(`${candidate.evidence.key}#${candidate.evidence.digest}`), status: candidate.status, reasons: candidate.reasons
       }));
       const events = (after?.events || []).filter(event => !eventIds.has(event.id)).map(event => ({ evidence: evidenceKeys.get(event.evidence.key), outcome: event.outcome, considered: event.considered }));
-      records.push({ step: step.id, type: step.type, notices, candidates, events, baseline });
+      records.push({ step: step.id, type: step.type, notices, candidates, events, baseline, candidateStates: candidateStates(after), ...(atCapture ? { atCapture } : {}) });
     }
     // Candidate status can change after the step that created it (gate replies, removal).
     const final = await readState();
