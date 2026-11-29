@@ -173,16 +173,18 @@ Every number is **on these authored fixtures only**: small, synthetic, written b
 ## Results
 
 ${lines.join('\n')}
-## Findings (runs of 2026-11-28)
+## Findings (runs of 2026-11-28 and 2026-11-29)
 
-Read from the raw replies of the runs above; counts are over 5 runs per model, cell and fixture.
+Read from the raw replies of the scored runs above; counts are over 5 runs per model, cell and fixture.
 
-1. **No false alarms.** Every run of every model in both cells had zero false positives. Same-topic, opposite, superseded, withdrawn, deleted, repeat and unrelated notes never raised a notice.
+1. **No false positives were counted.** Every scored run of every model in both cells had zero false positives. Same-topic, opposite, superseded, withdrawn, repeat and unrelated notes never produced a counted notice. Deleted near misses are different: in the proposed system the gate did answer "meets" on them (they do satisfy the trigger), and the notice did not count only because the capture was deleted in the same step. That case measures removal handling, not gate judgment.
 2. **Retrieval, not the model, sets the proposed system's score.** Every paraphrase trigger in both fixtures was a retrieval miss in every proposed-system run, so the gate never saw it. The proposed system scores the same with all three models (0.800 on v1, 0.833 on v2). This is the known limit of lexical matching (D25).
-3. **v1's paraphrase triggers are ambiguous, not just hard.** All three models rejected all four in every run. The replies say why: each one closely restates an earlier cue trigger, so models applied the prompt's "already raised" rule (EA3, ED5), or it drops the detail that identifies the subject, such as SQLite or FLAC (EC3 "does not meet", EB4 "cannot tell"). The fixture labels them as new due notices. On v2, where each paraphrase reports a new observation, Opus met all of them in every run.
-4. **The prompt's "same point" rule over-applies.** On v2, ED5 reports a different site and incident from the earlier trigger. Sonnet rejected it as an already-raised point in 5 of 5 runs and Haiku in 2 of 5. The rule does not say whether "the same point" means the same observation or the same kind of event.
-5. **Strict parsing fails safe.** Sonnet wrote its arithmetic in prose before the JSON for EA3 and EC4 on v2 in all 5 runs (10 replies); Haiku did so twice on v1. The parser rejected every such reply, so no notice was raised from an unchecked answer, at the cost of recall.
+3. **v1's paraphrase triggers are ambiguous, not just hard.** No model met any of the four in any run. The replies say why: each one closely restates an earlier cue trigger, so models applied the prompt's "already raised" rule (EA3, ED5), or it drops the detail that identifies the subject, such as SQLite or FLAC (EC3 "does not meet", EB4 "cannot tell"). The fixture labels them as new due notices. On v2, where each paraphrase reports a new observation, Opus met all of them in every run.
+4. **The prompt's "same point" rule over-applies.** On v2, ED5 (step D7) reports a different site and incident from the earlier trigger. Sonnet rejected it as an already-raised point in 5 of 5 runs and Haiku in 3 of 5. The rule does not say whether "the same point" means the same observation or the same kind of event.
+5. **Strict parsing fails safe.** Sonnet wrote its arithmetic in prose before the JSON for EA3 and EC4 on v2 in all 5 runs (10 replies). On v1's ED5, four replies were rejected (Haiku 2, Opus 1, Sonnet 1): a quote taken from the earlier-outcome history rather than the evidence, an extra field, and prose before the JSON. Each of those four would have said "does not meet". The parser rejected every such reply, so no notice was raised from an unchecked answer, at the cost of recall.
 6. **Runs repeat closely.** Opus and Sonnet gave the same score in every run of a cell; Haiku varied on v2 (0.963–1.000).
+
+**Arguable v2 labels.** An independent review (Codex, read-only) found no rule violations in v2 but noted labels a careful reader could dispute: B3 and B4 ("cheapest supported phone" implies, but does not state, low-end), B6 (the vector-tile renderer is inferred from context), D7 (the report's completion time is not given, so its time in the queue could be under 48 hours) and E4 (only closed tickets were counted). In the gate-alone runs, all three models agreed with the labels on B3, B4, B6 and E4 in all 15 runs. D7 is evidence ED5 from finding 4 and was met in 7 of 15 runs; each of the 8 rejections said the trigger was satisfied and cited the earlier outcome, so the repeat rule, not the unstated completion time, decided them.
 
 Not changed in response: the gate prompt, retrieval and fixtures are untouched, because tuning against frozen fixtures is out of scope. A clarified repeat rule or a JSON-only reply format would need a new fixture version to be measured fairly.
 
