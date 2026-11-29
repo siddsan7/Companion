@@ -38,11 +38,7 @@ const repo = path.join(__dirname, '../..');
 const git = (...args) => execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim();
 const save = (dir, name, data) => fs.writeFile(path.join(dir, name), JSON.stringify(data, null, 2) + '\n', { flag: 'wx' });
 
-async function main(args) {
-  const [fixtureFile, expectedHash, output] = args;
-  if (args.length !== 3 || !/^[0-9a-f]{64}$/.test(expectedHash)) {
-    throw Error('Usage: node scripts/retrieval-arms/score-comparison.cjs <fixture.json> <frozen-fixture-sha256> <new-output-directory>');
-  }
+async function prepare(fixtureFile, expectedHash) {
   const freeze = require('./freeze.json');
   const { validateComparison } = require('./validate-comparison.cjs');
   const fixture = JSON.parse(await fs.readFile(fixtureFile, 'utf8'));
@@ -63,11 +59,20 @@ async function main(args) {
   const changedHarness = git('diff', '--name-only', freezeCommit, '--', 'app', 'scripts/revisit-replay-runner.cjs',
     'scripts/retrieval-arms/score-comparison.cjs', 'scripts/retrieval-arms/validate-comparison.cjs', 'scripts/retrieval-arms/freeze.json');
   if (changedArm || changedHarness) throw Error('Scoring inputs differ from their frozen commits:\n' + [changedArm, changedHarness].filter(Boolean).join('\n'));
+  const meta = { commit, freezeCommit, fixtureCommit, armCodeCommit: freeze.codeCommit, fixtureHash: expectedHash, version: fixture.version, scope: 'on these authored fixtures' };
+  return { fixture, freeze, meta };
+}
+
+async function main(args) {
+  const [fixtureFile, expectedHash, output] = args;
+  if (args.length !== 3 || !/^[0-9a-f]{64}$/.test(expectedHash)) {
+    throw Error('Usage: node scripts/retrieval-arms/score-comparison.cjs <fixture.json> <frozen-fixture-sha256> <new-output-directory>');
+  }
   // Atomically reserve a new directory. Never overwrite an earlier attempt.
   await fs.mkdir(output);
-  const meta = { commit, freezeCommit, fixtureCommit, armCodeCommit: freeze.codeCommit, fixtureHash: expectedHash, version: fixture.version, scope: 'on these authored fixtures' };
-  await save(output, 'attempt.json', meta);
   try {
+    const { fixture, freeze, meta } = await prepare(fixtureFile, expectedHash);
+    await save(output, 'attempt.json', meta);
     const { _electron: electron } = require('@playwright/test');
     const runs = [];
     for (const [index, timeline] of fixture.timelines.entries()) {
@@ -91,7 +96,7 @@ async function main(args) {
     await save(output, 'report.json', { ...meta, results, decision });
     console.log(JSON.stringify(decision, null, 2));
   } catch (error) {
-    await save(output, 'error.json', { status: 'invalid', message: error.message });
+    await save(output, 'error.json', { status: 'invalid', fixtureFile, expectedHash, message: error.message });
     throw error;
   }
 }

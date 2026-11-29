@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+const { minParaphrasePairs } = require('./freeze.json').decisionTable;
 const replay = require('../../app/revisit-replay');
 const { matchCondition } = require('../../app/revisit-match');
 
@@ -76,7 +77,7 @@ function validateCoverage(fixture) {
     }
     if (timeline.negative && !negativeExposures) problems.push(timeline.id + ': no capture with an active evidence condition');
   }
-  if (paraphrases < 12) problems.push('At least 12 newly due paraphrase pairs required, found ' + paraphrases);
+  if (paraphrases < minParaphrasePairs) problems.push(`At least ${minParaphrasePairs} newly due paraphrase pairs required, found ${paraphrases}`);
   for (const kind of [...replay.triggerKinds, ...replay.nearMissKinds, 'unrelated']) if (!kinds.has(kind)) problems.push('Missing ' + kind);
   if (competingTimelines.size < 2) problems.push('At least two timelines need a true trigger with a different active condition that is not due');
   const audit = replay.score(fixture, fixture.timelines.map(replay.perfectAnswers));

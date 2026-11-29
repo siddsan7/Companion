@@ -182,3 +182,14 @@ test('frozen retrieval decisions apply each eligibility check before preferring 
   expect(() => decide({ control: result(0, 0, 8, 11) }, decisionTable)).toThrow('Too few');
   expect(() => score(result(4, 0, 8, 13), result(6))).toThrow('Different due paraphrase');
 });
+
+test('a failed fixture hash check preserves the attempted input and gives no decision', ({}, testInfo) => {
+  const fixture = path.join(__dirname, 'fixtures/revisit-replay/fixture-v1.json');
+  const output = testInfo.outputPath('failed-comparison');
+  const expectedHash = '0'.repeat(64);
+  const run = spawnSync(process.execPath, [require.resolve('../scripts/retrieval-arms/score-comparison.cjs'), fixture, expectedHash, output]);
+  expect(run.status).toBe(1);
+  const failure = JSON.parse(fs.readFileSync(path.join(output, 'error.json'), 'utf8'));
+  expect(failure).toMatchObject({ status: 'invalid', fixtureFile: fixture, expectedHash, message: 'Fixture hash differs from the frozen hash.' });
+  expect(fs.existsSync(path.join(output, 'report.json'))).toBe(false);
+});
