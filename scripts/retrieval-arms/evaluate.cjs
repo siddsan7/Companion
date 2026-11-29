@@ -63,7 +63,9 @@ function evaluate(fixture, runs, added) {
   const retrieval = replay.score(only(fixture, entry => !entry.evidence.startsWith('clock:')), stepCandidates);
   const volume = replay.retrievalVolume(fixture, runs, { added: per });
   const kind = name => { const k = retrieval.byKind[name] || { tp: 0, fp: 0, fn: 0 }; return { retrieved: k.tp, of: k.tp + k.fn }; };
-  // Every candidate the matcher created is still in the arm's set (the arm only adds).
+  // Every candidate the matcher created is still in the arm's set. This holds by
+  // construction (the arm's set is the matcher's list plus additions); it is reported as
+  // a bookkeeping check, not as a measurement.
   const matcher = runs.flatMap(run => run.records.flatMap(record => record.candidates));
   const kept = fixture.timelines.flatMap((timeline, t) => timeline.steps.flatMap((step, s) => runs[t].records[s].candidates.filter(candidate =>
     [...runs[t].records[s].candidates, ...per(t, s)].includes(candidate))));

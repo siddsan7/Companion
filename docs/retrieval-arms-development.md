@@ -38,7 +38,7 @@ Paraphrase and cue counts are triggers with a candidate at their due step. Off-t
 | dev | C | 1 / 3 | 2 / 2 | 4 / 4 | 2 | 2 / 0 / 1 / 0 | 1 (2) | 36 | 0.167 | 1 | 0 |
 | dev | E | 3 / 3 | 2 / 2 | 4 / 4 | 5 | 4 / 0 / 0 / 0 | 2 (2) | 36 | 0.250 | 2 | 2 |
 
-v1 + v2 together: C retrieves **6 of 8** paraphrase triggers, E **7 of 8**, the current matcher 0. Neither arm adds an off-target candidate on v1 or v2, and every current-matcher candidate is kept in every row.
+v1 + v2 together: C retrieves **6 of 8** paraphrase triggers, E **7 of 8**, the current matcher 0. Neither arm adds an off-target candidate on v1 or v2. Every current-matcher candidate is kept in every row; that holds by construction, because an arm's set is the matcher's recorded list plus its additions, and a unit test checks that the recorded list is not modified. It is a bookkeeping check, not a measurement.
 
 What each arm added on the development cases:
 
