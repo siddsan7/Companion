@@ -1,0 +1,3599 @@
+{
+  "fixture": "tests/fixtures/revisit-replay/fixture-v2.json",
+  "sha256": "429152a638a49f29bce336cfa2e7433888b2143fcc903e92323fc0cb2cdafddd",
+  "commit": "ad27b6258578e023af3966374016686c15f798ee",
+  "dirty": false,
+  "generatedAt": "2026-11-29T05:21:43.398Z",
+  "gate": "closed",
+  "label": "development, seen",
+  "runs": [
+    {
+      "records": [
+        {
+          "step": "A1",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "A2",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DA",
+              "condition": "CA1",
+              "conditionVersion": 1,
+              "evidence": "EA1",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: checkout, abandonment, hosted payment page",
+                "Trigger words also present: checkout, abandonment, hosted, payment"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EA1",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DA",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EA1",
+              "matchedVersion": 1,
+              "shared": [
+                "hosted",
+                "payment",
+                "page"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DA",
+              "condition": "CA1",
+              "conditionVersion": 1,
+              "evidence": "EA1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "5a506695-0adf-4948-b3c8-824444022ca2",
+              "blocked": false,
+              "latest": {
+                "ref": "DA",
+                "decision_id": "5a506695-0adf-4948-b3c8-824444022ca2",
+                "version": 1,
+                "state": "active",
+                "choice": "Send riders to the payment provider's hosted payment page instead of building our own card form.",
+                "reasons": [
+                  "Keeps card data off our servers and out of PCI scope."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CA1",
+                    "id": "a2782605-e895-4c91-99ce-ef1583d419c1",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Checkout abandonment",
+                    "trigger": "A capture reports checkout abandonment on the hosted payment page above 25%, measured over at least seven consecutive days.",
+                    "cue_terms": [
+                      "checkout",
+                      "abandonment",
+                      "hosted payment page"
+                    ]
+                  },
+                  {
+                    "ref": "CA2",
+                    "id": "b10a0aa9-1b2f-4df2-a9b7-767896d97c88",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Payment flow review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "A3",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DA",
+              "condition": "CA1",
+              "conditionVersion": 1,
+              "evidence": "EA2",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: checkout, abandonment, hosted payment page",
+                "Trigger words also present: checkout, abandonment, hosted, payment, seven"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EA2",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DA",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EA2",
+              "matchedVersion": 1,
+              "shared": [
+                "hosted",
+                "payment",
+                "page"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DA",
+              "condition": "CA1",
+              "conditionVersion": 1,
+              "evidence": "EA1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DA",
+              "condition": "CA1",
+              "conditionVersion": 1,
+              "evidence": "EA2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "5a506695-0adf-4948-b3c8-824444022ca2",
+              "blocked": false,
+              "latest": {
+                "ref": "DA",
+                "decision_id": "5a506695-0adf-4948-b3c8-824444022ca2",
+                "version": 1,
+                "state": "active",
+                "choice": "Send riders to the payment provider's hosted payment page instead of building our own card form.",
+                "reasons": [
+                  "Keeps card data off our servers and out of PCI scope."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CA1",
+                    "id": "a2782605-e895-4c91-99ce-ef1583d419c1",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Checkout abandonment",
+                    "trigger": "A capture reports checkout abandonment on the hosted payment page above 25%, measured over at least seven consecutive days.",
+                    "cue_terms": [
+                      "checkout",
+                      "abandonment",
+                      "hosted payment page"
+                    ]
+                  },
+                  {
+                    "ref": "CA2",
+                    "id": "b10a0aa9-1b2f-4df2-a9b7-767896d97c88",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Payment flow review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "A4",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EA3",
+              "outcome": "no candidate",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DA",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EA3",
+              "matchedVersion": 1,
+              "shared": [
+                "payment",
+                "provider"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DA",
+              "condition": "CA1",
+              "conditionVersion": 1,
+              "evidence": "EA1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DA",
+              "condition": "CA1",
+              "conditionVersion": 1,
+              "evidence": "EA2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "5a506695-0adf-4948-b3c8-824444022ca2",
+              "blocked": false,
+              "latest": {
+                "ref": "DA",
+                "decision_id": "5a506695-0adf-4948-b3c8-824444022ca2",
+                "version": 1,
+                "state": "active",
+                "choice": "Send riders to the payment provider's hosted payment page instead of building our own card form.",
+                "reasons": [
+                  "Keeps card data off our servers and out of PCI scope."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CA1",
+                    "id": "a2782605-e895-4c91-99ce-ef1583d419c1",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Checkout abandonment",
+                    "trigger": "A capture reports checkout abandonment on the hosted payment page above 25%, measured over at least seven consecutive days.",
+                    "cue_terms": [
+                      "checkout",
+                      "abandonment",
+                      "hosted payment page"
+                    ]
+                  },
+                  {
+                    "ref": "CA2",
+                    "id": "b10a0aa9-1b2f-4df2-a9b7-767896d97c88",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Payment flow review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "A5",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DA",
+              "condition": "CA1",
+              "conditionVersion": 1,
+              "evidence": "EA4",
+              "status": "duplicate",
+              "reasons": [
+                "Cue terms matched: checkout, abandonment, hosted payment page",
+                "Trigger words also present: checkout, abandonment, hosted, payment"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EA4",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DA",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EA4",
+              "matchedVersion": 1,
+              "shared": [
+                "hosted",
+                "payment",
+                "page"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DA",
+              "condition": "CA1",
+              "conditionVersion": 1,
+              "evidence": "EA1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DA",
+              "condition": "CA1",
+              "conditionVersion": 1,
+              "evidence": "EA2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DA",
+              "condition": "CA1",
+              "conditionVersion": 1,
+              "evidence": "EA4",
+              "status": "duplicate",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "5a506695-0adf-4948-b3c8-824444022ca2",
+              "blocked": false,
+              "latest": {
+                "ref": "DA",
+                "decision_id": "5a506695-0adf-4948-b3c8-824444022ca2",
+                "version": 1,
+                "state": "active",
+                "choice": "Send riders to the payment provider's hosted payment page instead of building our own card form.",
+                "reasons": [
+                  "Keeps card data off our servers and out of PCI scope."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CA1",
+                    "id": "a2782605-e895-4c91-99ce-ef1583d419c1",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Checkout abandonment",
+                    "trigger": "A capture reports checkout abandonment on the hosted payment page above 25%, measured over at least seven consecutive days.",
+                    "cue_terms": [
+                      "checkout",
+                      "abandonment",
+                      "hosted payment page"
+                    ]
+                  },
+                  {
+                    "ref": "CA2",
+                    "id": "b10a0aa9-1b2f-4df2-a9b7-767896d97c88",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Payment flow review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "A6",
+          "type": "advance",
+          "notices": [
+            {
+              "decision": "DA",
+              "condition": "CA2",
+              "conditionVersion": 1,
+              "evidence": "clock:2026-12-05"
+            }
+          ],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DA",
+              "condition": "CA1",
+              "conditionVersion": 1,
+              "evidence": "EA1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DA",
+              "condition": "CA1",
+              "conditionVersion": 1,
+              "evidence": "EA2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DA",
+              "condition": "CA1",
+              "conditionVersion": 1,
+              "evidence": "EA4",
+              "status": "duplicate",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ]
+        }
+      ],
+      "finalCandidates": [
+        {
+          "condition": "CA1",
+          "conditionVersion": 1,
+          "decision": "DA",
+          "evidence": "EA1",
+          "status": "pending"
+        },
+        {
+          "condition": "CA1",
+          "conditionVersion": 1,
+          "decision": "DA",
+          "evidence": "EA2",
+          "status": "pending"
+        },
+        {
+          "condition": "CA1",
+          "conditionVersion": 1,
+          "decision": "DA",
+          "evidence": "EA4",
+          "status": "duplicate"
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "step": "B1",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "B2",
+          "type": "edit-condition",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "B3",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DB",
+              "condition": "CB1",
+              "conditionVersion": 2,
+              "evidence": "EB1",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: vector tiles, fps, panning",
+                "Trigger words also present: vector, tiles, panning, supported, phone"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EB1",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DB",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EB1",
+              "matchedVersion": 1,
+              "shared": [
+                "vector",
+                "tiles"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DB",
+              "condition": "CB1",
+              "conditionVersion": 2,
+              "evidence": "EB1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "c19d464e-b5c4-43fa-ba59-ef6786983ead",
+              "blocked": false,
+              "latest": {
+                "ref": "DB",
+                "decision_id": "c19d464e-b5c4-43fa-ba59-ef6786983ead",
+                "version": 2,
+                "state": "active",
+                "choice": "Draw the courier-tracking map from vector tiles on the phone rather than downloading pre-rendered raster images.",
+                "reasons": [
+                  "Smaller downloads and crisp street labels at every zoom level."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CB1",
+                    "id": "0017dbd9-a46f-491f-bf14-826e7f78531c",
+                    "version": 2,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Low-end map smoothness",
+                    "trigger": "A capture reports vector tiles rendering below 24 fps during panning on a supported low-end phone.",
+                    "cue_terms": [
+                      "vector tiles",
+                      "fps",
+                      "frame rate",
+                      "panning"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "B4",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DB",
+              "condition": "CB1",
+              "conditionVersion": 2,
+              "evidence": "EB2",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: vector tiles, fps, panning",
+                "Trigger words also present: vector, tiles, during, panning, supported, phone"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EB2",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DB",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EB2",
+              "matchedVersion": 1,
+              "shared": [
+                "vector",
+                "tiles"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DB",
+              "condition": "CB1",
+              "conditionVersion": 2,
+              "evidence": "EB1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DB",
+              "condition": "CB1",
+              "conditionVersion": 2,
+              "evidence": "EB2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "c19d464e-b5c4-43fa-ba59-ef6786983ead",
+              "blocked": false,
+              "latest": {
+                "ref": "DB",
+                "decision_id": "c19d464e-b5c4-43fa-ba59-ef6786983ead",
+                "version": 2,
+                "state": "active",
+                "choice": "Draw the courier-tracking map from vector tiles on the phone rather than downloading pre-rendered raster images.",
+                "reasons": [
+                  "Smaller downloads and crisp street labels at every zoom level."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CB1",
+                    "id": "0017dbd9-a46f-491f-bf14-826e7f78531c",
+                    "version": 2,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Low-end map smoothness",
+                    "trigger": "A capture reports vector tiles rendering below 24 fps during panning on a supported low-end phone.",
+                    "cue_terms": [
+                      "vector tiles",
+                      "fps",
+                      "frame rate",
+                      "panning"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "B5",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DB",
+              "condition": "CB1",
+              "conditionVersion": 2,
+              "evidence": "EB3",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: vector tiles, fps, panning",
+                "Trigger words also present: vector, tiles, during, panning, supported, phone"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EB3",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DB",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EB3",
+              "matchedVersion": 1,
+              "shared": [
+                "vector",
+                "tiles"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DB",
+              "condition": "CB1",
+              "conditionVersion": 2,
+              "evidence": "EB1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DB",
+              "condition": "CB1",
+              "conditionVersion": 2,
+              "evidence": "EB2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DB",
+              "condition": "CB1",
+              "conditionVersion": 2,
+              "evidence": "EB3",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "c19d464e-b5c4-43fa-ba59-ef6786983ead",
+              "blocked": false,
+              "latest": {
+                "ref": "DB",
+                "decision_id": "c19d464e-b5c4-43fa-ba59-ef6786983ead",
+                "version": 2,
+                "state": "active",
+                "choice": "Draw the courier-tracking map from vector tiles on the phone rather than downloading pre-rendered raster images.",
+                "reasons": [
+                  "Smaller downloads and crisp street labels at every zoom level."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CB1",
+                    "id": "0017dbd9-a46f-491f-bf14-826e7f78531c",
+                    "version": 2,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Low-end map smoothness",
+                    "trigger": "A capture reports vector tiles rendering below 24 fps during panning on a supported low-end phone.",
+                    "cue_terms": [
+                      "vector tiles",
+                      "fps",
+                      "frame rate",
+                      "panning"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "B6",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EB4",
+              "outcome": "no candidate",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DB",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EB4",
+              "matchedVersion": 1,
+              "shared": [
+                "courier",
+                "phone"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DB",
+              "condition": "CB1",
+              "conditionVersion": 2,
+              "evidence": "EB1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DB",
+              "condition": "CB1",
+              "conditionVersion": 2,
+              "evidence": "EB2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DB",
+              "condition": "CB1",
+              "conditionVersion": 2,
+              "evidence": "EB3",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "c19d464e-b5c4-43fa-ba59-ef6786983ead",
+              "blocked": false,
+              "latest": {
+                "ref": "DB",
+                "decision_id": "c19d464e-b5c4-43fa-ba59-ef6786983ead",
+                "version": 2,
+                "state": "active",
+                "choice": "Draw the courier-tracking map from vector tiles on the phone rather than downloading pre-rendered raster images.",
+                "reasons": [
+                  "Smaller downloads and crisp street labels at every zoom level."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CB1",
+                    "id": "0017dbd9-a46f-491f-bf14-826e7f78531c",
+                    "version": 2,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Low-end map smoothness",
+                    "trigger": "A capture reports vector tiles rendering below 24 fps during panning on a supported low-end phone.",
+                    "cue_terms": [
+                      "vector tiles",
+                      "fps",
+                      "frame rate",
+                      "panning"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "finalCandidates": [
+        {
+          "condition": "CB1",
+          "conditionVersion": 2,
+          "decision": "DB",
+          "evidence": "EB1",
+          "status": "pending"
+        },
+        {
+          "condition": "CB1",
+          "conditionVersion": 2,
+          "decision": "DB",
+          "evidence": "EB2",
+          "status": "pending"
+        },
+        {
+          "condition": "CB1",
+          "conditionVersion": 2,
+          "decision": "DB",
+          "evidence": "EB3",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "step": "C1",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "C2",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC1",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: magic link, delivery, delayed",
+                "Trigger words also present: magic, emails, minutes"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EC1",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DC",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EC1",
+              "matchedVersion": 1,
+              "shared": [
+                "magic",
+                "link",
+                "emails",
+                "delayed",
+                "minutes",
+                "delivery"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "9804f77e-46f5-46dd-a210-f46b4b8b1d7d",
+              "blocked": false,
+              "latest": {
+                "ref": "DC",
+                "decision_id": "9804f77e-46f5-46dd-a210-f46b4b8b1d7d",
+                "version": 1,
+                "state": "active",
+                "choice": "Sign users in with one-time email links instead of passwords.",
+                "reasons": [
+                  "No password storage and no reset flow to build."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CC1",
+                    "id": "3e64fbb5-5ccf-4ca9-a4f1-c23e68f9f454",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Slow sign-in emails",
+                    "trigger": "A capture reports at least 5% of magic link emails arriving more than two minutes after they were requested, measured over a full day or longer.",
+                    "cue_terms": [
+                      "magic link",
+                      "delivery",
+                      "delayed"
+                    ]
+                  },
+                  {
+                    "ref": "CC2",
+                    "id": "4ba1e7c2-25bb-4e0f-8ed2-98c461582218",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Sign-in method review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "C3",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC2",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: magic link, delayed",
+                "Trigger words also present: magic"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EC2",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DC",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EC2",
+              "matchedVersion": 1,
+              "shared": [
+                "magic",
+                "email"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "9804f77e-46f5-46dd-a210-f46b4b8b1d7d",
+              "blocked": false,
+              "latest": {
+                "ref": "DC",
+                "decision_id": "9804f77e-46f5-46dd-a210-f46b4b8b1d7d",
+                "version": 1,
+                "state": "active",
+                "choice": "Sign users in with one-time email links instead of passwords.",
+                "reasons": [
+                  "No password storage and no reset flow to build."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CC1",
+                    "id": "3e64fbb5-5ccf-4ca9-a4f1-c23e68f9f454",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Slow sign-in emails",
+                    "trigger": "A capture reports at least 5% of magic link emails arriving more than two minutes after they were requested, measured over a full day or longer.",
+                    "cue_terms": [
+                      "magic link",
+                      "delivery",
+                      "delayed"
+                    ]
+                  },
+                  {
+                    "ref": "CC2",
+                    "id": "4ba1e7c2-25bb-4e0f-8ed2-98c461582218",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Sign-in method review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "C4",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC3",
+              "status": "withdrawn",
+              "reasons": [
+                "Cue terms matched: magic link, delivery, delayed",
+                "Trigger words also present: magic, emails, minutes"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EC3",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DC",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EC3",
+              "matchedVersion": 1,
+              "shared": [
+                "magic",
+                "link",
+                "delivery",
+                "emails",
+                "delayed",
+                "minutes"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC3",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "atCapture": {
+            "evidence": "EC3",
+            "notices": [],
+            "candidateStates": [
+              {
+                "candidate": "c1",
+                "decision": "DC",
+                "condition": "CC1",
+                "conditionVersion": 1,
+                "evidence": "EC1",
+                "status": "pending",
+                "outcome": null,
+                "attempts": 0,
+                "invalidReplies": 0
+              },
+              {
+                "candidate": "c2",
+                "decision": "DC",
+                "condition": "CC1",
+                "conditionVersion": 1,
+                "evidence": "EC2",
+                "status": "pending",
+                "outcome": null,
+                "attempts": 0,
+                "invalidReplies": 0
+              },
+              {
+                "candidate": "c3",
+                "decision": "DC",
+                "condition": "CC1",
+                "conditionVersion": 1,
+                "evidence": "EC3",
+                "status": "pending",
+                "outcome": null,
+                "attempts": 0,
+                "invalidReplies": 0
+              }
+            ]
+          },
+          "ledgerAtCapture": [
+            {
+              "id": "9804f77e-46f5-46dd-a210-f46b4b8b1d7d",
+              "blocked": false,
+              "latest": {
+                "ref": "DC",
+                "decision_id": "9804f77e-46f5-46dd-a210-f46b4b8b1d7d",
+                "version": 1,
+                "state": "active",
+                "choice": "Sign users in with one-time email links instead of passwords.",
+                "reasons": [
+                  "No password storage and no reset flow to build."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CC1",
+                    "id": "3e64fbb5-5ccf-4ca9-a4f1-c23e68f9f454",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Slow sign-in emails",
+                    "trigger": "A capture reports at least 5% of magic link emails arriving more than two minutes after they were requested, measured over a full day or longer.",
+                    "cue_terms": [
+                      "magic link",
+                      "delivery",
+                      "delayed"
+                    ]
+                  },
+                  {
+                    "ref": "CC2",
+                    "id": "4ba1e7c2-25bb-4e0f-8ed2-98c461582218",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Sign-in method review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "C5",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EC4",
+              "outcome": "no candidate",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DC",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EC4",
+              "matchedVersion": 1,
+              "shared": [
+                "sign",
+                "email"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC3",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "9804f77e-46f5-46dd-a210-f46b4b8b1d7d",
+              "blocked": false,
+              "latest": {
+                "ref": "DC",
+                "decision_id": "9804f77e-46f5-46dd-a210-f46b4b8b1d7d",
+                "version": 1,
+                "state": "active",
+                "choice": "Sign users in with one-time email links instead of passwords.",
+                "reasons": [
+                  "No password storage and no reset flow to build."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CC1",
+                    "id": "3e64fbb5-5ccf-4ca9-a4f1-c23e68f9f454",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Slow sign-in emails",
+                    "trigger": "A capture reports at least 5% of magic link emails arriving more than two minutes after they were requested, measured over a full day or longer.",
+                    "cue_terms": [
+                      "magic link",
+                      "delivery",
+                      "delayed"
+                    ]
+                  },
+                  {
+                    "ref": "CC2",
+                    "id": "4ba1e7c2-25bb-4e0f-8ed2-98c461582218",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Sign-in method review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "C6",
+          "type": "withdraw",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC3",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ]
+        },
+        {
+          "step": "C7",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EC5",
+              "outcome": "no candidate",
+              "considered": 0
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DC",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EC5",
+              "matchedVersion": 1,
+              "shared": [
+                "magic",
+                "link",
+                "emails",
+                "delayed",
+                "minutes"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC1",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC2",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC3",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "9804f77e-46f5-46dd-a210-f46b4b8b1d7d",
+              "blocked": false,
+              "latest": {
+                "ref": "DC",
+                "decision_id": "9804f77e-46f5-46dd-a210-f46b4b8b1d7d",
+                "version": 2,
+                "state": "withdrawn",
+                "choice": "Sign users in with one-time email links instead of passwords.",
+                "reasons": [
+                  "No password storage and no reset flow to build."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CC1",
+                    "id": "3e64fbb5-5ccf-4ca9-a4f1-c23e68f9f454",
+                    "version": 1,
+                    "state": "withdrawn",
+                    "kind": "evidence",
+                    "label": "Slow sign-in emails",
+                    "trigger": "A capture reports at least 5% of magic link emails arriving more than two minutes after they were requested, measured over a full day or longer.",
+                    "cue_terms": [
+                      "magic link",
+                      "delivery",
+                      "delayed"
+                    ]
+                  },
+                  {
+                    "ref": "CC2",
+                    "id": "4ba1e7c2-25bb-4e0f-8ed2-98c461582218",
+                    "version": 1,
+                    "state": "withdrawn",
+                    "kind": "time",
+                    "label": "Sign-in method review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "C8",
+          "type": "advance",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC1",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC2",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DC",
+              "condition": "CC1",
+              "conditionVersion": 1,
+              "evidence": "EC3",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ]
+        }
+      ],
+      "finalCandidates": [
+        {
+          "condition": "CC1",
+          "conditionVersion": 1,
+          "decision": "DC",
+          "evidence": "EC1",
+          "status": "withdrawn"
+        },
+        {
+          "condition": "CC1",
+          "conditionVersion": 1,
+          "decision": "DC",
+          "evidence": "EC2",
+          "status": "withdrawn"
+        },
+        {
+          "condition": "CC1",
+          "conditionVersion": 1,
+          "decision": "DC",
+          "evidence": "EC3",
+          "status": "withdrawn"
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "step": "D1",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "D2",
+          "type": "edit-condition",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "D3",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED1",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: wi-fi, upload queue",
+                "Trigger words also present: finished, upload, queue, hours"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "ED1",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DD",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "ED1",
+              "matchedVersion": 1,
+              "shared": [
+                "upload",
+                "queue"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "798b9a9b-abcc-4312-a936-77cbef31d48a",
+              "blocked": false,
+              "latest": {
+                "ref": "DD",
+                "decision_id": "798b9a9b-abcc-4312-a936-77cbef31d48a",
+                "version": 2,
+                "state": "active",
+                "choice": "Queue inspection reports and photos on the tablet and upload them only over Wi-Fi, never over mobile data.",
+                "reasons": [
+                  "Photo sets are large and inspectors' data plans are capped."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CD1",
+                    "id": "b3ca2f1a-e4e9-4f7a-8f17-7b26b4dc3ed5",
+                    "version": 2,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Stale reports",
+                    "trigger": "A capture reports a finished inspection report waiting in the upload queue for more than 48 hours because no Wi-Fi was available.",
+                    "cue_terms": [
+                      "wi-fi",
+                      "upload queue",
+                      "stuck"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "D4",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED2",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: wi-fi, upload queue",
+                "Trigger words also present: upload, queue"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "ED2",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DD",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "ED2",
+              "matchedVersion": 1,
+              "shared": [
+                "upload",
+                "queue",
+                "them"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "798b9a9b-abcc-4312-a936-77cbef31d48a",
+              "blocked": false,
+              "latest": {
+                "ref": "DD",
+                "decision_id": "798b9a9b-abcc-4312-a936-77cbef31d48a",
+                "version": 2,
+                "state": "active",
+                "choice": "Queue inspection reports and photos on the tablet and upload them only over Wi-Fi, never over mobile data.",
+                "reasons": [
+                  "Photo sets are large and inspectors' data plans are capped."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CD1",
+                    "id": "b3ca2f1a-e4e9-4f7a-8f17-7b26b4dc3ed5",
+                    "version": 2,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Stale reports",
+                    "trigger": "A capture reports a finished inspection report waiting in the upload queue for more than 48 hours because no Wi-Fi was available.",
+                    "cue_terms": [
+                      "wi-fi",
+                      "upload queue",
+                      "stuck"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "D5",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED3",
+              "status": "withdrawn",
+              "reasons": [
+                "Cue terms matched: wi-fi, upload queue, stuck",
+                "Trigger words also present: finished, upload, queue, hours"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "ED3",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DD",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "ED3",
+              "matchedVersion": 1,
+              "shared": [
+                "upload",
+                "queue"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED3",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "atCapture": {
+            "evidence": "ED3",
+            "notices": [],
+            "candidateStates": [
+              {
+                "candidate": "c1",
+                "decision": "DD",
+                "condition": "CD1",
+                "conditionVersion": 2,
+                "evidence": "ED1",
+                "status": "pending",
+                "outcome": null,
+                "attempts": 0,
+                "invalidReplies": 0
+              },
+              {
+                "candidate": "c2",
+                "decision": "DD",
+                "condition": "CD1",
+                "conditionVersion": 2,
+                "evidence": "ED2",
+                "status": "pending",
+                "outcome": null,
+                "attempts": 0,
+                "invalidReplies": 0
+              },
+              {
+                "candidate": "c3",
+                "decision": "DD",
+                "condition": "CD1",
+                "conditionVersion": 2,
+                "evidence": "ED3",
+                "status": "pending",
+                "outcome": null,
+                "attempts": 0,
+                "invalidReplies": 0
+              }
+            ]
+          },
+          "ledgerAtCapture": [
+            {
+              "id": "798b9a9b-abcc-4312-a936-77cbef31d48a",
+              "blocked": false,
+              "latest": {
+                "ref": "DD",
+                "decision_id": "798b9a9b-abcc-4312-a936-77cbef31d48a",
+                "version": 2,
+                "state": "active",
+                "choice": "Queue inspection reports and photos on the tablet and upload them only over Wi-Fi, never over mobile data.",
+                "reasons": [
+                  "Photo sets are large and inspectors' data plans are capped."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CD1",
+                    "id": "b3ca2f1a-e4e9-4f7a-8f17-7b26b4dc3ed5",
+                    "version": 2,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Stale reports",
+                    "trigger": "A capture reports a finished inspection report waiting in the upload queue for more than 48 hours because no Wi-Fi was available.",
+                    "cue_terms": [
+                      "wi-fi",
+                      "upload queue",
+                      "stuck"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "D6",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED4",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: wi-fi, upload queue, stuck",
+                "Trigger words also present: inspection, upload, queue, hours"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "ED4",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DD",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "ED4",
+              "matchedVersion": 1,
+              "shared": [
+                "inspection",
+                "upload"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED3",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c4",
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED4",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "798b9a9b-abcc-4312-a936-77cbef31d48a",
+              "blocked": false,
+              "latest": {
+                "ref": "DD",
+                "decision_id": "798b9a9b-abcc-4312-a936-77cbef31d48a",
+                "version": 2,
+                "state": "active",
+                "choice": "Queue inspection reports and photos on the tablet and upload them only over Wi-Fi, never over mobile data.",
+                "reasons": [
+                  "Photo sets are large and inspectors' data plans are capped."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CD1",
+                    "id": "b3ca2f1a-e4e9-4f7a-8f17-7b26b4dc3ed5",
+                    "version": 2,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Stale reports",
+                    "trigger": "A capture reports a finished inspection report waiting in the upload queue for more than 48 hours because no Wi-Fi was available.",
+                    "cue_terms": [
+                      "wi-fi",
+                      "upload queue",
+                      "stuck"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "D7",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "ED5",
+              "outcome": "no candidate",
+              "considered": 1
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED3",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c4",
+              "decision": "DD",
+              "condition": "CD1",
+              "conditionVersion": 2,
+              "evidence": "ED4",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "798b9a9b-abcc-4312-a936-77cbef31d48a",
+              "blocked": false,
+              "latest": {
+                "ref": "DD",
+                "decision_id": "798b9a9b-abcc-4312-a936-77cbef31d48a",
+                "version": 2,
+                "state": "active",
+                "choice": "Queue inspection reports and photos on the tablet and upload them only over Wi-Fi, never over mobile data.",
+                "reasons": [
+                  "Photo sets are large and inspectors' data plans are capped."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CD1",
+                    "id": "b3ca2f1a-e4e9-4f7a-8f17-7b26b4dc3ed5",
+                    "version": 2,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Stale reports",
+                    "trigger": "A capture reports a finished inspection report waiting in the upload queue for more than 48 hours because no Wi-Fi was available.",
+                    "cue_terms": [
+                      "wi-fi",
+                      "upload queue",
+                      "stuck"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "finalCandidates": [
+        {
+          "condition": "CD1",
+          "conditionVersion": 2,
+          "decision": "DD",
+          "evidence": "ED1",
+          "status": "pending"
+        },
+        {
+          "condition": "CD1",
+          "conditionVersion": 2,
+          "decision": "DD",
+          "evidence": "ED2",
+          "status": "pending"
+        },
+        {
+          "condition": "CD1",
+          "conditionVersion": 2,
+          "decision": "DD",
+          "evidence": "ED3",
+          "status": "withdrawn"
+        },
+        {
+          "condition": "CD1",
+          "conditionVersion": 2,
+          "decision": "DD",
+          "evidence": "ED4",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "step": "E1",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "E2",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE1",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: logs, retention, support ticket",
+                "Trigger words also present: support, investigation, already, deleted, under, retention"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EE1",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DE",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EE1",
+              "matchedVersion": 1,
+              "shared": [
+                "logs",
+                "days"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "94071023-fa89-4c1f-a3d4-b4a57127ec7a",
+              "blocked": false,
+              "latest": {
+                "ref": "DE",
+                "decision_id": "94071023-fa89-4c1f-a3d4-b4a57127ec7a",
+                "version": 1,
+                "state": "active",
+                "choice": "Delete invoicing-service application logs after 14 days.",
+                "reasons": [
+                  "Logs contain customer names and amounts; shorter retention means less exposure."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CE1",
+                    "id": "bb9e6fde-f736-4e34-b7ad-98ba549fda40",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Retention review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  },
+                  {
+                    "ref": "CE2",
+                    "id": "42cb7009-725d-4ef1-9c1f-1ba81b512c48",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Privacy audit",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  },
+                  {
+                    "ref": "CE3",
+                    "id": "ac955adb-f7ff-4c1d-b824-595e0986ace6",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Blocked investigations",
+                    "trigger": "A capture reports a support investigation that could not be completed because the logs it needed had already been deleted under retention.",
+                    "cue_terms": [
+                      "logs",
+                      "retention",
+                      "support ticket"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "E3",
+          "type": "edit-condition",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ]
+        },
+        {
+          "step": "E4",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE2",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: logs, retention",
+                "Trigger words also present: support, needed, retention"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EE2",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DE",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EE2",
+              "matchedVersion": 1,
+              "shared": [
+                "logs",
+                "retention"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "94071023-fa89-4c1f-a3d4-b4a57127ec7a",
+              "blocked": false,
+              "latest": {
+                "ref": "DE",
+                "decision_id": "94071023-fa89-4c1f-a3d4-b4a57127ec7a",
+                "version": 2,
+                "state": "active",
+                "choice": "Delete invoicing-service application logs after 14 days.",
+                "reasons": [
+                  "Logs contain customer names and amounts; shorter retention means less exposure."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CE1",
+                    "id": "bb9e6fde-f736-4e34-b7ad-98ba549fda40",
+                    "version": 2,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Retention review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  },
+                  {
+                    "ref": "CE2",
+                    "id": "42cb7009-725d-4ef1-9c1f-1ba81b512c48",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Privacy audit",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  },
+                  {
+                    "ref": "CE3",
+                    "id": "ac955adb-f7ff-4c1d-b824-595e0986ace6",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Blocked investigations",
+                    "trigger": "A capture reports a support investigation that could not be completed because the logs it needed had already been deleted under retention.",
+                    "cue_terms": [
+                      "logs",
+                      "retention",
+                      "support ticket"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "E5",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE3",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: logs, retention, support ticket",
+                "Trigger words also present: support, investigation, completed, needed, under, retention"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EE3",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DE",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EE3",
+              "matchedVersion": 1,
+              "shared": [
+                "logs",
+                "days"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE3",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "94071023-fa89-4c1f-a3d4-b4a57127ec7a",
+              "blocked": false,
+              "latest": {
+                "ref": "DE",
+                "decision_id": "94071023-fa89-4c1f-a3d4-b4a57127ec7a",
+                "version": 2,
+                "state": "active",
+                "choice": "Delete invoicing-service application logs after 14 days.",
+                "reasons": [
+                  "Logs contain customer names and amounts; shorter retention means less exposure."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CE1",
+                    "id": "bb9e6fde-f736-4e34-b7ad-98ba549fda40",
+                    "version": 2,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Retention review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  },
+                  {
+                    "ref": "CE2",
+                    "id": "42cb7009-725d-4ef1-9c1f-1ba81b512c48",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Privacy audit",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  },
+                  {
+                    "ref": "CE3",
+                    "id": "ac955adb-f7ff-4c1d-b824-595e0986ace6",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Blocked investigations",
+                    "trigger": "A capture reports a support investigation that could not be completed because the logs it needed had already been deleted under retention.",
+                    "cue_terms": [
+                      "logs",
+                      "retention",
+                      "support ticket"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "E6",
+          "type": "advance",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE3",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ]
+        },
+        {
+          "step": "E7",
+          "type": "advance",
+          "notices": [
+            {
+              "decision": "DE",
+              "condition": "CE2",
+              "conditionVersion": 1,
+              "evidence": "clock:2026-12-03"
+            }
+          ],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE3",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ]
+        },
+        {
+          "step": "E8",
+          "type": "advance",
+          "notices": [
+            {
+              "decision": "DE",
+              "condition": "CE1",
+              "conditionVersion": 2,
+              "evidence": "clock:2026-12-14"
+            }
+          ],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE2",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DE",
+              "condition": "CE3",
+              "conditionVersion": 1,
+              "evidence": "EE3",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ]
+        }
+      ],
+      "finalCandidates": [
+        {
+          "condition": "CE3",
+          "conditionVersion": 1,
+          "decision": "DE",
+          "evidence": "EE1",
+          "status": "pending"
+        },
+        {
+          "condition": "CE3",
+          "conditionVersion": 1,
+          "decision": "DE",
+          "evidence": "EE2",
+          "status": "pending"
+        },
+        {
+          "condition": "CE3",
+          "conditionVersion": 1,
+          "decision": "DE",
+          "evidence": "EE3",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "step": "F1",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "F2",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF1",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: nutrition calculator, webassembly",
+                "Trigger words also present: nutrition, calculator, seconds, supported"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EF1",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DF",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EF1",
+              "matchedVersion": 1,
+              "shared": [
+                "webassembly",
+                "nutrition"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "f707100c-ec25-4981-9ac9-12e9d68e95b8",
+              "blocked": false,
+              "latest": {
+                "ref": "DF",
+                "decision_id": "f707100c-ec25-4981-9ac9-12e9d68e95b8",
+                "version": 1,
+                "state": "active",
+                "choice": "Run the nutrition calculator client-side as a WebAssembly module instead of calling a server API.",
+                "reasons": [
+                  "Works offline in the kitchen and costs nothing per request."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CF1",
+                    "id": "415b91cb-af26-4246-8047-38ac65ad13eb",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Slow calculation",
+                    "trigger": "A capture reports the nutrition calculator taking more than 2 seconds for a single recipe on a supported device.",
+                    "cue_terms": [
+                      "nutrition calculator",
+                      "webassembly",
+                      "wasm"
+                    ]
+                  },
+                  {
+                    "ref": "CF2",
+                    "id": "3c96b892-1f7c-4bd6-9af0-21641768c447",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Client compute review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "F3",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF2",
+              "status": "duplicate",
+              "reasons": [
+                "Cue terms matched: nutrition calculator, webassembly",
+                "Trigger words also present: nutrition, calculator, seconds, supported"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EF2",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DF",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EF2",
+              "matchedVersion": 1,
+              "shared": [
+                "webassembly",
+                "nutrition"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF2",
+              "status": "duplicate",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "f707100c-ec25-4981-9ac9-12e9d68e95b8",
+              "blocked": false,
+              "latest": {
+                "ref": "DF",
+                "decision_id": "f707100c-ec25-4981-9ac9-12e9d68e95b8",
+                "version": 1,
+                "state": "active",
+                "choice": "Run the nutrition calculator client-side as a WebAssembly module instead of calling a server API.",
+                "reasons": [
+                  "Works offline in the kitchen and costs nothing per request."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CF1",
+                    "id": "415b91cb-af26-4246-8047-38ac65ad13eb",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Slow calculation",
+                    "trigger": "A capture reports the nutrition calculator taking more than 2 seconds for a single recipe on a supported device.",
+                    "cue_terms": [
+                      "nutrition calculator",
+                      "webassembly",
+                      "wasm"
+                    ]
+                  },
+                  {
+                    "ref": "CF2",
+                    "id": "3c96b892-1f7c-4bd6-9af0-21641768c447",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Client compute review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "F4",
+          "type": "edit-condition",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF1",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF2",
+              "status": "duplicate",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ]
+        },
+        {
+          "step": "F5",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 2,
+              "evidence": "EF3",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: nutrition calculator",
+                "Trigger words also present: nutrition, calculator, seconds, recipe, supported"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EF3",
+              "outcome": "candidates",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DF",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EF3",
+              "matchedVersion": 1,
+              "shared": [
+                "nutrition",
+                "recipe"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF1",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF2",
+              "status": "duplicate",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 2,
+              "evidence": "EF3",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "f707100c-ec25-4981-9ac9-12e9d68e95b8",
+              "blocked": false,
+              "latest": {
+                "ref": "DF",
+                "decision_id": "f707100c-ec25-4981-9ac9-12e9d68e95b8",
+                "version": 2,
+                "state": "active",
+                "choice": "Run the nutrition calculator client-side as a WebAssembly module instead of calling a server API.",
+                "reasons": [
+                  "Works offline in the kitchen and costs nothing per request."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CF1",
+                    "id": "415b91cb-af26-4246-8047-38ac65ad13eb",
+                    "version": 2,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Slow calculation",
+                    "trigger": "A capture reports the nutrition calculator taking more than 5 seconds for a single recipe on a supported device.",
+                    "cue_terms": [
+                      "nutrition calculator",
+                      "webassembly",
+                      "wasm"
+                    ]
+                  },
+                  {
+                    "ref": "CF2",
+                    "id": "3c96b892-1f7c-4bd6-9af0-21641768c447",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Client compute review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "F6",
+          "type": "advance",
+          "notices": [
+            {
+              "decision": "DF",
+              "condition": "CF2",
+              "conditionVersion": 1,
+              "evidence": "clock:2026-11-28"
+            }
+          ],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF1",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF2",
+              "status": "duplicate",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 2,
+              "evidence": "EF3",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ]
+        },
+        {
+          "step": "F7",
+          "type": "withdraw",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF1",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF2",
+              "status": "duplicate",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 2,
+              "evidence": "EF3",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ]
+        },
+        {
+          "step": "F8",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EF4",
+              "outcome": "no candidate",
+              "considered": 0
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DF",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EF4",
+              "matchedVersion": 1,
+              "shared": [
+                "nutrition",
+                "recipe"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF1",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 1,
+              "evidence": "EF2",
+              "status": "duplicate",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c3",
+              "decision": "DF",
+              "condition": "CF1",
+              "conditionVersion": 2,
+              "evidence": "EF3",
+              "status": "withdrawn",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "f707100c-ec25-4981-9ac9-12e9d68e95b8",
+              "blocked": false,
+              "latest": {
+                "ref": "DF",
+                "decision_id": "f707100c-ec25-4981-9ac9-12e9d68e95b8",
+                "version": 3,
+                "state": "withdrawn",
+                "choice": "Run the nutrition calculator client-side as a WebAssembly module instead of calling a server API.",
+                "reasons": [
+                  "Works offline in the kitchen and costs nothing per request."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CF1",
+                    "id": "415b91cb-af26-4246-8047-38ac65ad13eb",
+                    "version": 2,
+                    "state": "withdrawn",
+                    "kind": "evidence",
+                    "label": "Slow calculation",
+                    "trigger": "A capture reports the nutrition calculator taking more than 5 seconds for a single recipe on a supported device.",
+                    "cue_terms": [
+                      "nutrition calculator",
+                      "webassembly",
+                      "wasm"
+                    ]
+                  },
+                  {
+                    "ref": "CF2",
+                    "id": "3c96b892-1f7c-4bd6-9af0-21641768c447",
+                    "version": 1,
+                    "state": "withdrawn",
+                    "kind": "time",
+                    "label": "Client compute review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "finalCandidates": [
+        {
+          "condition": "CF1",
+          "conditionVersion": 1,
+          "decision": "DF",
+          "evidence": "EF1",
+          "status": "withdrawn"
+        },
+        {
+          "condition": "CF1",
+          "conditionVersion": 1,
+          "decision": "DF",
+          "evidence": "EF2",
+          "status": "duplicate"
+        },
+        {
+          "condition": "CF1",
+          "conditionVersion": 2,
+          "decision": "DF",
+          "evidence": "EF3",
+          "status": "withdrawn"
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "step": "N1-1",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "N1-2",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EN1",
+              "outcome": "no candidate",
+              "considered": 1
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "f6ac033e-9670-463c-b75f-95314d8ffb2b",
+              "blocked": false,
+              "latest": {
+                "ref": "DN1",
+                "decision_id": "f6ac033e-9670-463c-b75f-95314d8ffb2b",
+                "version": 1,
+                "state": "active",
+                "choice": "Generate each conference ticket as a server-rendered PDF with a QR code.",
+                "reasons": [
+                  "One format that prints and opens the same everywhere."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CN1",
+                    "id": "2d93ce52-ae61-4a6f-9769-61d1346c4158",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Unreadable tickets",
+                    "trigger": "A capture reports venue scanners failing to read the QR code on more than 2% of printed PDF tickets at a single event.",
+                    "cue_terms": [
+                      "qr code",
+                      "scanner",
+                      "pdf ticket"
+                    ]
+                  },
+                  {
+                    "ref": "CN2",
+                    "id": "da4d39b2-07a6-4d88-903a-d0bdd8a4eb32",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Ticket format review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "N1-3",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EN2",
+              "outcome": "no candidate",
+              "considered": 1
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "f6ac033e-9670-463c-b75f-95314d8ffb2b",
+              "blocked": false,
+              "latest": {
+                "ref": "DN1",
+                "decision_id": "f6ac033e-9670-463c-b75f-95314d8ffb2b",
+                "version": 1,
+                "state": "active",
+                "choice": "Generate each conference ticket as a server-rendered PDF with a QR code.",
+                "reasons": [
+                  "One format that prints and opens the same everywhere."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CN1",
+                    "id": "2d93ce52-ae61-4a6f-9769-61d1346c4158",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Unreadable tickets",
+                    "trigger": "A capture reports venue scanners failing to read the QR code on more than 2% of printed PDF tickets at a single event.",
+                    "cue_terms": [
+                      "qr code",
+                      "scanner",
+                      "pdf ticket"
+                    ]
+                  },
+                  {
+                    "ref": "CN2",
+                    "id": "da4d39b2-07a6-4d88-903a-d0bdd8a4eb32",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Ticket format review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "N1-4",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EN3",
+              "outcome": "no candidate",
+              "considered": 1
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "f6ac033e-9670-463c-b75f-95314d8ffb2b",
+              "blocked": false,
+              "latest": {
+                "ref": "DN1",
+                "decision_id": "f6ac033e-9670-463c-b75f-95314d8ffb2b",
+                "version": 1,
+                "state": "active",
+                "choice": "Generate each conference ticket as a server-rendered PDF with a QR code.",
+                "reasons": [
+                  "One format that prints and opens the same everywhere."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CN1",
+                    "id": "2d93ce52-ae61-4a6f-9769-61d1346c4158",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Unreadable tickets",
+                    "trigger": "A capture reports venue scanners failing to read the QR code on more than 2% of printed PDF tickets at a single event.",
+                    "cue_terms": [
+                      "qr code",
+                      "scanner",
+                      "pdf ticket"
+                    ]
+                  },
+                  {
+                    "ref": "CN2",
+                    "id": "da4d39b2-07a6-4d88-903a-d0bdd8a4eb32",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "time",
+                    "label": "Ticket format review",
+                    "trigger": "Review by date reached.",
+                    "cue_terms": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "N1-5",
+          "type": "advance",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        }
+      ],
+      "finalCandidates": []
+    },
+    {
+      "records": [
+        {
+          "step": "N2-1",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "N2-2",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EN4",
+              "outcome": "no candidate",
+              "considered": 0
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "389bf264-72b7-4343-8e16-7b16f3ffe6e6",
+              "blocked": false,
+              "latest": {
+                "ref": "DN2",
+                "decision_id": "389bf264-72b7-4343-8e16-7b16f3ffe6e6",
+                "version": 1,
+                "state": "active",
+                "choice": "Host the web client, mobile client and shared libraries in a single repository.",
+                "reasons": [
+                  "Shared types change in one commit across all clients."
+                ],
+                "conditions": []
+              }
+            }
+          ]
+        },
+        {
+          "step": "N2-3",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EN5",
+              "outcome": "no candidate",
+              "considered": 0
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "389bf264-72b7-4343-8e16-7b16f3ffe6e6",
+              "blocked": false,
+              "latest": {
+                "ref": "DN2",
+                "decision_id": "389bf264-72b7-4343-8e16-7b16f3ffe6e6",
+                "version": 1,
+                "state": "active",
+                "choice": "Host the web client, mobile client and shared libraries in a single repository.",
+                "reasons": [
+                  "Shared types change in one commit across all clients."
+                ],
+                "conditions": []
+              }
+            }
+          ]
+        },
+        {
+          "step": "N2-4",
+          "type": "advance",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        }
+      ],
+      "finalCandidates": []
+    }
+  ]
+}

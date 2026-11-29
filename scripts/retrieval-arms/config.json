@@ -1,0 +1,37 @@
+{
+  "status": "development configuration, chosen on fixtures v1 and v2 (development, seen) and the development cases; not frozen (freezing is retrieval plan step 3)",
+  "lexical": {
+    "arm": "C",
+    "wordList": {
+      "file": "data/en_50k.txt",
+      "sha256": "5351ff405b1126ef555791dd4d9798a48e3e9a501a9fc481a9da957752cfb458",
+      "source": "https://github.com/hermitdave/FrequencyWords, commit 525f9b560de45753a5ea01069454e72e9aa541c6, content/2018/en/en_50k.txt",
+      "licence": "CC-BY-SA-4.0 (word data); see README.md"
+    },
+    "fold": "none",
+    "ignoreNumbers": true,
+    "k1": 1.2,
+    "b": 0.75,
+    "averageLength": 40,
+    "floor": 20,
+    "k": 1
+  },
+  "embedding": {
+    "arm": "E",
+    "model": {
+      "name": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "licence": "Apache-2.0",
+      "dir": ".retrieval-cache/models/all-MiniLM-L6-v2",
+      "files": {
+        "model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    },
+    "runtime": "onnxruntime-web 1.31.1 (WebAssembly, one thread)",
+    "maxTokens": 256,
+    "sentences": true,
+    "tau": 0.35,
+    "k": 1
+  }
+}

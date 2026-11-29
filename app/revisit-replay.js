@@ -223,7 +223,9 @@ function stageTrace(fixture, runs) {
 // condition: the gate must reject it.
 const evidenceClass = (timeline, step) => timeline.negative ? 'negative timeline' : step.kind.startsWith('trigger:') ? 'true trigger' : step.kind.startsWith('near-miss:') ? 'near miss' : 'unrelated';
 const volumeFields = ['events', 'pairs', 'created', 'forGate', 'offTarget'];
-function retrievalVolume(fixture, runs) {
+// `added(t, s)` optionally returns candidates an evaluation-only retrieval arm adds at
+// that step ({ decision, condition, status }, status 'duplicate' when not for the gate).
+function retrievalVolume(fixture, runs, { added = () => [] } = {}) {
   const classes = {}, perEvent = [];
   let wrongCondition = 0, deletedWithoutSnapshot = 0;
   fixture.timelines.forEach((timeline, t) => timeline.steps.forEach((step, s) => {
@@ -232,8 +234,9 @@ function retrievalVolume(fixture, runs) {
     // Raw outputs recorded before stage records have no pre-deletion state.
     if (step.deleteAfter && !record.atCapture) deletedWithoutSnapshot++;
     const pairs = record.events.filter(event => event.evidence === step.evidence).reduce((sum, event) => sum + event.considered, 0);
-    const created = record.candidates.filter(candidate => candidate.evidence === step.evidence);
-    const statusBeforeRemoval = candidate => record.atCapture?.candidateStates.find(item => sameTarget(item, candidate))?.status ?? candidate.status;
+    const extra = added(t, s);
+    const created = [...record.candidates.filter(candidate => candidate.evidence === step.evidence), ...extra];
+    const statusBeforeRemoval = candidate => extra.includes(candidate) ? candidate.status : record.atCapture?.candidateStates.find(item => sameTarget(item, candidate))?.status ?? candidate.status;
     const forGate = created.filter(candidate => !['duplicate', 'withdrawn'].includes(statusBeforeRemoval(candidate)));
     const offTarget = forGate.filter(candidate => !(step.meets || []).includes(`${candidate.decision}/${candidate.condition}`)).length;
     if (name === 'true trigger') wrongCondition += offTarget;

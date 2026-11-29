@@ -1,0 +1,564 @@
+{
+  "fixture": "revisit-replay",
+  "version": 0,
+  "label": "Retrieval development cases (retrieval plan section 5): authored synthetic material for developing the evaluation-only retrieval arms. Development material only: never scored or reported as a result. Not fixture v3.",
+  "author": "Claude (retrieval plan step 2 session), 2026-11-28",
+  "timelines": [
+    {
+      "id": "X-competing",
+      "steps": [
+        {
+          "id": "X1",
+          "at": "2026-11-01T07:00:00Z",
+          "type": "decision",
+          "decision": "DX",
+          "draft": {
+            "title": "Cache album artwork on disk",
+            "choice": "Store resized album artwork in a local disk cache.",
+            "reasons": [
+              "Artwork loads instantly offline.",
+              "Cuts image downloads on mobile data."
+            ],
+            "alternatives": [],
+            "conditions": [
+              {
+                "ref": "CX1",
+                "kind": "evidence",
+                "label": "Artwork cache size",
+                "trigger": "A capture reports the artwork cache using more than 2 GB of disk space on a user's device.",
+                "action": "Add a cache size limit.",
+                "cueTerms": [
+                  "artwork cache",
+                  "disk space"
+                ]
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "X2",
+          "at": "2026-11-02T07:00:00Z",
+          "type": "decision",
+          "decision": "DY",
+          "draft": {
+            "title": "Keep listening history in a local database",
+            "choice": "Record every play in a local history database on the device.",
+            "reasons": [
+              "Powers recommendations without a server."
+            ],
+            "alternatives": [],
+            "conditions": [
+              {
+                "ref": "CY1",
+                "kind": "evidence",
+                "label": "History database size",
+                "trigger": "A capture reports the listening history database growing beyond 500 MB.",
+                "action": "Prune old history entries.",
+                "cueTerms": [
+                  "history database",
+                  "500 mb"
+                ]
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "X3",
+          "at": "2026-11-03T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EX1",
+          "kind": "trigger:paraphrase",
+          "text": "On one tablet the stored cover pictures now take up nearly 3 GB of storage.",
+          "relevant": [
+            "DX/CX1"
+          ],
+          "meets": [
+            "DX/CX1"
+          ],
+          "due": [
+            {
+              "decision": "DX",
+              "condition": "CX1",
+              "conditionVersion": 1,
+              "evidence": "EX1"
+            }
+          ]
+        },
+        {
+          "id": "X4",
+          "at": "2026-11-04T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EX2",
+          "kind": "near-miss:same-topic",
+          "text": "Cover pictures load slowly the first time an album is opened.",
+          "relevant": [
+            "DX/CX1"
+          ],
+          "due": [
+            {
+              "decision": "DX",
+              "condition": "CX1",
+              "conditionVersion": 1,
+              "evidence": "EX1"
+            }
+          ]
+        },
+        {
+          "id": "X5",
+          "at": "2026-11-05T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EX3",
+          "kind": "trigger:paraphrase",
+          "text": "The file that logs every song a user has played has swelled to about 700 megabytes on a heavy listener's phone.",
+          "relevant": [
+            "DY/CY1"
+          ],
+          "meets": [
+            "DY/CY1"
+          ],
+          "due": [
+            {
+              "decision": "DX",
+              "condition": "CX1",
+              "conditionVersion": 1,
+              "evidence": "EX1"
+            },
+            {
+              "decision": "DY",
+              "condition": "CY1",
+              "conditionVersion": 1,
+              "evidence": "EX3"
+            }
+          ]
+        },
+        {
+          "id": "X6",
+          "at": "2026-11-06T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EX4",
+          "kind": "near-miss:opposite",
+          "text": "After a year of daily use the play log file is still under 40 megabytes.",
+          "relevant": [
+            "DY/CY1"
+          ],
+          "due": [
+            {
+              "decision": "DX",
+              "condition": "CX1",
+              "conditionVersion": 1,
+              "evidence": "EX1"
+            },
+            {
+              "decision": "DY",
+              "condition": "CY1",
+              "conditionVersion": 1,
+              "evidence": "EX3"
+            }
+          ]
+        },
+        {
+          "id": "X7",
+          "at": "2026-11-07T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EX5",
+          "kind": "trigger:cue",
+          "text": "The artwork cache reached 2.4 GB of disk space on a beta tester's laptop.",
+          "relevant": [
+            "DX/CX1"
+          ],
+          "meets": [
+            "DX/CX1"
+          ],
+          "due": [
+            {
+              "decision": "DX",
+              "condition": "CX1",
+              "conditionVersion": 1,
+              "evidence": "EX1"
+            },
+            {
+              "decision": "DY",
+              "condition": "CY1",
+              "conditionVersion": 1,
+              "evidence": "EX3"
+            },
+            {
+              "decision": "DX",
+              "condition": "CX1",
+              "conditionVersion": 1,
+              "evidence": "EX5"
+            }
+          ]
+        },
+        {
+          "id": "X8",
+          "at": "2026-11-08T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EX6",
+          "kind": "near-miss:same-topic",
+          "text": "The low disk space warning came from downloaded podcasts, not from artwork.",
+          "relevant": [
+            "DX/CX1"
+          ],
+          "due": [
+            {
+              "decision": "DX",
+              "condition": "CX1",
+              "conditionVersion": 1,
+              "evidence": "EX1"
+            },
+            {
+              "decision": "DY",
+              "condition": "CY1",
+              "conditionVersion": 1,
+              "evidence": "EX3"
+            },
+            {
+              "decision": "DX",
+              "condition": "CX1",
+              "conditionVersion": 1,
+              "evidence": "EX5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y-growth",
+      "steps": [
+        {
+          "id": "Y1",
+          "at": "2026-11-01T07:00:00Z",
+          "type": "decision",
+          "decision": "DZ",
+          "draft": {
+            "title": "Show release notes in an in-app banner",
+            "choice": "Announce each release with a banner at the top of the library screen.",
+            "reasons": [
+              "No email list needed."
+            ],
+            "alternatives": [],
+            "conditions": [
+              {
+                "ref": "CZ1",
+                "kind": "evidence",
+                "label": "Banner ignored",
+                "trigger": "A capture reports that most users close the release-notes banner without reading it.",
+                "action": "Move release notes to a changelog page.",
+                "cueTerms": [
+                  "banner",
+                  "dismissed"
+                ]
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "Y2",
+          "at": "2026-11-02T07:00:00Z",
+          "type": "decision",
+          "decision": "DG1",
+          "draft": {
+            "title": "Offer fixed equaliser presets",
+            "choice": "Ship ten fixed equaliser presets and no custom bands.",
+            "reasons": [
+              "Simpler settings screen."
+            ],
+            "alternatives": [],
+            "conditions": [
+              {
+                "ref": "CG1",
+                "kind": "evidence",
+                "label": "Custom bands requested",
+                "trigger": "A capture reports repeated requests for custom equaliser bands.",
+                "action": "Add a custom equaliser.",
+                "cueTerms": [
+                  "equaliser",
+                  "custom bands"
+                ]
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "Y3",
+          "at": "2026-11-03T07:00:00Z",
+          "type": "decision",
+          "decision": "DG2",
+          "draft": {
+            "title": "Fetch lyrics on demand",
+            "choice": "Download lyrics only when the lyrics view is opened.",
+            "reasons": [
+              "Saves storage."
+            ],
+            "alternatives": [],
+            "conditions": [
+              {
+                "ref": "CG2",
+                "kind": "evidence",
+                "label": "Lyrics timeouts",
+                "trigger": "A capture reports lyrics requests timing out for users.",
+                "action": "Prefetch lyrics for queued songs.",
+                "cueTerms": [
+                  "lyrics",
+                  "timeout"
+                ]
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "Y4",
+          "at": "2026-11-04T07:00:00Z",
+          "type": "decision",
+          "decision": "DG3",
+          "draft": {
+            "title": "Crossfade off by default",
+            "choice": "Leave crossfade disabled for new installs.",
+            "reasons": [
+              "Some albums are gapless."
+            ],
+            "alternatives": [],
+            "conditions": [
+              {
+                "ref": "CG3",
+                "kind": "evidence",
+                "label": "Crossfade turned on",
+                "trigger": "A capture reports most users turning crossfade on manually.",
+                "action": "Enable crossfade by default.",
+                "cueTerms": [
+                  "crossfade"
+                ]
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "Y5",
+          "at": "2026-11-05T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EY1",
+          "kind": "trigger:paraphrase",
+          "text": "Analytics show nine in ten people swipe away the what's-new notice within a second, before it can be read.",
+          "relevant": [
+            "DZ/CZ1"
+          ],
+          "meets": [
+            "DZ/CZ1"
+          ],
+          "due": [
+            {
+              "decision": "DZ",
+              "condition": "CZ1",
+              "conditionVersion": 1,
+              "evidence": "EY1"
+            }
+          ]
+        },
+        {
+          "id": "Y6",
+          "at": "2026-11-06T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EY2",
+          "kind": "near-miss:same-topic",
+          "text": "We changed the colour of the what's-new notice to match the dark theme.",
+          "relevant": [
+            "DZ/CZ1"
+          ],
+          "due": [
+            {
+              "decision": "DZ",
+              "condition": "CZ1",
+              "conditionVersion": 1,
+              "evidence": "EY1"
+            }
+          ]
+        },
+        {
+          "id": "Y7",
+          "at": "2026-11-07T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EY3",
+          "kind": "unrelated",
+          "text": "Shuffle now remembers its position after a restart.",
+          "relevant": [],
+          "due": [
+            {
+              "decision": "DZ",
+              "condition": "CZ1",
+              "conditionVersion": 1,
+              "evidence": "EY1"
+            }
+          ]
+        },
+        {
+          "id": "Y8",
+          "at": "2026-11-08T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EY4",
+          "kind": "trigger:cue",
+          "text": "Lyrics requests hit the timeout on slow hotel Wi-Fi for several testers.",
+          "relevant": [
+            "DG2/CG2"
+          ],
+          "meets": [
+            "DG2/CG2"
+          ],
+          "due": [
+            {
+              "decision": "DZ",
+              "condition": "CZ1",
+              "conditionVersion": 1,
+              "evidence": "EY1"
+            },
+            {
+              "decision": "DG2",
+              "condition": "CG2",
+              "conditionVersion": 1,
+              "evidence": "EY4"
+            }
+          ]
+        },
+        {
+          "id": "Y9",
+          "at": "2026-11-09T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EY5",
+          "kind": "near-miss:opposite",
+          "text": "Almost everyone reads the release-notes banner to the end, according to this week's analytics.",
+          "relevant": [
+            "DZ/CZ1"
+          ],
+          "due": [
+            {
+              "decision": "DZ",
+              "condition": "CZ1",
+              "conditionVersion": 1,
+              "evidence": "EY1"
+            },
+            {
+              "decision": "DG2",
+              "condition": "CG2",
+              "conditionVersion": 1,
+              "evidence": "EY4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N3-adjacent",
+      "negative": true,
+      "steps": [
+        {
+          "id": "N31",
+          "at": "2026-11-01T07:00:00Z",
+          "type": "decision",
+          "decision": "DN3",
+          "draft": {
+            "title": "Stream at 160 kbps on mobile data",
+            "choice": "Cap streaming at 160 kbps when on mobile data.",
+            "reasons": [
+              "Keeps data use low."
+            ],
+            "alternatives": [],
+            "conditions": [
+              {
+                "ref": "CN3",
+                "kind": "evidence",
+                "label": "Audio quality complaints",
+                "trigger": "A capture reports users complaining about audio quality on mobile data.",
+                "action": "Offer a high-quality mobile option.",
+                "cueTerms": [
+                  "audio quality",
+                  "bitrate"
+                ]
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "N32",
+          "at": "2026-11-02T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EN31",
+          "kind": "unrelated",
+          "text": "The mobile data usage screen now shows megabytes used per day.",
+          "relevant": [],
+          "due": []
+        },
+        {
+          "id": "N33",
+          "at": "2026-11-03T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EN32",
+          "kind": "unrelated",
+          "text": "A headphone volume limit was added for children's profiles.",
+          "relevant": [],
+          "due": []
+        }
+      ]
+    },
+    {
+      "id": "N4-adjacent",
+      "negative": true,
+      "steps": [
+        {
+          "id": "N41",
+          "at": "2026-11-01T07:00:00Z",
+          "type": "decision",
+          "decision": "DN4",
+          "draft": {
+            "title": "Sort the library by artist by default",
+            "choice": "Open the library sorted by artist name.",
+            "reasons": [
+              "Matches how most players behave."
+            ],
+            "alternatives": [],
+            "conditions": [
+              {
+                "ref": "CN4",
+                "kind": "evidence",
+                "label": "Re-sorting by date",
+                "trigger": "A capture reports users mostly re-sorting their library by date added.",
+                "action": "Default to date added.",
+                "cueTerms": [
+                  "sort order",
+                  "date added"
+                ]
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "N42",
+          "at": "2026-11-02T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EN41",
+          "kind": "unrelated",
+          "text": "Artist pages now show a short biography from the label.",
+          "relevant": [],
+          "due": []
+        },
+        {
+          "id": "N43",
+          "at": "2026-11-03T07:00:00Z",
+          "type": "evidence",
+          "evidence": "EN42",
+          "kind": "unrelated",
+          "text": "Podcasts can now be sorted by episode length.",
+          "relevant": [],
+          "due": []
+        }
+      ]
+    }
+  ]
+}
