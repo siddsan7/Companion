@@ -161,3 +161,35 @@ test('determinism: arm E gives bit-identical scores and the same choices in two 
   expect(a.added).toEqual(['C1', 'C2']);
   expect(a.scores.find(item => item[0] === 'C1')[1]).toBe(a.scores.find(item => item[0] === 'C2')[1]);
 });
+
+test('frozen retrieval decisions apply each eligibility check before preferring C', () => {
+  const { decide } = require('../scripts/retrieval-arms/score-comparison.cjs');
+  const { decisionTable } = require('../scripts/retrieval-arms/freeze.json');
+  // Aggregate counters only. Nine non-trigger captures permit two added off-target pairs.
+  const result = (retrieved, offTarget = 0, kept = 8, of = 12) => ({
+    matcherCandidates: 8, matcherKept: kept, paraphrase: { of, retrieved },
+    volume: { total: { events: 21, offTarget }, classes: { 'true trigger': { events: 12 } } }
+  });
+  const control = result(1);
+  const score = (C, E) => decide({ control, C, E }, decisionTable);
+  expect(score(result(4, 2), result(6)).retrievalChoice).toBe('C');
+  expect(score(result(4, 2), result(7)).retrievalChoice).toBe('E');
+  expect(score(result(3), result(5)).retrievalChoice).toBe('E');
+  expect(score(result(4), result(10, 3)).retrievalChoice).toBe('C');
+  expect(score(result(4, 0, 7), result(3)).retrievalChoice).toBeNull();
+  expect(score(result(4, 3, 7), result(3)).checks.C.failures).toEqual(['lost matcher candidate', 'added off-target budget exceeded']);
+  expect(score(result(4, 2), result(6)).budget).toBe(2);
+  expect(() => decide({ control: result(0, 0, 8, 11) }, decisionTable)).toThrow('Too few');
+  expect(() => score(result(4, 0, 8, 13), result(6))).toThrow('Different due paraphrase');
+});
+
+test('a failed fixture hash check preserves the attempted input and gives no decision', ({}, testInfo) => {
+  const fixture = path.join(__dirname, 'fixtures/revisit-replay/fixture-v1.json');
+  const output = testInfo.outputPath('failed-comparison');
+  const expectedHash = '0'.repeat(64);
+  const run = spawnSync(process.execPath, [require.resolve('../scripts/retrieval-arms/score-comparison.cjs'), fixture, expectedHash, output]);
+  expect(run.status).toBe(1);
+  const failure = JSON.parse(fs.readFileSync(path.join(output, 'error.json'), 'utf8'));
+  expect(failure).toMatchObject({ status: 'invalid', fixtureFile: fixture, expectedHash, message: 'Fixture hash differs from the frozen hash.' });
+  expect(fs.existsSync(path.join(output, 'report.json'))).toBe(false);
+});

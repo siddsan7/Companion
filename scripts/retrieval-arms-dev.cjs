@@ -120,7 +120,7 @@ async function sweep() {
   const lexicalRows = await sweepArm(data, variant => createLexicalArm({ ...config.lexical, ...variant }), lexicalGrid, 'floor');
   const started = Date.now();
   const embeddingRows = await sweepArm(data, variant => createEmbeddingArm({ ...config.embedding, ...variant }), embeddingGrid, 'tau');
-  const embedSeconds = (Date.now() - started) / 1000;
+  console.log(`Arm E scoring time for the whole sweep: ${((Date.now() - started) / 1000).toFixed(1)} s.`);
   const firstC = choose(lexicalRows, 'floor'), firstE = choose(embeddingRows, 'tau');
   const bestC = choose(lexicalRows, 'floor', ['v1', 'v2', 'dev']), bestE = choose(embeddingRows, 'tau', ['v1', 'v2', 'dev']);
   const cLabel = row => `C fold=${row.fold} floor=${row.floor} k=${row.k}`, eLabel = row => `E ${row.sentences ? 'sentences' : 'paragraphs'} τ=${row.tau} k=${row.k}`;
@@ -150,7 +150,7 @@ ${bestC ? table([bestC], cLabel) : 'Arm C: no setting stays within the budget.'}
 
 ${bestE ? table([bestE], eLabel) : 'Arm E: no setting stays within the budget.'}
 
-Most v1 + v2 paraphrase triggers any arm E setting retrieves, ignoring volume: ${ceiling} of ${control.sets.v1.paraphraseOf + control.sets.v2.paraphraseOf}. Arm E scoring time for the whole sweep: ${embedSeconds.toFixed(0)} s.
+Most v1 + v2 paraphrase triggers any arm E setting retrieves, ignoring volume: ${ceiling} of ${control.sets.v1.paraphraseOf + control.sets.v2.paraphraseOf}.
 
 ## Arm C, every setting
 

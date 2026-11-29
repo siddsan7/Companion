@@ -4,6 +4,9 @@
 # Fixtures are byte-level producer contracts.
 tests/fixtures/** text eol=lf
 
+# The development sweep writes LF on every platform.
+docs/evaluation/retrieval-arms/development-sweep.md text eol=lf
+
 # Finalized manifests hash exact producer bytes, including Windows CRLF.
 tests/fixtures/reel-review/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 
