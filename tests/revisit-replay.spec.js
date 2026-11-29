@@ -79,11 +79,17 @@ test('Stage records: stage at the due step, miss attribution and candidate volum
   // A same-step deletion: the stage is judged from the state before the deletion.
   const deleted = structuredClone(runs);
   deleted[0].records[1].candidateStates = [state('c1', c1, 'withdrawn')];
-  deleted[0].records[1].atCapture = { notices: [pair('D', 'C', 'E1')], candidateStates: [state('c1', c1, 'meets', { outcome: 'meets', attempts: 1 })] };
+  deleted[0].records[1].atCapture = { evidence: 'E1', notices: [pair('D', 'C', 'E1')], candidateStates: [state('c1', c1, 'meets', { outcome: 'meets', attempts: 1 })] };
   expect(replay.stageTrace(toy, deleted)[0]).toMatchObject({ stage: 'gate: meets', notice: true });
   // Volume counts the deleted capture's candidate as it stood before the deletion.
   deleted[0].records[1].candidates = [{ ...c1, status: 'withdrawn' }];
   expect(replay.retrievalVolume(toy, deleted).classes['true trigger'].forGate).toBe(2);
+  expect(replay.retrievalVolume(toy, runs).deletedWithoutSnapshot).toBe(0);
+  // A malformed reply returns the candidate to pending; it is not "gate not run".
+  const invalid = structuredClone(runs);
+  invalid[0].records[1].candidateStates = [state('c1', c1, 'pending', { attempts: 1, invalidReplies: 1 })];
+  expect(missAttribution(invalid)(c1, 0, 1)).toBe('invalid gate reply');
+  expect(replay.stageTrace(toy, invalid)[0].stage).toBe('sent, invalid reply');
   expect(replay.retrievalVolume(toy, runs)).toEqual({
     classes: {
       'true trigger': { events: 2, pairs: 4, created: 2, forGate: 2, offTarget: 1 },
@@ -91,7 +97,7 @@ test('Stage records: stage at the due step, miss attribution and candidate volum
       'negative timeline': { events: 1, pairs: 1, created: 1, forGate: 1, offTarget: 1 }
     },
     total: { events: 4, pairs: 7, created: 5, forGate: 4, offTarget: 3 },
-    wrongCondition: 1, maxPerEvent: 1
+    wrongCondition: 1, maxPerEvent: 1, deletedWithoutSnapshot: 0
   });
 });
 
@@ -145,6 +151,7 @@ test('Stage records: a capture deleted in its own step keeps the gate reply and 
   const run = await runTimeline({ ...timeline, steps: timeline.steps.slice(0, 2) }, { electron, gate, automatic: true });
   const deletion = run.records[1];
   expect(deletion.notices).toEqual([]);
+  expect(deletion.atCapture.evidence).toBe('ED1');
   expect(deletion.atCapture.notices).toEqual([{ decision: 'DD', condition: 'CD1', conditionVersion: 1, evidence: 'ED1' }]);
   expect(deletion.atCapture.candidateStates).toContainEqual(expect.objectContaining({ evidence: 'ED1', outcome: 'meets', attempts: 1, invalidReplies: 0 }));
   expect(deletion.candidateStates).toContainEqual(expect.objectContaining({ evidence: 'ED1', outcome: 'meets' }));

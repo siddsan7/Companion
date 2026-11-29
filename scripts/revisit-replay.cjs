@@ -19,9 +19,11 @@ function missAttribution(runs) {
   return (entry, timelineIndex, stepIndex) => {
     if (entry.evidence.startsWith('clock:')) return 'due check miss';
     const record = runs[timelineIndex].records[stepIndex];
-    const states = record?.atCapture?.candidateStates || record?.candidateStates || runs[timelineIndex].finalCandidates;
+    const states = replay.statesAtDue(record, entry) || runs[timelineIndex].finalCandidates;
     const candidate = states.find(item => item.decision === entry.decision && item.condition === entry.condition && item.conditionVersion === entry.conditionVersion && item.evidence === entry.evidence);
     if (!candidate) return 'retrieval miss';
+    // A malformed reply returns the candidate to pending; only stage records can tell.
+    if (candidate.invalidReplies && !candidate.outcome) return 'invalid gate reply';
     return ['pending', 'held', 'held-oversize', 'sending'].includes(candidate.status) ? 'gate not run' : 'gate miss';
   };
 }
@@ -152,7 +154,7 @@ A pair is one active evidence condition considered for one capture. "For the gat
 
 ${volumeTable(result.volume)}
 
-Most candidates for the gate from one capture: ${result.volume.maxPerEvent}. Off-target candidates for a different condition on a true-trigger capture: ${result.volume.wrongCondition}.
+Most candidates for the gate from one capture: ${result.volume.maxPerEvent}. Off-target candidates for a different condition on a true-trigger capture: ${result.volume.wrongCondition}.${result.volume.deletedWithoutSnapshot ? ` These raw outputs predate stage records, so ${result.volume.deletedWithoutSnapshot} capture(s) deleted in their own step are counted after the deletion and the gate counts are low by their candidates.` : ''}
 ${result.trace ? `
 ### Proposed system: stage reached at the due step
 

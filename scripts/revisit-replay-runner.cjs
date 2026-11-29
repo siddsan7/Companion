@@ -57,8 +57,10 @@ async function runTimeline(timeline, { electron, gate = null, automatic = false,
       evidence: notice.evidence.clock ? `clock:${notice.evidence.clock}` : evidenceRefs.get(`${notice.evidence.key}#${notice.evidence.digest}`) || `unlabelled:${notice.evidence.key}`
     });
     // Every candidate's stage at a moment in the run, under a label that is stable across
-    // steps (c1, c2, ... in creation order). An invalid reply is a failed attempt that
-    // carries the model's reply; a transport failure carries none.
+    // steps (c1, c2, ... in creation order). A request skipped after an earlier one
+    // stopped the batch is recorded by the app as a "not sent" attempt and is not counted.
+    // An invalid reply is a failed attempt that carries the model's reply; a transport
+    // failure carries none.
     const candidateLabels = new Map();
     const candidateStates = state => (state?.candidates || []).map(candidate => {
       if (!candidateLabels.has(candidate.id)) candidateLabels.set(candidate.id, `c${candidateLabels.size + 1}`);
@@ -66,7 +68,7 @@ async function runTimeline(timeline, { electron, gate = null, automatic = false,
         candidate: candidateLabels.get(candidate.id),
         decision: decisionRefs.get(candidate.decision.id), condition: conditionRefs.get(candidate.condition.id), conditionVersion: candidate.condition.version,
         evidence: evidenceRefs.get(`${candidate.evidence.key}#${candidate.evidence.digest}`), status: candidate.status, outcome: candidate.outcome || null,
-        attempts: candidate.attempts.length, invalidReplies: candidate.attempts.filter(attempt => attempt.status === 'failed' && attempt.reply !== undefined).length
+        attempts: candidate.attempts.filter(attempt => attempt.status !== 'not sent').length, invalidReplies: candidate.attempts.filter(attempt => attempt.status === 'failed' && attempt.reply !== undefined).length
       };
     });
     for (const step of timeline.steps) {
@@ -103,6 +105,7 @@ async function runTimeline(timeline, { electron, gate = null, automatic = false,
           // Record what retrieval and the gate did before the same-step deletion hides it.
           const beforeRemoval = await readState();
           atCapture = {
+            evidence: step.evidence,
             notices: (beforeRemoval?.notices || []).filter(notice => !noticeIds.has(notice.id)).map(mapNotice),
             candidateStates: candidateStates(beforeRemoval)
           };

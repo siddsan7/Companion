@@ -193,15 +193,21 @@ function candidateStage(candidate) {
   if (candidate.attempts) return 'sent, no reply';
   return 'not sent';
 }
+// The candidate states that judge one due entry: for the capture deleted in that step, as
+// it stood before the deletion (atCapture); otherwise at the end of the step. Null when
+// the run predates stage records.
+function statesAtDue(record, entry) {
+  if (!Array.isArray(record?.candidateStates)) return null;
+  return record.atCapture && entry.evidence === record.atCapture.evidence ? record.atCapture.candidateStates : record.candidateStates;
+}
 function stageTrace(fixture, runs) {
   if (!runs.every(run => run.records.every(record => Array.isArray(record.candidateStates)))) return null;
   const rows = [];
   fixture.timelines.forEach((timeline, t) => labelSteps(timeline).forEach(({ step, added }, s) => {
-    // A same-step deletion is recorded separately (atCapture); judge the stage before it.
-    const record = runs[t].records[s], states = record.atCapture?.candidateStates || record.candidateStates;
+    const record = runs[t].records[s];
     for (const entry of added) {
       if (entry.evidence.startsWith('clock:')) continue;
-      const candidate = states.find(item => sameTarget(item, entry));
+      const candidate = statesAtDue(record, entry).find(item => sameTarget(item, entry));
       const notice = [...record.notices, ...(record.atCapture?.notices || [])].some(item => key(item) === key(entry));
       rows.push({ timeline: timeline.id, step: step.id, kind: entry.kind, due: entry, stage: candidate ? candidateStage(candidate) : 'no candidate', notice });
     }
@@ -219,10 +225,12 @@ const evidenceClass = (timeline, step) => timeline.negative ? 'negative timeline
 const volumeFields = ['events', 'pairs', 'created', 'forGate', 'offTarget'];
 function retrievalVolume(fixture, runs) {
   const classes = {}, perEvent = [];
-  let wrongCondition = 0;
+  let wrongCondition = 0, deletedWithoutSnapshot = 0;
   fixture.timelines.forEach((timeline, t) => timeline.steps.forEach((step, s) => {
     if (step.type !== 'evidence') return;
     const record = runs[t].records[s], name = evidenceClass(timeline, step);
+    // Raw outputs recorded before stage records have no pre-deletion state.
+    if (step.deleteAfter && !record.atCapture) deletedWithoutSnapshot++;
     const pairs = record.events.filter(event => event.evidence === step.evidence).reduce((sum, event) => sum + event.considered, 0);
     const created = record.candidates.filter(candidate => candidate.evidence === step.evidence);
     const statusBeforeRemoval = candidate => record.atCapture?.candidateStates.find(item => sameTarget(item, candidate))?.status ?? candidate.status;
@@ -234,7 +242,7 @@ function retrievalVolume(fixture, runs) {
     perEvent.push(forGate.length);
   }));
   const total = Object.fromEntries(volumeFields.map(field => [field, Object.values(classes).reduce((sum, row) => sum + row[field], 0)]));
-  return { classes, total, wrongCondition, maxPerEvent: perEvent.length ? Math.max(...perEvent) : 0 };
+  return { classes, total, wrongCondition, maxPerEvent: perEvent.length ? Math.max(...perEvent) : 0, deletedWithoutSnapshot };
 }
 
-module.exports = { validateFixture, fixtureHash, labelSteps, perfectAnswers, labelledMatch, score, documentSearch, triggerKinds, nearMissKinds, key, candidateStage, stageTrace, retrievalVolume };
+module.exports = { validateFixture, fixtureHash, labelSteps, perfectAnswers, labelledMatch, score, documentSearch, triggerKinds, nearMissKinds, key, candidateStage, statesAtDue, stageTrace, retrievalVolume };
