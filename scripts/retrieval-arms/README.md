@@ -23,7 +23,7 @@ node scripts/retrieval-arms-dev.cjs sweep
 
 `fetch-model.cjs` downloads the two model files (90.4 MB and 232 KB) from Hugging Face at the pinned revision into the git-ignored `.retrieval-cache/` folder and checks their SHA-256. `record` replays the development fixtures through the desktop app; `sweep` scores both arms offline over the recorded runs. Every number they produce is **development, seen**.
 
-`runtime-probe.cjs` loads arm E's runtime and model in a given process (Node, the Electron main process, or a packaged-layout `Companion.exe` without a window) and reports load time, memory and a hash of the vectors.
+`runtime-probe.cjs` loads arm E's runtime and model in a given process (Node, the Electron main process, or a packaged-layout `Companion.exe` without a window) and reports load time, memory and a hash of the vectors. `packaged-probe.cjs` lays out a temporary folder the way the MSI installs Companion, adds only the runtime files and model arm E needs, runs that probe twice as `Companion.exe` with no window, and deletes the folder.
 
 ## Third-party data and licences
 

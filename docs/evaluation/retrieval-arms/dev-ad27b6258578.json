@@ -1,0 +1,1614 @@
+{
+  "fixture": "tests/fixtures/revisit-replay/development/retrieval-dev-cases.json",
+  "sha256": "ccfeeb85a5714fac2f92b33c0fbd284eadff951860621b06516efa3067303a6d",
+  "commit": "ad27b6258578e023af3966374016686c15f798ee",
+  "dirty": false,
+  "generatedAt": "2026-11-29T05:22:11.589Z",
+  "gate": "closed",
+  "label": "development, seen",
+  "runs": [
+    {
+      "records": [
+        {
+          "step": "X1",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "X2",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "X3",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EX1",
+              "outcome": "no candidate",
+              "considered": 2
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "19ae777b-35d2-4b07-8be3-ea71fef79ead",
+              "blocked": false,
+              "latest": {
+                "ref": "DX",
+                "decision_id": "19ae777b-35d2-4b07-8be3-ea71fef79ead",
+                "version": 1,
+                "state": "active",
+                "choice": "Store resized album artwork in a local disk cache.",
+                "reasons": [
+                  "Artwork loads instantly offline.",
+                  "Cuts image downloads on mobile data."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CX1",
+                    "id": "21578e93-33ec-453e-b5d5-ac2fa1125567",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Artwork cache size",
+                    "trigger": "A capture reports the artwork cache using more than 2 GB of disk space on a user's device.",
+                    "cue_terms": [
+                      "artwork cache",
+                      "disk space"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "456d993b-21f6-48ba-8658-4e1be3007ab0",
+              "blocked": false,
+              "latest": {
+                "ref": "DY",
+                "decision_id": "456d993b-21f6-48ba-8658-4e1be3007ab0",
+                "version": 1,
+                "state": "active",
+                "choice": "Record every play in a local history database on the device.",
+                "reasons": [
+                  "Powers recommendations without a server."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CY1",
+                    "id": "83528804-ce15-4404-9a8c-f41bcebba84b",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "History database size",
+                    "trigger": "A capture reports the listening history database growing beyond 500 MB.",
+                    "cue_terms": [
+                      "history database",
+                      "500 mb"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "X4",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EX2",
+              "outcome": "no candidate",
+              "considered": 2
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "19ae777b-35d2-4b07-8be3-ea71fef79ead",
+              "blocked": false,
+              "latest": {
+                "ref": "DX",
+                "decision_id": "19ae777b-35d2-4b07-8be3-ea71fef79ead",
+                "version": 1,
+                "state": "active",
+                "choice": "Store resized album artwork in a local disk cache.",
+                "reasons": [
+                  "Artwork loads instantly offline.",
+                  "Cuts image downloads on mobile data."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CX1",
+                    "id": "21578e93-33ec-453e-b5d5-ac2fa1125567",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Artwork cache size",
+                    "trigger": "A capture reports the artwork cache using more than 2 GB of disk space on a user's device.",
+                    "cue_terms": [
+                      "artwork cache",
+                      "disk space"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "456d993b-21f6-48ba-8658-4e1be3007ab0",
+              "blocked": false,
+              "latest": {
+                "ref": "DY",
+                "decision_id": "456d993b-21f6-48ba-8658-4e1be3007ab0",
+                "version": 1,
+                "state": "active",
+                "choice": "Record every play in a local history database on the device.",
+                "reasons": [
+                  "Powers recommendations without a server."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CY1",
+                    "id": "83528804-ce15-4404-9a8c-f41bcebba84b",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "History database size",
+                    "trigger": "A capture reports the listening history database growing beyond 500 MB.",
+                    "cue_terms": [
+                      "history database",
+                      "500 mb"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "X5",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EX3",
+              "outcome": "no candidate",
+              "considered": 2
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "19ae777b-35d2-4b07-8be3-ea71fef79ead",
+              "blocked": false,
+              "latest": {
+                "ref": "DX",
+                "decision_id": "19ae777b-35d2-4b07-8be3-ea71fef79ead",
+                "version": 1,
+                "state": "active",
+                "choice": "Store resized album artwork in a local disk cache.",
+                "reasons": [
+                  "Artwork loads instantly offline.",
+                  "Cuts image downloads on mobile data."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CX1",
+                    "id": "21578e93-33ec-453e-b5d5-ac2fa1125567",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Artwork cache size",
+                    "trigger": "A capture reports the artwork cache using more than 2 GB of disk space on a user's device.",
+                    "cue_terms": [
+                      "artwork cache",
+                      "disk space"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "456d993b-21f6-48ba-8658-4e1be3007ab0",
+              "blocked": false,
+              "latest": {
+                "ref": "DY",
+                "decision_id": "456d993b-21f6-48ba-8658-4e1be3007ab0",
+                "version": 1,
+                "state": "active",
+                "choice": "Record every play in a local history database on the device.",
+                "reasons": [
+                  "Powers recommendations without a server."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CY1",
+                    "id": "83528804-ce15-4404-9a8c-f41bcebba84b",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "History database size",
+                    "trigger": "A capture reports the listening history database growing beyond 500 MB.",
+                    "cue_terms": [
+                      "history database",
+                      "500 mb"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "X6",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EX4",
+              "outcome": "no candidate",
+              "considered": 2
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "19ae777b-35d2-4b07-8be3-ea71fef79ead",
+              "blocked": false,
+              "latest": {
+                "ref": "DX",
+                "decision_id": "19ae777b-35d2-4b07-8be3-ea71fef79ead",
+                "version": 1,
+                "state": "active",
+                "choice": "Store resized album artwork in a local disk cache.",
+                "reasons": [
+                  "Artwork loads instantly offline.",
+                  "Cuts image downloads on mobile data."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CX1",
+                    "id": "21578e93-33ec-453e-b5d5-ac2fa1125567",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Artwork cache size",
+                    "trigger": "A capture reports the artwork cache using more than 2 GB of disk space on a user's device.",
+                    "cue_terms": [
+                      "artwork cache",
+                      "disk space"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "456d993b-21f6-48ba-8658-4e1be3007ab0",
+              "blocked": false,
+              "latest": {
+                "ref": "DY",
+                "decision_id": "456d993b-21f6-48ba-8658-4e1be3007ab0",
+                "version": 1,
+                "state": "active",
+                "choice": "Record every play in a local history database on the device.",
+                "reasons": [
+                  "Powers recommendations without a server."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CY1",
+                    "id": "83528804-ce15-4404-9a8c-f41bcebba84b",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "History database size",
+                    "trigger": "A capture reports the listening history database growing beyond 500 MB.",
+                    "cue_terms": [
+                      "history database",
+                      "500 mb"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "X7",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DX",
+              "condition": "CX1",
+              "conditionVersion": 1,
+              "evidence": "EX5",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: artwork cache, disk space",
+                "Trigger words also present: artwork, cache, space"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EX5",
+              "outcome": "candidates",
+              "considered": 2
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DX",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EX5",
+              "matchedVersion": 1,
+              "shared": [
+                "artwork",
+                "cache",
+                "disk"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DX",
+              "condition": "CX1",
+              "conditionVersion": 1,
+              "evidence": "EX5",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "19ae777b-35d2-4b07-8be3-ea71fef79ead",
+              "blocked": false,
+              "latest": {
+                "ref": "DX",
+                "decision_id": "19ae777b-35d2-4b07-8be3-ea71fef79ead",
+                "version": 1,
+                "state": "active",
+                "choice": "Store resized album artwork in a local disk cache.",
+                "reasons": [
+                  "Artwork loads instantly offline.",
+                  "Cuts image downloads on mobile data."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CX1",
+                    "id": "21578e93-33ec-453e-b5d5-ac2fa1125567",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Artwork cache size",
+                    "trigger": "A capture reports the artwork cache using more than 2 GB of disk space on a user's device.",
+                    "cue_terms": [
+                      "artwork cache",
+                      "disk space"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "456d993b-21f6-48ba-8658-4e1be3007ab0",
+              "blocked": false,
+              "latest": {
+                "ref": "DY",
+                "decision_id": "456d993b-21f6-48ba-8658-4e1be3007ab0",
+                "version": 1,
+                "state": "active",
+                "choice": "Record every play in a local history database on the device.",
+                "reasons": [
+                  "Powers recommendations without a server."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CY1",
+                    "id": "83528804-ce15-4404-9a8c-f41bcebba84b",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "History database size",
+                    "trigger": "A capture reports the listening history database growing beyond 500 MB.",
+                    "cue_terms": [
+                      "history database",
+                      "500 mb"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "X8",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DX",
+              "condition": "CX1",
+              "conditionVersion": 1,
+              "evidence": "EX6",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: disk space",
+                "Trigger words also present: artwork, space"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EX6",
+              "outcome": "candidates",
+              "considered": 2
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DX",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EX6",
+              "matchedVersion": 1,
+              "shared": [
+                "disk",
+                "artwork"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DX",
+              "condition": "CX1",
+              "conditionVersion": 1,
+              "evidence": "EX5",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DX",
+              "condition": "CX1",
+              "conditionVersion": 1,
+              "evidence": "EX6",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "19ae777b-35d2-4b07-8be3-ea71fef79ead",
+              "blocked": false,
+              "latest": {
+                "ref": "DX",
+                "decision_id": "19ae777b-35d2-4b07-8be3-ea71fef79ead",
+                "version": 1,
+                "state": "active",
+                "choice": "Store resized album artwork in a local disk cache.",
+                "reasons": [
+                  "Artwork loads instantly offline.",
+                  "Cuts image downloads on mobile data."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CX1",
+                    "id": "21578e93-33ec-453e-b5d5-ac2fa1125567",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Artwork cache size",
+                    "trigger": "A capture reports the artwork cache using more than 2 GB of disk space on a user's device.",
+                    "cue_terms": [
+                      "artwork cache",
+                      "disk space"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "456d993b-21f6-48ba-8658-4e1be3007ab0",
+              "blocked": false,
+              "latest": {
+                "ref": "DY",
+                "decision_id": "456d993b-21f6-48ba-8658-4e1be3007ab0",
+                "version": 1,
+                "state": "active",
+                "choice": "Record every play in a local history database on the device.",
+                "reasons": [
+                  "Powers recommendations without a server."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CY1",
+                    "id": "83528804-ce15-4404-9a8c-f41bcebba84b",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "History database size",
+                    "trigger": "A capture reports the listening history database growing beyond 500 MB.",
+                    "cue_terms": [
+                      "history database",
+                      "500 mb"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "finalCandidates": [
+        {
+          "condition": "CX1",
+          "conditionVersion": 1,
+          "decision": "DX",
+          "evidence": "EX5",
+          "status": "pending"
+        },
+        {
+          "condition": "CX1",
+          "conditionVersion": 1,
+          "decision": "DX",
+          "evidence": "EX6",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "step": "Y1",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "Y2",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "Y3",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "Y4",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "Y5",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EY1",
+              "outcome": "no candidate",
+              "considered": 4
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "88789958-e149-4327-a536-e4befd60ed03",
+              "blocked": false,
+              "latest": {
+                "ref": "DZ",
+                "decision_id": "88789958-e149-4327-a536-e4befd60ed03",
+                "version": 1,
+                "state": "active",
+                "choice": "Announce each release with a banner at the top of the library screen.",
+                "reasons": [
+                  "No email list needed."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CZ1",
+                    "id": "02e33883-7f8a-471e-ba5a-1aa07a526c3f",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Banner ignored",
+                    "trigger": "A capture reports that most users close the release-notes banner without reading it.",
+                    "cue_terms": [
+                      "banner",
+                      "dismissed"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "5af2e45e-c05d-45e8-ace1-ff8f9e49775f",
+              "blocked": false,
+              "latest": {
+                "ref": "DG1",
+                "decision_id": "5af2e45e-c05d-45e8-ace1-ff8f9e49775f",
+                "version": 1,
+                "state": "active",
+                "choice": "Ship ten fixed equaliser presets and no custom bands.",
+                "reasons": [
+                  "Simpler settings screen."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG1",
+                    "id": "5d8d9e84-9b03-416f-bb03-2bf0db1ab8b5",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Custom bands requested",
+                    "trigger": "A capture reports repeated requests for custom equaliser bands.",
+                    "cue_terms": [
+                      "equaliser",
+                      "custom bands"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "af3f30dc-701e-4517-a9f2-e6a5b098edc3",
+              "blocked": false,
+              "latest": {
+                "ref": "DG2",
+                "decision_id": "af3f30dc-701e-4517-a9f2-e6a5b098edc3",
+                "version": 1,
+                "state": "active",
+                "choice": "Download lyrics only when the lyrics view is opened.",
+                "reasons": [
+                  "Saves storage."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG2",
+                    "id": "0c5a769c-cf23-4b83-ac31-428bf93ca794",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Lyrics timeouts",
+                    "trigger": "A capture reports lyrics requests timing out for users.",
+                    "cue_terms": [
+                      "lyrics",
+                      "timeout"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d1c9df64-09c8-4713-ba83-412e750c6858",
+              "blocked": false,
+              "latest": {
+                "ref": "DG3",
+                "decision_id": "d1c9df64-09c8-4713-ba83-412e750c6858",
+                "version": 1,
+                "state": "active",
+                "choice": "Leave crossfade disabled for new installs.",
+                "reasons": [
+                  "Some albums are gapless."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG3",
+                    "id": "7493c953-e1da-4f27-b1b0-4df2b9ca6d92",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Crossfade turned on",
+                    "trigger": "A capture reports most users turning crossfade on manually.",
+                    "cue_terms": [
+                      "crossfade"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "Y6",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EY2",
+              "outcome": "no candidate",
+              "considered": 4
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "88789958-e149-4327-a536-e4befd60ed03",
+              "blocked": false,
+              "latest": {
+                "ref": "DZ",
+                "decision_id": "88789958-e149-4327-a536-e4befd60ed03",
+                "version": 1,
+                "state": "active",
+                "choice": "Announce each release with a banner at the top of the library screen.",
+                "reasons": [
+                  "No email list needed."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CZ1",
+                    "id": "02e33883-7f8a-471e-ba5a-1aa07a526c3f",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Banner ignored",
+                    "trigger": "A capture reports that most users close the release-notes banner without reading it.",
+                    "cue_terms": [
+                      "banner",
+                      "dismissed"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "5af2e45e-c05d-45e8-ace1-ff8f9e49775f",
+              "blocked": false,
+              "latest": {
+                "ref": "DG1",
+                "decision_id": "5af2e45e-c05d-45e8-ace1-ff8f9e49775f",
+                "version": 1,
+                "state": "active",
+                "choice": "Ship ten fixed equaliser presets and no custom bands.",
+                "reasons": [
+                  "Simpler settings screen."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG1",
+                    "id": "5d8d9e84-9b03-416f-bb03-2bf0db1ab8b5",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Custom bands requested",
+                    "trigger": "A capture reports repeated requests for custom equaliser bands.",
+                    "cue_terms": [
+                      "equaliser",
+                      "custom bands"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "af3f30dc-701e-4517-a9f2-e6a5b098edc3",
+              "blocked": false,
+              "latest": {
+                "ref": "DG2",
+                "decision_id": "af3f30dc-701e-4517-a9f2-e6a5b098edc3",
+                "version": 1,
+                "state": "active",
+                "choice": "Download lyrics only when the lyrics view is opened.",
+                "reasons": [
+                  "Saves storage."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG2",
+                    "id": "0c5a769c-cf23-4b83-ac31-428bf93ca794",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Lyrics timeouts",
+                    "trigger": "A capture reports lyrics requests timing out for users.",
+                    "cue_terms": [
+                      "lyrics",
+                      "timeout"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d1c9df64-09c8-4713-ba83-412e750c6858",
+              "blocked": false,
+              "latest": {
+                "ref": "DG3",
+                "decision_id": "d1c9df64-09c8-4713-ba83-412e750c6858",
+                "version": 1,
+                "state": "active",
+                "choice": "Leave crossfade disabled for new installs.",
+                "reasons": [
+                  "Some albums are gapless."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG3",
+                    "id": "7493c953-e1da-4f27-b1b0-4df2b9ca6d92",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Crossfade turned on",
+                    "trigger": "A capture reports most users turning crossfade on manually.",
+                    "cue_terms": [
+                      "crossfade"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "Y7",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EY3",
+              "outcome": "no candidate",
+              "considered": 4
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "88789958-e149-4327-a536-e4befd60ed03",
+              "blocked": false,
+              "latest": {
+                "ref": "DZ",
+                "decision_id": "88789958-e149-4327-a536-e4befd60ed03",
+                "version": 1,
+                "state": "active",
+                "choice": "Announce each release with a banner at the top of the library screen.",
+                "reasons": [
+                  "No email list needed."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CZ1",
+                    "id": "02e33883-7f8a-471e-ba5a-1aa07a526c3f",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Banner ignored",
+                    "trigger": "A capture reports that most users close the release-notes banner without reading it.",
+                    "cue_terms": [
+                      "banner",
+                      "dismissed"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "5af2e45e-c05d-45e8-ace1-ff8f9e49775f",
+              "blocked": false,
+              "latest": {
+                "ref": "DG1",
+                "decision_id": "5af2e45e-c05d-45e8-ace1-ff8f9e49775f",
+                "version": 1,
+                "state": "active",
+                "choice": "Ship ten fixed equaliser presets and no custom bands.",
+                "reasons": [
+                  "Simpler settings screen."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG1",
+                    "id": "5d8d9e84-9b03-416f-bb03-2bf0db1ab8b5",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Custom bands requested",
+                    "trigger": "A capture reports repeated requests for custom equaliser bands.",
+                    "cue_terms": [
+                      "equaliser",
+                      "custom bands"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "af3f30dc-701e-4517-a9f2-e6a5b098edc3",
+              "blocked": false,
+              "latest": {
+                "ref": "DG2",
+                "decision_id": "af3f30dc-701e-4517-a9f2-e6a5b098edc3",
+                "version": 1,
+                "state": "active",
+                "choice": "Download lyrics only when the lyrics view is opened.",
+                "reasons": [
+                  "Saves storage."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG2",
+                    "id": "0c5a769c-cf23-4b83-ac31-428bf93ca794",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Lyrics timeouts",
+                    "trigger": "A capture reports lyrics requests timing out for users.",
+                    "cue_terms": [
+                      "lyrics",
+                      "timeout"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d1c9df64-09c8-4713-ba83-412e750c6858",
+              "blocked": false,
+              "latest": {
+                "ref": "DG3",
+                "decision_id": "d1c9df64-09c8-4713-ba83-412e750c6858",
+                "version": 1,
+                "state": "active",
+                "choice": "Leave crossfade disabled for new installs.",
+                "reasons": [
+                  "Some albums are gapless."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG3",
+                    "id": "7493c953-e1da-4f27-b1b0-4df2b9ca6d92",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Crossfade turned on",
+                    "trigger": "A capture reports most users turning crossfade on manually.",
+                    "cue_terms": [
+                      "crossfade"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "Y8",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DG2",
+              "condition": "CG2",
+              "conditionVersion": 1,
+              "evidence": "EY4",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: lyrics, timeout",
+                "Trigger words also present: lyrics, requests"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EY4",
+              "outcome": "candidates",
+              "considered": 4
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DG2",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EY4",
+              "matchedVersion": 1,
+              "shared": [
+                "lyrics",
+                "requests",
+                "timeout"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DG2",
+              "condition": "CG2",
+              "conditionVersion": 1,
+              "evidence": "EY4",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "88789958-e149-4327-a536-e4befd60ed03",
+              "blocked": false,
+              "latest": {
+                "ref": "DZ",
+                "decision_id": "88789958-e149-4327-a536-e4befd60ed03",
+                "version": 1,
+                "state": "active",
+                "choice": "Announce each release with a banner at the top of the library screen.",
+                "reasons": [
+                  "No email list needed."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CZ1",
+                    "id": "02e33883-7f8a-471e-ba5a-1aa07a526c3f",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Banner ignored",
+                    "trigger": "A capture reports that most users close the release-notes banner without reading it.",
+                    "cue_terms": [
+                      "banner",
+                      "dismissed"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "5af2e45e-c05d-45e8-ace1-ff8f9e49775f",
+              "blocked": false,
+              "latest": {
+                "ref": "DG1",
+                "decision_id": "5af2e45e-c05d-45e8-ace1-ff8f9e49775f",
+                "version": 1,
+                "state": "active",
+                "choice": "Ship ten fixed equaliser presets and no custom bands.",
+                "reasons": [
+                  "Simpler settings screen."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG1",
+                    "id": "5d8d9e84-9b03-416f-bb03-2bf0db1ab8b5",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Custom bands requested",
+                    "trigger": "A capture reports repeated requests for custom equaliser bands.",
+                    "cue_terms": [
+                      "equaliser",
+                      "custom bands"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "af3f30dc-701e-4517-a9f2-e6a5b098edc3",
+              "blocked": false,
+              "latest": {
+                "ref": "DG2",
+                "decision_id": "af3f30dc-701e-4517-a9f2-e6a5b098edc3",
+                "version": 1,
+                "state": "active",
+                "choice": "Download lyrics only when the lyrics view is opened.",
+                "reasons": [
+                  "Saves storage."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG2",
+                    "id": "0c5a769c-cf23-4b83-ac31-428bf93ca794",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Lyrics timeouts",
+                    "trigger": "A capture reports lyrics requests timing out for users.",
+                    "cue_terms": [
+                      "lyrics",
+                      "timeout"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d1c9df64-09c8-4713-ba83-412e750c6858",
+              "blocked": false,
+              "latest": {
+                "ref": "DG3",
+                "decision_id": "d1c9df64-09c8-4713-ba83-412e750c6858",
+                "version": 1,
+                "state": "active",
+                "choice": "Leave crossfade disabled for new installs.",
+                "reasons": [
+                  "Some albums are gapless."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG3",
+                    "id": "7493c953-e1da-4f27-b1b0-4df2b9ca6d92",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Crossfade turned on",
+                    "trigger": "A capture reports most users turning crossfade on manually.",
+                    "cue_terms": [
+                      "crossfade"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "Y9",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [
+            {
+              "decision": "DZ",
+              "condition": "CZ1",
+              "conditionVersion": 1,
+              "evidence": "EY5",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: banner",
+                "Trigger words also present: release, notes, banner"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "evidence": "EY5",
+              "outcome": "candidates",
+              "considered": 4
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DZ",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EY5",
+              "matchedVersion": 1,
+              "shared": [
+                "release",
+                "notes",
+                "banner"
+              ]
+            }
+          ],
+          "candidateStates": [
+            {
+              "candidate": "c1",
+              "decision": "DG2",
+              "condition": "CG2",
+              "conditionVersion": 1,
+              "evidence": "EY4",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            },
+            {
+              "candidate": "c2",
+              "decision": "DZ",
+              "condition": "CZ1",
+              "conditionVersion": 1,
+              "evidence": "EY5",
+              "status": "pending",
+              "outcome": null,
+              "attempts": 0,
+              "invalidReplies": 0
+            }
+          ],
+          "ledgerAtCapture": [
+            {
+              "id": "88789958-e149-4327-a536-e4befd60ed03",
+              "blocked": false,
+              "latest": {
+                "ref": "DZ",
+                "decision_id": "88789958-e149-4327-a536-e4befd60ed03",
+                "version": 1,
+                "state": "active",
+                "choice": "Announce each release with a banner at the top of the library screen.",
+                "reasons": [
+                  "No email list needed."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CZ1",
+                    "id": "02e33883-7f8a-471e-ba5a-1aa07a526c3f",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Banner ignored",
+                    "trigger": "A capture reports that most users close the release-notes banner without reading it.",
+                    "cue_terms": [
+                      "banner",
+                      "dismissed"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "5af2e45e-c05d-45e8-ace1-ff8f9e49775f",
+              "blocked": false,
+              "latest": {
+                "ref": "DG1",
+                "decision_id": "5af2e45e-c05d-45e8-ace1-ff8f9e49775f",
+                "version": 1,
+                "state": "active",
+                "choice": "Ship ten fixed equaliser presets and no custom bands.",
+                "reasons": [
+                  "Simpler settings screen."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG1",
+                    "id": "5d8d9e84-9b03-416f-bb03-2bf0db1ab8b5",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Custom bands requested",
+                    "trigger": "A capture reports repeated requests for custom equaliser bands.",
+                    "cue_terms": [
+                      "equaliser",
+                      "custom bands"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "af3f30dc-701e-4517-a9f2-e6a5b098edc3",
+              "blocked": false,
+              "latest": {
+                "ref": "DG2",
+                "decision_id": "af3f30dc-701e-4517-a9f2-e6a5b098edc3",
+                "version": 1,
+                "state": "active",
+                "choice": "Download lyrics only when the lyrics view is opened.",
+                "reasons": [
+                  "Saves storage."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG2",
+                    "id": "0c5a769c-cf23-4b83-ac31-428bf93ca794",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Lyrics timeouts",
+                    "trigger": "A capture reports lyrics requests timing out for users.",
+                    "cue_terms": [
+                      "lyrics",
+                      "timeout"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d1c9df64-09c8-4713-ba83-412e750c6858",
+              "blocked": false,
+              "latest": {
+                "ref": "DG3",
+                "decision_id": "d1c9df64-09c8-4713-ba83-412e750c6858",
+                "version": 1,
+                "state": "active",
+                "choice": "Leave crossfade disabled for new installs.",
+                "reasons": [
+                  "Some albums are gapless."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CG3",
+                    "id": "7493c953-e1da-4f27-b1b0-4df2b9ca6d92",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Crossfade turned on",
+                    "trigger": "A capture reports most users turning crossfade on manually.",
+                    "cue_terms": [
+                      "crossfade"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "finalCandidates": [
+        {
+          "condition": "CG2",
+          "conditionVersion": 1,
+          "decision": "DG2",
+          "evidence": "EY4",
+          "status": "pending"
+        },
+        {
+          "condition": "CZ1",
+          "conditionVersion": 1,
+          "decision": "DZ",
+          "evidence": "EY5",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "records": [
+        {
+          "step": "N31",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "N32",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EN31",
+              "outcome": "no candidate",
+              "considered": 1
+            }
+          ],
+          "baseline": [
+            {
+              "decision": "DN3",
+              "condition": null,
+              "conditionVersion": null,
+              "evidence": "EN31",
+              "matchedVersion": 1,
+              "shared": [
+                "mobile",
+                "data"
+              ]
+            }
+          ],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "656ea72f-e8ec-4d79-8c68-fa5a049179f6",
+              "blocked": false,
+              "latest": {
+                "ref": "DN3",
+                "decision_id": "656ea72f-e8ec-4d79-8c68-fa5a049179f6",
+                "version": 1,
+                "state": "active",
+                "choice": "Cap streaming at 160 kbps when on mobile data.",
+                "reasons": [
+                  "Keeps data use low."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CN3",
+                    "id": "83c5d2e6-f3b3-4876-9c4c-097143d65943",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Audio quality complaints",
+                    "trigger": "A capture reports users complaining about audio quality on mobile data.",
+                    "cue_terms": [
+                      "audio quality",
+                      "bitrate"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "N33",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EN32",
+              "outcome": "no candidate",
+              "considered": 1
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "656ea72f-e8ec-4d79-8c68-fa5a049179f6",
+              "blocked": false,
+              "latest": {
+                "ref": "DN3",
+                "decision_id": "656ea72f-e8ec-4d79-8c68-fa5a049179f6",
+                "version": 1,
+                "state": "active",
+                "choice": "Cap streaming at 160 kbps when on mobile data.",
+                "reasons": [
+                  "Keeps data use low."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CN3",
+                    "id": "83c5d2e6-f3b3-4876-9c4c-097143d65943",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Audio quality complaints",
+                    "trigger": "A capture reports users complaining about audio quality on mobile data.",
+                    "cue_terms": [
+                      "audio quality",
+                      "bitrate"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "finalCandidates": []
+    },
+    {
+      "records": [
+        {
+          "step": "N41",
+          "type": "decision",
+          "notices": [],
+          "candidates": [],
+          "events": [],
+          "baseline": [],
+          "candidateStates": []
+        },
+        {
+          "step": "N42",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EN41",
+              "outcome": "no candidate",
+              "considered": 1
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "f9ccdb74-3b36-45bf-89ab-74ebf2ad8b78",
+              "blocked": false,
+              "latest": {
+                "ref": "DN4",
+                "decision_id": "f9ccdb74-3b36-45bf-89ab-74ebf2ad8b78",
+                "version": 1,
+                "state": "active",
+                "choice": "Open the library sorted by artist name.",
+                "reasons": [
+                  "Matches how most players behave."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CN4",
+                    "id": "8196c2b0-6e5d-4aa7-bba0-0cfe8ea51cb8",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Re-sorting by date",
+                    "trigger": "A capture reports users mostly re-sorting their library by date added.",
+                    "cue_terms": [
+                      "sort order",
+                      "date added"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": "N43",
+          "type": "evidence",
+          "notices": [],
+          "candidates": [],
+          "events": [
+            {
+              "evidence": "EN42",
+              "outcome": "no candidate",
+              "considered": 1
+            }
+          ],
+          "baseline": [],
+          "candidateStates": [],
+          "ledgerAtCapture": [
+            {
+              "id": "f9ccdb74-3b36-45bf-89ab-74ebf2ad8b78",
+              "blocked": false,
+              "latest": {
+                "ref": "DN4",
+                "decision_id": "f9ccdb74-3b36-45bf-89ab-74ebf2ad8b78",
+                "version": 1,
+                "state": "active",
+                "choice": "Open the library sorted by artist name.",
+                "reasons": [
+                  "Matches how most players behave."
+                ],
+                "conditions": [
+                  {
+                    "ref": "CN4",
+                    "id": "8196c2b0-6e5d-4aa7-bba0-0cfe8ea51cb8",
+                    "version": 1,
+                    "state": "active",
+                    "kind": "evidence",
+                    "label": "Re-sorting by date",
+                    "trigger": "A capture reports users mostly re-sorting their library by date added.",
+                    "cue_terms": [
+                      "sort order",
+                      "date added"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "finalCandidates": []
+    }
+  ]
+}

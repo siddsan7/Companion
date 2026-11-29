@@ -26,6 +26,7 @@ async function probe() {
   const config = JSON.parse(fs.readFileSync(configFile, 'utf8')).embedding;
   const modelDir = arg('--model-dir');
   const { createEmbedder } = require('./embedding.cjs');
+  const rssBeforeLoadMb = Math.round(process.memoryUsage().rss / 1048576);
   const loadStart = process.hrtime.bigint();
   const embedder = await createEmbedder(modelDir ? { ...config, model: { ...config.model, dir: modelDir } } : config, { baseDir: path.join(__dirname, '../..') });
   const loadMs = ms(loadStart);
@@ -43,7 +44,7 @@ async function probe() {
     process: electron ? (electron.app?.isPackaged ? 'electron main, packaged layout' : 'electron main') : 'node',
     versions: { node: process.versions.node, electron: process.versions.electron || null, modules: process.versions.modules },
     totalToFirstVectorMs: Math.round(ms(started)), loadMs: Math.round(loadMs), firstEmbedMs: Math.round(firstMs), perTextMs: Math.round(perTextMs * 10) / 10,
-    rssMb: Math.round(process.memoryUsage().rss / 1048576), peakRssMb: Math.round(process.resourceUsage().maxRSS / 1024),
+    rssBeforeLoadMb, rssMb: Math.round(process.memoryUsage().rss / 1048576), peakRssMb: Math.round(process.resourceUsage().maxRSS / 1024),
     vectorsSha256: hash.digest('hex'),
     similarities: { paraphrase: similarity(0, 1), unrelated: similarity(0, 2) }
   };

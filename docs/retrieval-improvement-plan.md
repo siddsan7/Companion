@@ -181,7 +181,7 @@ Each step is a small PR stacked on the previous one; none is pushed to `main`.
 | Step | Work | Rough size |
 | --- | --- | --- |
 | 1 | Extend the replay scorer to record each stage (4.1); no method change | 1 session |
-| 2 | Arms C and E in the harness only; E prototype checks that a runtime loads under packaged Electron; development numbers on v1/v2 | 2 sessions |
+| 2 | Arms C and E in the harness only; E prototype checks that a runtime loads under packaged Electron; development numbers on v1/v2 ([development results](retrieval-arms-development.md)) | 2 sessions |
 | 3 | Freeze configuration and decision rule (4.3) | under 1 session |
 | 4 | Write, review and freeze v3 (4.4) | 1 session |
 | 5 | Score retrieval on v3; report (4.5) | under 1 session |

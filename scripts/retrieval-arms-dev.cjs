@@ -95,14 +95,17 @@ async function sweepArm(data, build, grid, thresholdName) {
   return rows;
 }
 
-// Development choice rule, fixed before the sweep was read: on v1 and v2 together, keep
-// settings whose added off-target candidates stay within the plan's proposed budget (one
-// per four non-trigger evidence events, rounded down per fixture); among those, most
-// paraphrase triggers retrieved, then fewest added off-target, then smallest k, then the
-// highest threshold.
-function choose(rows, thresholdName) {
-  const within = rows.filter(row => ['v1', 'v2'].every(name => row.sets[name].addedOffTarget <= row.sets[name].budget));
-  const total = (row, field) => row.sets.v1[field] + row.sets.v2[field];
+// Development choice rules. Keep settings whose added off-target candidates stay within
+// the plan's proposed budget (one per four non-trigger evidence events, rounded down per
+// set) on every set named; among those, most paraphrase triggers retrieved over those
+// sets, then fewest added off-target, then smallest k, then the highest threshold.
+// Rule 1 (fixed before the first sweep) uses v1 and v2 only. It cannot separate settings
+// on volume, because no v1 or v2 capture offers an arm an off-target pair at a useful
+// score, so rule 2 (set after reading the first sweep) also applies the budget and the
+// paraphrase count to the development cases.
+function choose(rows, thresholdName, sets = ['v1', 'v2']) {
+  const within = rows.filter(row => sets.every(name => row.sets[name].addedOffTarget <= row.sets[name].budget));
+  const total = (row, field) => sets.reduce((sum, name) => sum + row.sets[name][field], 0);
   return within.sort((a, b) => total(b, 'paraphraseRetrieved') - total(a, 'paraphraseRetrieved') || total(a, 'addedOffTarget') - total(b, 'addedOffTarget') ||
     a.k - b.k || b[thresholdName] - a[thresholdName])[0] || null;
 }
@@ -118,7 +121,8 @@ async function sweep() {
   const started = Date.now();
   const embeddingRows = await sweepArm(data, variant => createEmbeddingArm({ ...config.embedding, ...variant }), embeddingGrid, 'tau');
   const embedSeconds = (Date.now() - started) / 1000;
-  const bestC = choose(lexicalRows, 'floor'), bestE = choose(embeddingRows, 'tau');
+  const firstC = choose(lexicalRows, 'floor'), firstE = choose(embeddingRows, 'tau');
+  const bestC = choose(lexicalRows, 'floor', ['v1', 'v2', 'dev']), bestE = choose(embeddingRows, 'tau', ['v1', 'v2', 'dev']);
   const cLabel = row => `C fold=${row.fold} floor=${row.floor} k=${row.k}`, eLabel = row => `E ${row.sentences ? 'sentences' : 'paragraphs'} τ=${row.tau} k=${row.k}`;
   // E's ceiling: the most paraphrases any τ retrieves, ignoring volume (plan section 8 stop rule).
   const ceiling = Math.max(...embeddingRows.map(row => row.sets.v1.paraphraseRetrieved + row.sets.v2.paraphraseRetrieved));
@@ -134,7 +138,13 @@ ${table([control], () => 'current matcher')}
 
 ## Chosen on development data
 
-Rule (fixed before reading the sweep): within the added off-target budget on both v1 and v2, most paraphrase triggers retrieved on v1 + v2, then fewest added off target, then smallest k, then highest threshold.
+Rule 1 (fixed before the first sweep): within the added off-target budget on both v1 and v2, most paraphrase triggers retrieved on v1 + v2, then fewest added off target, then smallest k, then highest threshold. On v1 and v2 an arm can add a candidate only where the current matcher made none, which is the paraphrase captures and a few unrelated ones with low scores, so the budget never binds and the rule picks the loosest setting that reaches every paraphrase:
+
+${firstC ? table([firstC], cLabel) : 'Arm C: no setting stays within the budget.'}
+
+${firstE ? table([firstE], eLabel) : 'Arm E: no setting stays within the budget.'}
+
+Rule 2 (set after reading rule 1's result; these are the proposed settings): the same, with the budget and the paraphrase count applied to v1, v2 **and** the development cases.
 
 ${bestC ? table([bestC], cLabel) : 'Arm C: no setting stays within the budget.'}
 
@@ -151,7 +161,8 @@ ${table(lexicalRows, cLabel)}
 ${table(embeddingRows, eLabel)}
 `;
   await fs.writeFile(path.join(repo, outDir, 'development-sweep.md'), markdown);
-  console.log(JSON.stringify({ control: control.sets, bestC, bestE, ceiling }, null, 2));
+  const brief = row => row && { setting: Object.fromEntries(Object.entries(row).filter(([name]) => name !== 'sets')), ...Object.fromEntries(Object.entries(row.sets).map(([name, s]) => [name, `paraphrase ${s.paraphrase}, added ${s.added}, added off target ${s.addedOffTarget} (budget ${s.budget}), excluded ${s.excluded}`])) };
+  console.log(JSON.stringify({ firstC: brief(firstC), firstE: brief(firstE), bestC: brief(bestC), bestE: brief(bestE), ceiling }, null, 2));
 }
 
 const mode = process.argv[2];
