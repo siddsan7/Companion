@@ -10,12 +10,12 @@ Every number below is **on these authored fixtures only**. The fixture is small,
 | --- | --- |
 | Fixture | `tests/fixtures/revisit-replay/fixture-v1.json`, version 1, sha256 `213f829b2186c63324af0f40d75e3260efc7dec1fe52550c8f7a9a7351418a54` |
 | Fixture content | 12 true triggers, 12 near misses, 2 negative timelines, 8 timelines |
-| Source commit | `0c7713e47367902ac3f5879a4ea84168b4966686` |
+| Source commit | `ab8b7c0e4b7850003001537c339f3e0d6adbfcdd` |
 | Model and settings | none: no model was called in this run |
 | Gate | closed: production chat readiness has not passed (D46-I10) |
 | Perfect-answer audit (D51-I04) | Set-F1 1.000 (12 / 0 / 0) |
-| Raw outputs | `docs/evaluation/revisit-replay/fixture-v1-0c7713e47367.json` |
-| Generated | 2026-11-29T04:03:04.236Z |
+| Raw outputs | `docs/evaluation/revisit-replay/fixture-v1-ab8b7c0e4b78.json` |
+| Generated | 2026-11-29T04:10:39.399Z |
 
 ## D53 comparison
 
