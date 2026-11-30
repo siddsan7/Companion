@@ -1,0 +1,837 @@
+{
+  "status": "Development material for retrieval plan section 11, step R1. Checks for the conditions of fixtures v1 and v2, the development cases and fixture v3, keyed by trigger text. Written from each trigger alone, as a user would confirm them in the decision editor, with common alternative words. Fixture v3's notes had been read before these were written (development, seen).",
+  "rule": "require lists the trigger's qualifiers that a same-topic note could fail (environment, state, device, cause); the topic itself is left to the ranking. measure holds the trigger's threshold. A condition with no checkable qualifier or threshold has no entry and passes unchecked. A measure without near is an observation window (\"measured over ...\"): any quantity in the note counts. A fact the trigger states as an absence (\"no Wi-Fi\") is listed as absence phrases.",
+  "checks": {
+    "A capture reports measured recall of lexical search below 80% on paraphrased queries.": {
+      "measure": {
+        "compare": "lessThan",
+        "value": 80,
+        "unit": "percent",
+        "near": [
+          "recall",
+          "found",
+          "finds",
+          "retrieved",
+          "returned",
+          "matched",
+          "hit",
+          "hits",
+          "search",
+          "queries"
+        ]
+      }
+    },
+    "A capture reports the platform decoder failing on FLAC or Opus files at least twice.": {
+      "measure": {
+        "compare": "atLeast",
+        "value": 2,
+        "unit": "times",
+        "near": [
+          "fail",
+          "failed",
+          "fails",
+          "failing",
+          "failure",
+          "failures",
+          "crash",
+          "crashed",
+          "error",
+          "errors",
+          "broke",
+          "refused"
+        ]
+      }
+    },
+    "A capture reports the SQLite library database becoming corrupt after a crash.": {
+      "require": [
+        [
+          "crash",
+          "crashed",
+          "crashes",
+          "crashing",
+          "power loss",
+          "power cut",
+          "killed",
+          "force quit",
+          "forced quit",
+          "hard reset",
+          "unexpected shutdown",
+          "shut down unexpectedly",
+          "froze"
+        ]
+      ]
+    },
+    "A capture reports desktop users losing edits to sync conflicts.": {
+      "require": [
+        [
+          "desktop",
+          "windows",
+          "mac",
+          "macos",
+          "laptop",
+          "laptops",
+          "pc",
+          "pcs",
+          "computer",
+          "computers"
+        ]
+      ]
+    },
+    "A capture reports the history-ranked shuffle raising skip rate above 30%.": {
+      "measure": {
+        "compare": "moreThan",
+        "value": 30,
+        "unit": "percent",
+        "near": [
+          "skip",
+          "skips",
+          "skipped",
+          "skipping",
+          "shuffle",
+          "shuffled",
+          "next",
+          "passed over"
+        ]
+      }
+    },
+    "A capture reports the history-ranked shuffle raising skip rate above 40%.": {
+      "measure": {
+        "compare": "moreThan",
+        "value": 40,
+        "unit": "percent",
+        "near": [
+          "skip",
+          "skips",
+          "skipped",
+          "skipping",
+          "shuffle",
+          "shuffled",
+          "next",
+          "passed over"
+        ]
+      }
+    },
+    "A capture reports checkout abandonment on the hosted payment page above 25%, measured over at least seven consecutive days.": {
+      "measure": [
+        {
+          "compare": "moreThan",
+          "value": 25,
+          "unit": "percent",
+          "near": [
+            "abandon",
+            "abandoned",
+            "abandonment",
+            "left",
+            "leave",
+            "leaving",
+            "dropped",
+            "drop",
+            "quit",
+            "gave up",
+            "checkout",
+            "payment",
+            "pay",
+            "purchase",
+            "buyers",
+            "shoppers",
+            "customers"
+          ]
+        },
+        {
+          "compare": "atLeast",
+          "value": 7,
+          "unit": "days"
+        }
+      ]
+    },
+    "A capture reports vector tiles rendering below 30 fps on a supported low-end phone.": {
+      "require": [
+        [
+          "low-end",
+          "low end",
+          "budget",
+          "entry-level",
+          "entry level",
+          "cheap",
+          "older",
+          "slow"
+        ],
+        [
+          "phone",
+          "phones",
+          "handset",
+          "smartphone",
+          "android",
+          "iphone",
+          "mobile",
+          "device"
+        ]
+      ],
+      "measure": {
+        "compare": "lessThan",
+        "value": 30,
+        "unit": "fps",
+        "near": [
+          "fps",
+          "frames",
+          "frame",
+          "rendered",
+          "rendering",
+          "render",
+          "drew",
+          "drawing",
+          "ran",
+          "running",
+          "map"
+        ]
+      }
+    },
+    "A capture reports vector tiles rendering below 24 fps during panning on a supported low-end phone.": {
+      "require": [
+        [
+          "low-end",
+          "low end",
+          "budget",
+          "entry-level",
+          "entry level",
+          "cheap",
+          "older",
+          "slow"
+        ],
+        [
+          "phone",
+          "phones",
+          "handset",
+          "smartphone",
+          "android",
+          "iphone",
+          "mobile",
+          "device"
+        ],
+        [
+          "panning",
+          "pan",
+          "panned",
+          "pans",
+          "dragging",
+          "drag",
+          "dragged",
+          "scrolling",
+          "scrolled",
+          "moving the map",
+          "moved the map",
+          "swiping",
+          "swiped"
+        ]
+      ],
+      "measure": {
+        "compare": "lessThan",
+        "value": 24,
+        "unit": "fps",
+        "near": [
+          "fps",
+          "frames",
+          "frame",
+          "rendered",
+          "rendering",
+          "render",
+          "drew",
+          "drawing",
+          "ran",
+          "running",
+          "map",
+          "panning",
+          "dragging"
+        ]
+      }
+    },
+    "A capture reports at least 5% of magic link emails arriving more than two minutes after they were requested, measured over a full day or longer.": {
+      "measure": [
+        {
+          "compare": "atLeast",
+          "value": 5,
+          "unit": "percent",
+          "near": [
+            "emails",
+            "email",
+            "links",
+            "link",
+            "messages",
+            "message",
+            "sign-in",
+            "login",
+            "arrived",
+            "arriving",
+            "late",
+            "delayed"
+          ]
+        },
+        {
+          "compare": "moreThan",
+          "value": 2,
+          "unit": "minutes",
+          "near": [
+            "arrived",
+            "arriving",
+            "arrive",
+            "late",
+            "delayed",
+            "delay",
+            "after",
+            "took",
+            "landed",
+            "came",
+            "delivered"
+          ]
+        },
+        {
+          "compare": "atLeast",
+          "value": 1,
+          "unit": "days"
+        }
+      ]
+    },
+    "A capture reports a finished inspection report waiting in the upload queue for more than 24 hours because no Wi-Fi was available.": {
+      "require": [
+        [
+          "finished",
+          "completed",
+          "complete",
+          "done",
+          "submitted",
+          "signed off"
+        ],
+        [
+          "no wi-fi",
+          "no wifi",
+          "without wi-fi",
+          "without wifi",
+          "no wireless",
+          "no network",
+          "no signal",
+          "no connection",
+          "no connectivity",
+          "no internet",
+          "no coverage",
+          "offline",
+          "out of range",
+          "dead zone"
+        ]
+      ],
+      "measure": {
+        "compare": "moreThan",
+        "value": 24,
+        "unit": "hours",
+        "near": [
+          "waiting",
+          "waited",
+          "wait",
+          "sat",
+          "sitting",
+          "stuck",
+          "queue",
+          "queued",
+          "pending",
+          "unsent",
+          "upload",
+          "uploaded",
+          "outbox"
+        ]
+      }
+    },
+    "A capture reports a finished inspection report waiting in the upload queue for more than 48 hours because no Wi-Fi was available.": {
+      "require": [
+        [
+          "finished",
+          "completed",
+          "complete",
+          "done",
+          "submitted",
+          "signed off"
+        ],
+        [
+          "no wi-fi",
+          "no wifi",
+          "without wi-fi",
+          "without wifi",
+          "no wireless",
+          "no network",
+          "no signal",
+          "no connection",
+          "no connectivity",
+          "no internet",
+          "no coverage",
+          "offline",
+          "out of range",
+          "dead zone"
+        ]
+      ],
+      "measure": {
+        "compare": "moreThan",
+        "value": 48,
+        "unit": "hours",
+        "near": [
+          "waiting",
+          "waited",
+          "wait",
+          "sat",
+          "sitting",
+          "stuck",
+          "queue",
+          "queued",
+          "pending",
+          "unsent",
+          "upload",
+          "uploaded",
+          "outbox"
+        ]
+      }
+    },
+    "A capture reports a support investigation that could not be completed because the logs it needed had already been deleted under retention.": {
+      "require": [
+        [
+          "deleted",
+          "purged",
+          "removed",
+          "gone",
+          "expired",
+          "rotated",
+          "aged out",
+          "wiped",
+          "erased",
+          "discarded"
+        ]
+      ]
+    },
+    "A capture reports the nutrition calculator taking more than 2 seconds for a single recipe on a supported device.": {
+      "measure": {
+        "compare": "moreThan",
+        "value": 2,
+        "unit": "seconds",
+        "near": [
+          "took",
+          "takes",
+          "taking",
+          "calculate",
+          "calculated",
+          "calculation",
+          "compute",
+          "computed",
+          "computing",
+          "load",
+          "loaded",
+          "loading",
+          "wait",
+          "waited",
+          "spinner",
+          "result",
+          "results"
+        ]
+      }
+    },
+    "A capture reports the nutrition calculator taking more than 5 seconds for a single recipe on a supported device.": {
+      "measure": {
+        "compare": "moreThan",
+        "value": 5,
+        "unit": "seconds",
+        "near": [
+          "took",
+          "takes",
+          "taking",
+          "calculate",
+          "calculated",
+          "calculation",
+          "compute",
+          "computed",
+          "computing",
+          "load",
+          "loaded",
+          "loading",
+          "wait",
+          "waited",
+          "spinner",
+          "result",
+          "results"
+        ]
+      }
+    },
+    "A capture reports venue scanners failing to read the QR code on more than 2% of printed PDF tickets at a single event.": {
+      "require": [
+        [
+          "printed",
+          "print",
+          "printout",
+          "printouts",
+          "paper",
+          "pdf"
+        ]
+      ],
+      "measure": {
+        "compare": "moreThan",
+        "value": 2,
+        "unit": "percent",
+        "near": [
+          "fail",
+          "failed",
+          "failing",
+          "fails",
+          "unreadable",
+          "rejected",
+          "read",
+          "scan",
+          "scanned",
+          "scanning",
+          "tickets",
+          "ticket"
+        ]
+      }
+    },
+    "A capture reports the artwork cache using more than 2 GB of disk space on a user's device.": {
+      "measure": {
+        "compare": "moreThan",
+        "value": 2,
+        "unit": "GB",
+        "near": [
+          "cache",
+          "cached",
+          "artwork",
+          "art",
+          "covers",
+          "images",
+          "disk",
+          "storage",
+          "space",
+          "using",
+          "uses",
+          "used",
+          "takes",
+          "took",
+          "occupies",
+          "occupying",
+          "grew"
+        ]
+      }
+    },
+    "A capture reports the listening history database growing beyond 500 MB.": {
+      "measure": {
+        "compare": "moreThan",
+        "value": 500,
+        "unit": "MB",
+        "near": [
+          "history",
+          "database",
+          "db",
+          "grew",
+          "growing",
+          "grown",
+          "size",
+          "file",
+          "store",
+          "reached",
+          "hit",
+          "uses",
+          "takes"
+        ]
+      }
+    },
+    "A capture reports repeated requests for custom equaliser bands.": {
+      "require": [
+        [
+          "repeated",
+          "repeatedly",
+          "several",
+          "many",
+          "multiple",
+          "again",
+          "recurring",
+          "often",
+          "frequent",
+          "frequently",
+          "keep asking",
+          "kept asking",
+          "more"
+        ]
+      ]
+    },
+    "A capture reports most users turning crossfade on manually.": {
+      "require": [
+        [
+          "manually",
+          "manual",
+          "themselves",
+          "by hand",
+          "on their own",
+          "in settings"
+        ]
+      ]
+    },
+    "A capture reports users complaining about audio quality on mobile data.": {
+      "require": [
+        [
+          "mobile data",
+          "cellular",
+          "4g",
+          "5g",
+          "lte",
+          "mobile network",
+          "data plan",
+          "on data",
+          "off wi-fi",
+          "off wifi"
+        ]
+      ]
+    },
+    "A completed production invoice export waited at least 5 minutes from submission until its worker started.": {
+      "require": [
+        [
+          "production",
+          "prod",
+          "live"
+        ],
+        [
+          "completed",
+          "complete",
+          "finished",
+          "ran to completion",
+          "succeeded",
+          "done"
+        ],
+        [
+          "submission",
+          "submitted",
+          "request",
+          "requested",
+          "arrived",
+          "queued",
+          "created",
+          "placed"
+        ]
+      ],
+      "measure": {
+        "compare": "atLeast",
+        "value": 5,
+        "unit": "minutes",
+        "near": [
+          "started",
+          "start",
+          "starting",
+          "began",
+          "begin",
+          "picked up",
+          "picked it up",
+          "pick up",
+          "waited",
+          "wait",
+          "waiting",
+          "queue",
+          "queued"
+        ]
+      }
+    },
+    "A completed production invoice export waited at least 10 minutes from submission until its worker started.": {
+      "require": [
+        [
+          "production",
+          "prod",
+          "live"
+        ],
+        [
+          "completed",
+          "complete",
+          "finished",
+          "ran to completion",
+          "succeeded",
+          "done"
+        ],
+        [
+          "submission",
+          "submitted",
+          "request",
+          "requested",
+          "arrived",
+          "queued",
+          "created",
+          "placed"
+        ]
+      ],
+      "measure": {
+        "compare": "atLeast",
+        "value": 10,
+        "unit": "minutes",
+        "near": [
+          "started",
+          "start",
+          "starting",
+          "began",
+          "begin",
+          "picked up",
+          "picked it up",
+          "pick up",
+          "waited",
+          "wait",
+          "waiting",
+          "queue",
+          "queued"
+        ]
+      }
+    },
+    "A completed production invoice export took at least 10 minutes from worker start until its file was ready.": {
+      "require": [
+        [
+          "production",
+          "prod",
+          "live"
+        ],
+        [
+          "completed",
+          "complete",
+          "finished",
+          "ran to completion",
+          "succeeded",
+          "done"
+        ]
+      ],
+      "measure": {
+        "compare": "atLeast",
+        "value": 10,
+        "unit": "minutes",
+        "near": [
+          "file",
+          "ready",
+          "available",
+          "produced",
+          "generated",
+          "rendered",
+          "render",
+          "making",
+          "made",
+          "took",
+          "spent",
+          "downloadable"
+        ]
+      }
+    },
+    "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.": {
+      "require": [
+        [
+          "production",
+          "prod",
+          "live"
+        ],
+        [
+          "scanner",
+          "scanners",
+          "handheld",
+          "handhelds",
+          "scan gun"
+        ],
+        [
+          "committed",
+          "applied",
+          "saved",
+          "posted"
+        ]
+      ],
+      "measure": {
+        "compare": "atLeast",
+        "value": 15,
+        "unit": "minutes",
+        "near": [
+          "scanner",
+          "scanners",
+          "handheld",
+          "handhelds",
+          "scan gun"
+        ]
+      }
+    },
+    "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.": {
+      "require": [
+        [
+          "production",
+          "prod",
+          "live"
+        ],
+        [
+          "console",
+          "consoles",
+          "shipping screen",
+          "shipping dashboard"
+        ],
+        [
+          "committed",
+          "applied",
+          "saved",
+          "posted"
+        ]
+      ],
+      "measure": {
+        "compare": "atLeast",
+        "value": 15,
+        "unit": "minutes",
+        "near": [
+          "console",
+          "consoles",
+          "shipping screen",
+          "shipping dashboard"
+        ]
+      }
+    },
+    "A CSV downloaded from a public production report contains a populated internal staff email column.": {
+      "require": [
+        [
+          "production",
+          "prod",
+          "live"
+        ],
+        [
+          "public",
+          "external",
+          "customer-facing",
+          "shared",
+          "published"
+        ],
+        [
+          "populated",
+          "filled",
+          "values",
+          "addresses",
+          "entries",
+          "data"
+        ]
+      ]
+    },
+    "The production mobile app removes a locally saved receipt while the server has yet to confirm its upload.": {
+      "require": [
+        [
+          "production",
+          "prod",
+          "live"
+        ],
+        [
+          "removes",
+          "removed",
+          "deleted",
+          "deletes",
+          "discarded",
+          "cleared",
+          "lost",
+          "gone",
+          "disappeared",
+          "wiped"
+        ],
+        [
+          "yet to confirm",
+          "not confirmed",
+          "unconfirmed",
+          "before the server confirmed",
+          "before confirmation",
+          "waiting",
+          "pending",
+          "still uploading",
+          "not yet uploaded"
+        ]
+      ]
+    }
+  }
+}
