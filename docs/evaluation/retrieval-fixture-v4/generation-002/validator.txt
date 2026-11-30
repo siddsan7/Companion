@@ -1,0 +1,4 @@
+Fixture validation failed:
+- T1/T1-S22: repeat must name the earlier evidence it repeats
+- T2/T2-S20: repeat must name the earlier evidence it repeats
+exit=1

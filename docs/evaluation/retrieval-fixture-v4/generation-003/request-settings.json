@@ -1,0 +1,10 @@
+{
+  "model": "gpt-5.3-codex",
+  "input": "docs/retrieval-fixture-v4-author.md at f182d400e70f3f53cc7149448c20f1983beca5aa",
+  "max_output_tokens": 64000,
+  "store": false,
+  "reasoning": {
+    "effort": "high"
+  },
+  "stream": true
+}
