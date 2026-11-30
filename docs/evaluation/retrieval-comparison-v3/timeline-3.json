@@ -1,0 +1,271 @@
+{
+  "timeline": "T3",
+  "records": [
+    {
+      "step": "T3S01",
+      "type": "decision",
+      "notices": [],
+      "candidates": [],
+      "events": [],
+      "baseline": [],
+      "candidateStates": []
+    },
+    {
+      "step": "T3S02",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [
+        {
+          "decision": "D3",
+          "condition": "C6",
+          "conditionVersion": 1,
+          "evidence": "E301",
+          "status": "pending",
+          "reasons": [
+            "Cue terms matched: internal staff email",
+            "Trigger words also present: downloaded, public, production, internal, staff, email, column"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "evidence": "E301",
+          "outcome": "candidates",
+          "considered": 1
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D3",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E301",
+          "matchedVersion": 1,
+          "shared": [
+            "public",
+            "report"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D3",
+          "condition": "C6",
+          "conditionVersion": 1,
+          "evidence": "E301",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "354e1317-561e-4fb9-83fe-f7551b2a7da2",
+          "blocked": false,
+          "latest": {
+            "ref": "D3",
+            "decision_id": "354e1317-561e-4fb9-83fe-f7551b2a7da2",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep public report downloads unauthenticated.",
+            "reasons": [
+              "Partner organizations use direct links in public meeting materials."
+            ],
+            "conditions": [
+              {
+                "ref": "C6",
+                "id": "4eda5b5f-7ac4-4fb3-9950-29b7820bbf81",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Internal fields in public reports",
+                "trigger": "A CSV downloaded from a public production report contains a populated internal staff email column.",
+                "cue_terms": [
+                  "internal staff email"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T3S03",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [
+        {
+          "decision": "D3",
+          "condition": "C6",
+          "conditionVersion": 1,
+          "evidence": "E302",
+          "status": "pending",
+          "reasons": [
+            "Cue terms matched: internal staff email",
+            "Trigger words also present: public, production, internal, staff, email, column"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "evidence": "E302",
+          "outcome": "candidates",
+          "considered": 1
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D3",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E302",
+          "matchedVersion": 1,
+          "shared": [
+            "public",
+            "report"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D3",
+          "condition": "C6",
+          "conditionVersion": 1,
+          "evidence": "E301",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D3",
+          "condition": "C6",
+          "conditionVersion": 1,
+          "evidence": "E302",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "354e1317-561e-4fb9-83fe-f7551b2a7da2",
+          "blocked": false,
+          "latest": {
+            "ref": "D3",
+            "decision_id": "354e1317-561e-4fb9-83fe-f7551b2a7da2",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep public report downloads unauthenticated.",
+            "reasons": [
+              "Partner organizations use direct links in public meeting materials."
+            ],
+            "conditions": [
+              {
+                "ref": "C6",
+                "id": "4eda5b5f-7ac4-4fb3-9950-29b7820bbf81",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Internal fields in public reports",
+                "trigger": "A CSV downloaded from a public production report contains a populated internal staff email column.",
+                "cue_terms": [
+                  "internal staff email"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T3S04",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E303",
+          "outcome": "no candidate",
+          "considered": 1
+        }
+      ],
+      "baseline": [],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D3",
+          "condition": "C6",
+          "conditionVersion": 1,
+          "evidence": "E301",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D3",
+          "condition": "C6",
+          "conditionVersion": 1,
+          "evidence": "E302",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "354e1317-561e-4fb9-83fe-f7551b2a7da2",
+          "blocked": false,
+          "latest": {
+            "ref": "D3",
+            "decision_id": "354e1317-561e-4fb9-83fe-f7551b2a7da2",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep public report downloads unauthenticated.",
+            "reasons": [
+              "Partner organizations use direct links in public meeting materials."
+            ],
+            "conditions": [
+              {
+                "ref": "C6",
+                "id": "4eda5b5f-7ac4-4fb3-9950-29b7820bbf81",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Internal fields in public reports",
+                "trigger": "A CSV downloaded from a public production report contains a populated internal staff email column.",
+                "cue_terms": [
+                  "internal staff email"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "finalCandidates": [
+    {
+      "condition": "C6",
+      "conditionVersion": 1,
+      "decision": "D3",
+      "evidence": "E301",
+      "status": "pending"
+    },
+    {
+      "condition": "C6",
+      "conditionVersion": 1,
+      "decision": "D3",
+      "evidence": "E302",
+      "status": "pending"
+    }
+  ]
+}

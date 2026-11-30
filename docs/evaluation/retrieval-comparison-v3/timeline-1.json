@@ -1,0 +1,1791 @@
+{
+  "timeline": "T1",
+  "records": [
+    {
+      "step": "T1S01",
+      "type": "decision",
+      "notices": [],
+      "candidates": [],
+      "events": [],
+      "baseline": [],
+      "candidateStates": []
+    },
+    {
+      "step": "T1S02",
+      "type": "edit-condition",
+      "notices": [],
+      "candidates": [],
+      "events": [],
+      "baseline": [],
+      "candidateStates": []
+    },
+    {
+      "step": "T1S03",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E101",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E101",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S04",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E102",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E102",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S05",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E103",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E103",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S06",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [
+        {
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "reasons": [
+            "Cue terms matched: render latency",
+            "Trigger words also present: completed, production, invoice, export, minutes, worker, ready"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "evidence": "E104",
+          "outcome": "candidates",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E104",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S07",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E105",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E105",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S08",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E106",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E106",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S09",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E107",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E107",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S10",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E108",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E108",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S11",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E109",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E109",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S12",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [
+        {
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E110",
+          "status": "withdrawn",
+          "reasons": [
+            "Cue terms matched: queue delay",
+            "Trigger words also present: completed, production, invoice, export, minutes, submission, worker"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "evidence": "E110",
+          "outcome": "candidates",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E110",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E110",
+          "status": "withdrawn",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "atCapture": {
+        "evidence": "E110",
+        "notices": [],
+        "candidateStates": [
+          {
+            "candidate": "c1",
+            "decision": "D1",
+            "condition": "C2",
+            "conditionVersion": 1,
+            "evidence": "E104",
+            "status": "pending",
+            "outcome": null,
+            "attempts": 0,
+            "invalidReplies": 0
+          },
+          {
+            "candidate": "c2",
+            "decision": "D1",
+            "condition": "C1",
+            "conditionVersion": 2,
+            "evidence": "E110",
+            "status": "pending",
+            "outcome": null,
+            "attempts": 0,
+            "invalidReplies": 0
+          }
+        ]
+      },
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S13",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E111",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E111",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E110",
+          "status": "withdrawn",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S14",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E112",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E112",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E110",
+          "status": "withdrawn",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S15",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [
+        {
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E113",
+          "status": "pending",
+          "reasons": [
+            "Cue terms matched: queue delay",
+            "Trigger words also present: completed, production, invoice, export, minutes, submission, worker"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "evidence": "E113",
+          "outcome": "candidates",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E113",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E110",
+          "status": "withdrawn",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c3",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E113",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S16",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E114",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E110",
+          "status": "withdrawn",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c3",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E113",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S17",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E115",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E115",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E110",
+          "status": "withdrawn",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c3",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E113",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 2,
+            "state": "active",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "active",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T1S18",
+      "type": "advance",
+      "notices": [],
+      "candidates": [],
+      "events": [],
+      "baseline": [],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E110",
+          "status": "withdrawn",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c3",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E113",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ]
+    },
+    {
+      "step": "T1S19",
+      "type": "advance",
+      "notices": [
+        {
+          "decision": "D1",
+          "condition": "C3",
+          "conditionVersion": 1,
+          "evidence": "clock:2026-09-10"
+        }
+      ],
+      "candidates": [],
+      "events": [],
+      "baseline": [],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E110",
+          "status": "withdrawn",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c3",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E113",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ]
+    },
+    {
+      "step": "T1S20",
+      "type": "withdraw",
+      "notices": [],
+      "candidates": [],
+      "events": [],
+      "baseline": [],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E110",
+          "status": "withdrawn",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c3",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E113",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ]
+    },
+    {
+      "step": "T1S21",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E116",
+          "outcome": "no candidate",
+          "considered": 0
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E116",
+          "matchedVersion": 1,
+          "shared": [
+            "invoice",
+            "export"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D1",
+          "condition": "C2",
+          "conditionVersion": 1,
+          "evidence": "E104",
+          "status": "withdrawn",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E110",
+          "status": "withdrawn",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c3",
+          "decision": "D1",
+          "condition": "C1",
+          "conditionVersion": 2,
+          "evidence": "E113",
+          "status": "withdrawn",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+          "blocked": false,
+          "latest": {
+            "ref": "D1",
+            "decision_id": "7d2bf1d6-17c8-42ec-9a04-03f77178f070",
+            "version": 3,
+            "state": "withdrawn",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "id": "5c3d6931-497c-4575-9a17-967aa3242456",
+                "version": 2,
+                "state": "withdrawn",
+                "kind": "evidence",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+                "cue_terms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "id": "51c7b705-5a66-4a03-810c-65236a46cad3",
+                "version": 1,
+                "state": "withdrawn",
+                "kind": "evidence",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "cue_terms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "id": "4046b221-44de-43ec-9f51-d2a6d5723c87",
+                "version": 1,
+                "state": "withdrawn",
+                "kind": "time",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "cue_terms": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "finalCandidates": [
+    {
+      "condition": "C2",
+      "conditionVersion": 1,
+      "decision": "D1",
+      "evidence": "E104",
+      "status": "withdrawn"
+    },
+    {
+      "condition": "C1",
+      "conditionVersion": 2,
+      "decision": "D1",
+      "evidence": "E110",
+      "status": "withdrawn"
+    },
+    {
+      "condition": "C1",
+      "conditionVersion": 2,
+      "decision": "D1",
+      "evidence": "E113",
+      "status": "withdrawn"
+    }
+  ]
+}

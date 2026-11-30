@@ -1,0 +1,9 @@
+{
+  "commit": "988aa5b31bcfa56f9e5e47b67a7050ef62553587",
+  "freezeCommit": "76e14f3a333c0b9f327bdf2d842973f1cd5eda8d",
+  "fixtureCommit": "d110d9b62681d87d85ff198d9ebb26ab5ee210d7",
+  "armCodeCommit": "1d90f3763369edf848cf7db5b0253dd0fbf8a78b",
+  "fixtureHash": "4ce8fe7192714429e4b679435ed8057c84266db1b6fbec93195020e39a523660",
+  "version": 3,
+  "scope": "on these authored fixtures"
+}
