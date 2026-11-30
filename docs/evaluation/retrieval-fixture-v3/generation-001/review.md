@@ -2,7 +2,7 @@
 
 - Reviewer: fresh Claude session, Claude Code subagent, saw only the author prompt (`docs/retrieval-fixture-author.md`) and `raw.txt`.
 - Verdict: **ACCEPT for validator.**
-- Label corrections: none. `reviewed.json` has the same content as `raw.txt`, pretty-printed. A JSON comparison of the two files reports them equal.
+- Label corrections: none. `reviewed.json` has the same content as `raw.txt`, pretty-printed. A JSON comparison of the two files reports them equal. That file was later committed unchanged as `tests/fixtures/revisit-replay/fixture-v3.json`, and the duplicate was removed.
 
 ## How I checked
 

@@ -3,7 +3,7 @@
 Generation 001 is the first generation reviewed, and it passed both acceptance checks, so it is the scored fixture. No other generation exists.
 
 1. Label review: accepted with no label corrections ([review.md](review.md)).
-2. `node scripts/retrieval-arms/validate-comparison.cjs docs/evaluation/retrieval-fixture-v3/generation-001/reviewed.json` exited 0 with no failures:
+2. `node scripts/retrieval-arms/validate-comparison.cjs docs/evaluation/retrieval-fixture-v3/generation-001/reviewed.json` exited 0, and the same command on the committed fixture gave the same output with no failures:
 
 ```json
 {
@@ -15,6 +15,6 @@ Generation 001 is the first generation reviewed, and it passed both acceptance c
 }
 ```
 
-- Accepted fixture: `tests/fixtures/revisit-replay/fixture-v3.json`, a copy of `reviewed.json`.
-- Approved SHA-256 (replay content hash): `4ce8fe7192714429e4b679435ed8057c84266db1b6fbec93195020e39a523660`. `raw.txt`, `reviewed.json` and the accepted fixture all have this hash.
+- Accepted fixture: `tests/fixtures/revisit-replay/fixture-v3.json`, the reviewed file committed unchanged (byte-identical by `cmp`).
+- Approved SHA-256 (replay content hash): `4ce8fe7192714429e4b679435ed8057c84266db1b6fbec93195020e39a523660`. `raw.txt` and the accepted fixture both have this hash.
 - Freeze commit: `76e14f3a333c0b9f327bdf2d842973f1cd5eda8d`, the commit that added `scripts/retrieval-arms/freeze.json`. The fixture commit descends from it.
