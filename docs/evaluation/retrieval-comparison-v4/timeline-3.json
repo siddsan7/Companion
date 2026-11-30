@@ -1,0 +1,306 @@
+{
+  "timeline": "TL3",
+  "records": [
+    {
+      "step": "TL3-S01",
+      "type": "decision",
+      "notices": [],
+      "candidates": [],
+      "events": [],
+      "baseline": [],
+      "candidateStates": []
+    },
+    {
+      "step": "TL3-S02",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "TL3-C02",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "M1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "TL3-C02",
+          "matchedVersion": 1,
+          "shared": [
+            "desktop",
+            "offline",
+            "sync"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "e3debb25-fb13-49c3-a21e-8f45a6542e01",
+          "blocked": false,
+          "latest": {
+            "ref": "M1",
+            "decision_id": "e3debb25-fb13-49c3-a21e-8f45a6542e01",
+            "version": 1,
+            "state": "active",
+            "choice": "Track offline queue age and payload size independently.",
+            "reasons": [
+              "Age and size regressions have different remediations.",
+              "Users with intermittent connectivity report stale sync behavior."
+            ],
+            "conditions": [
+              {
+                "ref": "m1",
+                "id": "8f09f0e6-ae7f-47dd-b814-69afb73771f5",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Offline queue age",
+                "trigger": "When a laptop is offline, oldest sync queue item age is at least 3 days.",
+                "cue_terms": [
+                  "stale sync",
+                  "old queue"
+                ]
+              },
+              {
+                "ref": "m2",
+                "id": "166ae24c-062c-4b84-95dc-f76f778e709e",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Offline queue payload",
+                "trigger": "When a laptop is offline, pending sync payload is at least 3 GB.",
+                "cue_terms": [
+                  "large backlog",
+                  "big queue"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "TL3-S03",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "TL3-C03",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "M1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "TL3-C03",
+          "matchedVersion": 1,
+          "shared": [
+            "offline",
+            "sync"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "e3debb25-fb13-49c3-a21e-8f45a6542e01",
+          "blocked": false,
+          "latest": {
+            "ref": "M1",
+            "decision_id": "e3debb25-fb13-49c3-a21e-8f45a6542e01",
+            "version": 1,
+            "state": "active",
+            "choice": "Track offline queue age and payload size independently.",
+            "reasons": [
+              "Age and size regressions have different remediations.",
+              "Users with intermittent connectivity report stale sync behavior."
+            ],
+            "conditions": [
+              {
+                "ref": "m1",
+                "id": "8f09f0e6-ae7f-47dd-b814-69afb73771f5",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Offline queue age",
+                "trigger": "When a laptop is offline, oldest sync queue item age is at least 3 days.",
+                "cue_terms": [
+                  "stale sync",
+                  "old queue"
+                ]
+              },
+              {
+                "ref": "m2",
+                "id": "166ae24c-062c-4b84-95dc-f76f778e709e",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Offline queue payload",
+                "trigger": "When a laptop is offline, pending sync payload is at least 3 GB.",
+                "cue_terms": [
+                  "large backlog",
+                  "big queue"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "TL3-S04",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "TL3-C04",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "M1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "TL3-C04",
+          "matchedVersion": 1,
+          "shared": [
+            "desktop",
+            "sync"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "e3debb25-fb13-49c3-a21e-8f45a6542e01",
+          "blocked": false,
+          "latest": {
+            "ref": "M1",
+            "decision_id": "e3debb25-fb13-49c3-a21e-8f45a6542e01",
+            "version": 1,
+            "state": "active",
+            "choice": "Track offline queue age and payload size independently.",
+            "reasons": [
+              "Age and size regressions have different remediations.",
+              "Users with intermittent connectivity report stale sync behavior."
+            ],
+            "conditions": [
+              {
+                "ref": "m1",
+                "id": "8f09f0e6-ae7f-47dd-b814-69afb73771f5",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Offline queue age",
+                "trigger": "When a laptop is offline, oldest sync queue item age is at least 3 days.",
+                "cue_terms": [
+                  "stale sync",
+                  "old queue"
+                ]
+              },
+              {
+                "ref": "m2",
+                "id": "166ae24c-062c-4b84-95dc-f76f778e709e",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Offline queue payload",
+                "trigger": "When a laptop is offline, pending sync payload is at least 3 GB.",
+                "cue_terms": [
+                  "large backlog",
+                  "big queue"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "TL3-S05",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "TL3-C05",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "M1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "TL3-C05",
+          "matchedVersion": 1,
+          "shared": [
+            "oldest",
+            "queue",
+            "item",
+            "days"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "e3debb25-fb13-49c3-a21e-8f45a6542e01",
+          "blocked": false,
+          "latest": {
+            "ref": "M1",
+            "decision_id": "e3debb25-fb13-49c3-a21e-8f45a6542e01",
+            "version": 1,
+            "state": "active",
+            "choice": "Track offline queue age and payload size independently.",
+            "reasons": [
+              "Age and size regressions have different remediations.",
+              "Users with intermittent connectivity report stale sync behavior."
+            ],
+            "conditions": [
+              {
+                "ref": "m1",
+                "id": "8f09f0e6-ae7f-47dd-b814-69afb73771f5",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Offline queue age",
+                "trigger": "When a laptop is offline, oldest sync queue item age is at least 3 days.",
+                "cue_terms": [
+                  "stale sync",
+                  "old queue"
+                ]
+              },
+              {
+                "ref": "m2",
+                "id": "166ae24c-062c-4b84-95dc-f76f778e709e",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Offline queue payload",
+                "trigger": "When a laptop is offline, pending sync payload is at least 3 GB.",
+                "cue_terms": [
+                  "large backlog",
+                  "big queue"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "finalCandidates": []
+}

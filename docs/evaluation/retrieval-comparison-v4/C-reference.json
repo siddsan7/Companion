@@ -1,0 +1,995 @@
+{
+  "selected": [
+    [
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a1",
+            "conditionVersion": 1,
+            "evidence": "TL1-C03",
+            "score": 58.37583666343375,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): checkout 16.41, submit 14.54, median 11.41, mobile 7.41, seconds 6.21, at 2.40"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "evidence": "TL1-C03",
+            "score": 35.77289754580714
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a1",
+            "conditionVersion": 1,
+            "evidence": "TL1-C04",
+            "score": 50.545040134542745,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): checkout 16.41, cellular 15.19, median 11.41, seconds 6.21, is 1.32"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "evidence": "TL1-C04",
+            "score": 24.735767310684633
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C05",
+            "score": 37.37880525798059,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): submit 14.41, checkout 14.10, mobile 7.26, is 1.29, the 0.31"
+            ]
+          }
+        ],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C06",
+            "score": 61.96621777146924,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): latency 22.82, submit 14.41, checkout 14.10, cellular 9.35, is 1.29"
+            ]
+          }
+        ],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C07",
+            "score": 67.37977715100499,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): latency 22.82, rollout 16.34, submit 14.41, window 8.31, times 4.85, a 0.65"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "a1",
+            "evidence": "TL1-C07",
+            "score": 66.3768568296115
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C08",
+            "score": 68.77545185266922,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): latency 22.82, rollout 16.34, submit 14.41, baseline 10.36, times 4.85"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "a1",
+            "evidence": "TL1-C08",
+            "score": 63.977959829956355
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C09",
+            "score": 60.05667017214351,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): rollout 16.34, submit 14.41, checkout 14.10, baseline 10.36, times 4.85"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "a1",
+            "evidence": "TL1-C09",
+            "score": 53.82647852354463
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C10",
+            "score": 68.77545185266922,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): latency 22.82, rollout 16.34, submit 14.41, baseline 10.36, times 4.85"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "a1",
+            "evidence": "TL1-C10",
+            "score": 66.3768568296115
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C11",
+            "score": 79.34446365179627,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): latency 22.82, rollout 16.34, submit 14.41, baseline 10.36, window 8.31, times 4.85, in 1.30, a 0.65, the 0.31"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "a1",
+            "evidence": "TL1-C11",
+            "score": 64.20659872882693
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "b1",
+            "conditionVersion": 1,
+            "evidence": "TL1-C12",
+            "score": 74.32784936522086,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): mb 15.88, upload 14.89, android 12.73, memory 11.37, ram 10.62, worker 7.19, on 1.65"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "b2",
+            "evidence": "TL1-C12",
+            "score": 44.68309255560787
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "b1",
+            "conditionVersion": 1,
+            "evidence": "TL1-C13",
+            "score": 63.25964038743846,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): mb 15.88, upload 14.89, android 12.73, ram 10.62, worker 7.19, on 1.65, the 0.31"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "b2",
+            "evidence": "TL1-C13",
+            "score": 34.32614290624689
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "b1",
+            "conditionVersion": 1,
+            "evidence": "TL1-C14",
+            "score": 63.25964038743846,
+            "status": "duplicate",
+            "reasons": [
+              "Shared words (rarity-weighted): mb 15.88, upload 14.89, android 12.73, ram 10.62, worker 7.19, on 1.65, the 0.31"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "b2",
+            "evidence": "TL1-C14",
+            "score": 34.32614290624689
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "b1",
+            "conditionVersion": 1,
+            "evidence": "TL1-C15",
+            "score": 84.92762957995761,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): mb 15.88, upload 14.89, android 12.73, memory 11.37, ram 10.62, low 9.71, worker 7.19, for 2.24, the 0.31"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "b2",
+            "evidence": "TL1-C15",
+            "score": 55.13127829233115
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "b2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C16",
+            "score": 66.69719631853735,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): fps 15.44, preview 15.41, upload 12.61, android 12.48, ram 7.33, with 1.82, on 1.61"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "b1",
+            "evidence": "TL1-C16",
+            "score": 48.70365915195365
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "b2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C17",
+            "score": 83.91962098063756,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): fps 15.44, preview 15.41, upload 12.61, android 12.48, memory 10.66, low 9.56, open 4.34, with 1.82, on 1.61"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "b1",
+            "evidence": "TL1-C17",
+            "score": 59.16914853134622
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "b2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C18",
+            "score": 37.00720035950649,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): fps 15.44, preview 15.41, open 4.34, with 1.82"
+            ]
+          }
+        ],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "b2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C19",
+            "score": 76.15956861749584,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): fps 15.44, preview 15.41, upload 12.61, android 12.48, memory 10.66, low 9.56"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "b1",
+            "evidence": "TL1-C19",
+            "score": 57.51856270725093
+          }
+        ]
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a1",
+            "conditionVersion": 2,
+            "evidence": "TL1-C21",
+            "score": 92.72828103862064,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): latency 26.57, checkout 16.41, cellular 15.19, submit 14.54, median 11.41, seconds 6.21, at 2.40"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "evidence": "TL1-C21",
+            "score": 60.673329653674074
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a1",
+            "conditionVersion": 2,
+            "evidence": "TL1-C22",
+            "score": 58.37583666343375,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): checkout 16.41, submit 14.54, median 11.41, mobile 7.41, seconds 6.21, at 2.40"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "evidence": "TL1-C22",
+            "score": 35.77289754580714
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a1",
+            "conditionVersion": 2,
+            "evidence": "TL1-C23",
+            "score": 65.08201303376005,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): checkout 16.41, cellular 15.19, submit 14.54, median 11.41, seconds 6.21, is 1.32"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "evidence": "TL1-C23",
+            "score": 49.50573983685067
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a1",
+            "conditionVersion": 2,
+            "evidence": "TL1-C24",
+            "score": 41.96140064825579,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): submit 14.54, median 11.41, mobile 7.41, seconds 6.21, at 2.40"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "evidence": "TL1-C24",
+            "score": 21.675064953148627
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a1",
+            "conditionVersion": 2,
+            "evidence": "TL1-C25",
+            "score": 63.763466717375785,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): checkout 16.41, cellular 15.19, submit 14.54, median 11.41, seconds 6.21"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "evidence": "TL1-C25",
+            "score": 37.856715380489874
+          }
+        ]
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D3",
+            "condition": "c1",
+            "conditionVersion": 1,
+            "evidence": "TL1-C28",
+            "score": 55.15462962525526,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): billing 17.30, response 12.21, median 11.88, first 5.96, hours 5.30, at 2.50"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D3",
+            "condition": "c2",
+            "evidence": "TL1-C28",
+            "score": 29.519785472076162
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D3",
+            "condition": "c1",
+            "conditionVersion": 1,
+            "evidence": "TL1-C29",
+            "score": 64.1562782209691,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): billing 17.30, response 12.21, median 11.88, tickets 9.76, first 5.96, hours 5.30, for 1.73"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D3",
+            "condition": "c2",
+            "evidence": "TL1-C29",
+            "score": 41.2869197183897
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D3",
+            "condition": "c2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C30",
+            "score": 49.51014100439019,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): billing 17.53, reopen 13.96, share 8.81, percent 7.79, is 1.42"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D3",
+            "condition": "c1",
+            "evidence": "TL1-C30",
+            "score": 34.933790695821045
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D3",
+            "condition": "c2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C31",
+            "score": 50.208128355652825,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): billing 17.53, reopened 14.91, tickets 9.98, percent 7.79"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D3",
+            "condition": "c1",
+            "evidence": "TL1-C31",
+            "score": 37.711259713315684
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D3",
+            "condition": "c1",
+            "conditionVersion": 1,
+            "evidence": "TL1-C32",
+            "score": 56.16513293447489,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): billing 17.30, response 12.21, median 11.88, first 5.96, hours 5.30, at 2.50, and 1.01"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D3",
+            "condition": "c2",
+            "evidence": "TL1-C32",
+            "score": 30.562615308960396
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D3",
+            "condition": "c1",
+            "conditionVersion": 1,
+            "evidence": "TL1-C33",
+            "score": 43.976798779427746,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): billing 17.30, median 11.88, first 5.96, hours 5.30, time 3.00, to 0.53"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D3",
+            "condition": "c2",
+            "evidence": "TL1-C33",
+            "score": 22.00462297070416
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D3",
+            "condition": "c2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C34",
+            "score": 48.093172391877715,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): billing 17.53, reopen 13.96, share 8.81, percent 7.79"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D3",
+            "condition": "c1",
+            "evidence": "TL1-C34",
+            "score": 36.05879422019153
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D3",
+            "condition": "c2",
+            "conditionVersion": 1,
+            "evidence": "TL1-C35",
+            "score": 50.208128355652825,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): billing 17.53, reopened 14.91, tickets 9.98, percent 7.79"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D3",
+            "condition": "c1",
+            "evidence": "TL1-C35",
+            "score": 37.711259713315684
+          }
+        ]
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "a1",
+            "conditionVersion": 2,
+            "evidence": "TL1-C38",
+            "score": 25.717655186165132,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): checkout 16.41, review 7.76, is 1.32, the 0.23"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "a2",
+            "evidence": "TL1-C38",
+            "score": 23.30884603223652
+          }
+        ]
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [],
+        "excluded": []
+      }
+    ],
+    [
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "N1",
+            "condition": "n1",
+            "conditionVersion": 1,
+            "evidence": "TL2-C02",
+            "score": 61.09820706594397,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): firefox 26.29, failures 12.82, authentication 11.23, percent 7.11, at 2.35, in 1.30"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "N1",
+            "condition": "n2",
+            "evidence": "TL2-C02",
+            "score": 48.95140565310147
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "N1",
+            "condition": "n2",
+            "conditionVersion": 1,
+            "evidence": "TL2-C03",
+            "score": 56.97249959957686,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): firefox 26.29, auth 16.34, failures 12.82, in 1.30, the 0.22"
+            ]
+          }
+        ],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "N1",
+            "condition": "n2",
+            "conditionVersion": 1,
+            "evidence": "TL2-C04",
+            "score": 75.08725959207605,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): firefox 26.29, timeouts 16.34, login 15.60, attempts 8.54, per 6.79, in 1.30, the 0.22"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "N1",
+            "condition": "n1",
+            "evidence": "TL2-C04",
+            "score": 59.74904825203521
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "N1",
+            "condition": "n2",
+            "conditionVersion": 1,
+            "evidence": "TL2-C05",
+            "score": 41.887698833095754,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): firefox 26.29, login 15.60"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "N1",
+            "condition": "n1",
+            "evidence": "TL2-C05",
+            "score": 41.887698833095754
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "M1",
+            "condition": "m1",
+            "conditionVersion": 1,
+            "evidence": "TL3-C02",
+            "score": 59.6833094787635,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): offline 16.25, sync 10.93, age 10.07, oldest 8.24, item 8.08, days 4.73, and 1.38"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "M1",
+            "condition": "m2",
+            "evidence": "TL3-C02",
+            "score": 37.20735078146267
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "M1",
+            "condition": "m2",
+            "conditionVersion": 1,
+            "evidence": "TL3-C03",
+            "score": 80.4257693015828,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): gb 17.54, payload 17.30, offline 16.42, sync 11.09, pending 9.48, laptop 8.60"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "M1",
+            "condition": "m1",
+            "evidence": "TL3-C03",
+            "score": 46.490971865599896
+          }
+        ]
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "M1",
+            "condition": "m1",
+            "conditionVersion": 1,
+            "evidence": "TL3-C05",
+            "score": 37.10097697820523,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): queue 14.67, oldest 8.24, item 8.08, days 4.73, and 1.38"
+            ]
+          }
+        ],
+        "excluded": []
+      }
+    ],
+    [
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "Q1",
+            "condition": "r1",
+            "conditionVersion": 1,
+            "evidence": "TL4-C02",
+            "score": 54.16169118531088,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): cache 16.83, nightly 14.61, percent 7.79, image 7.49, miss 7.44"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "Q1",
+            "condition": "r2",
+            "evidence": "TL4-C02",
+            "score": 45.65171846026836
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "Q1",
+            "condition": "r1",
+            "conditionVersion": 1,
+            "evidence": "TL4-C03",
+            "score": 83.10957658807659,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): cache 16.83, nightly 14.61, decode 11.03, rate 10.20, percent 7.79, tests 7.73, image 7.49, miss 7.44"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "Q1",
+            "condition": "r2",
+            "evidence": "TL4-C03",
+            "score": 80.5558809707522
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "Q1",
+            "condition": "r2",
+            "conditionVersion": 1,
+            "evidence": "TL4-C04",
+            "score": 73.56599787134402,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): decode 16.98, nightly 14.61, failure 12.01, cache 10.93, rate 10.20, percent 7.79, and 1.04"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "Q1",
+            "condition": "r1",
+            "evidence": "TL4-C04",
+            "score": 69.29798340397991
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "Q1",
+            "condition": "r2",
+            "conditionVersion": 1,
+            "evidence": "TL4-C05",
+            "score": 93.98663106087385,
+            "status": "pending",
+            "reasons": [
+              "Shared words (rarity-weighted): decode 16.98, nightly 14.61, failure 12.01, cache 10.93, rate 10.20, percent 7.79, tests 7.73, image 7.49, miss 4.83, is 1.42"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "Q1",
+            "condition": "r1",
+            "evidence": "TL4-C05",
+            "score": 92.32696255808887
+          }
+        ]
+      }
+    ]
+  ]
+}

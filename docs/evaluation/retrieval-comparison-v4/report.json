@@ -1,0 +1,1212 @@
+{
+  "commit": "1771878603a03f1920b1f5cacd7fa19a640ac19b",
+  "freezeCommit": "589801ee6c14028ce19f99e45964aff2f201483c",
+  "fixtureCommit": "1771878603a03f1920b1f5cacd7fa19a640ac19b",
+  "armCodeCommit": "322af0112ebb060052490d9562ad04383102e77a",
+  "fixtureHash": "40e1743e5a640487c3f27a092a234ba4ebfeddd1de1b5195cbe491b7ae9d5c67",
+  "version": 4,
+  "scope": "on these authored fixtures",
+  "results": {
+    "control": {
+      "paraphrase": {
+        "retrieved": 0,
+        "of": 15
+      },
+      "cue": {
+        "retrieved": 1,
+        "of": 1
+      },
+      "matcherCandidates": 3,
+      "matcherKept": 3,
+      "volume": {
+        "classes": {
+          "near miss": {
+            "events": 20,
+            "pairs": 84,
+            "created": 1,
+            "forGate": 1,
+            "offTarget": 1
+          },
+          "true trigger": {
+            "events": 16,
+            "pairs": 68,
+            "created": 1,
+            "forGate": 1,
+            "offTarget": 0
+          },
+          "unrelated": {
+            "events": 1,
+            "pairs": 6,
+            "created": 0,
+            "forGate": 0,
+            "offTarget": 0
+          },
+          "negative timeline": {
+            "events": 8,
+            "pairs": 16,
+            "created": 1,
+            "forGate": 1,
+            "offTarget": 1
+          }
+        },
+        "total": {
+          "events": 45,
+          "pairs": 174,
+          "created": 3,
+          "forGate": 3,
+          "offTarget": 2
+        },
+        "wrongCondition": 0,
+        "maxPerEvent": 1,
+        "deletedWithoutSnapshot": 0
+      },
+      "excluded": 0,
+      "added": 0,
+      "addedForGate": 0,
+      "retrieval": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 15,
+        "repeats": 0,
+        "setF1": 0.10526315789473684,
+        "precision": 0.3333333333333333,
+        "recall": 0.0625,
+        "updateHitRate": 0,
+        "updatedDue": 2,
+        "falseTriggerRate": 0.5,
+        "negatives": 2,
+        "byKind": {
+          "trigger:paraphrase": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 15
+          },
+          "near-miss:opposite": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "trigger:cue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "errors": [
+          {
+            "timeline": "TL1",
+            "step": "TL1-S04",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S05",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C05",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: slow checkout",
+                "Trigger words also present: checkout, median, submit, seconds"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S09",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S11",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S13",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S15",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S17",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S19",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S23",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23",
+              "kind": "trigger:paraphrase",
+              "updated": true
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S25",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25",
+              "kind": "trigger:paraphrase",
+              "updated": true
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S29",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C29",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S31",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C31",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S33",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C33",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S35",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C35",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL2",
+            "step": "TL2-S03",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "N1",
+              "condition": "n1",
+              "conditionVersion": 1,
+              "evidence": "TL2-C03",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: auth failures",
+                "Trigger words also present: firefox, percent"
+              ]
+            }
+          },
+          {
+            "timeline": "TL4",
+            "step": "TL4-S03",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "Q1",
+              "condition": "r1",
+              "conditionVersion": 1,
+              "evidence": "TL4-C03",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL4",
+            "step": "TL4-S05",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "Q1",
+              "condition": "r2",
+              "conditionVersion": 1,
+              "evidence": "TL4-C05",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          }
+        ]
+      }
+    },
+    "CF": {
+      "paraphrase": {
+        "retrieved": 6,
+        "of": 15
+      },
+      "cue": {
+        "retrieved": 1,
+        "of": 1
+      },
+      "matcherCandidates": 3,
+      "matcherKept": 3,
+      "volume": {
+        "classes": {
+          "near miss": {
+            "events": 20,
+            "pairs": 84,
+            "created": 5,
+            "forGate": 4,
+            "offTarget": 4
+          },
+          "true trigger": {
+            "events": 16,
+            "pairs": 68,
+            "created": 7,
+            "forGate": 7,
+            "offTarget": 0
+          },
+          "unrelated": {
+            "events": 1,
+            "pairs": 6,
+            "created": 0,
+            "forGate": 0,
+            "offTarget": 0
+          },
+          "negative timeline": {
+            "events": 8,
+            "pairs": 16,
+            "created": 1,
+            "forGate": 1,
+            "offTarget": 1
+          }
+        },
+        "total": {
+          "events": 45,
+          "pairs": 174,
+          "created": 13,
+          "forGate": 12,
+          "offTarget": 5
+        },
+        "wrongCondition": 0,
+        "maxPerEvent": 1,
+        "deletedWithoutSnapshot": 0
+      },
+      "excluded": 1,
+      "added": 10,
+      "addedForGate": 9,
+      "retrieval": {
+        "tp": 7,
+        "fp": 4,
+        "fn": 9,
+        "repeats": 0,
+        "setF1": 0.5185185185185185,
+        "precision": 0.6363636363636364,
+        "recall": 0.4375,
+        "updateHitRate": 0,
+        "updatedDue": 2,
+        "falseTriggerRate": 0.5,
+        "negatives": 2,
+        "byKind": {
+          "trigger:paraphrase": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 9
+          },
+          "near-miss:opposite": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "trigger:cue": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "near-miss:same-topic": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "errors": [
+          {
+            "timeline": "TL1",
+            "step": "TL1-S04",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S05",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C05",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: slow checkout",
+                "Trigger words also present: checkout, median, submit, seconds"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S09",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S12",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C12",
+              "score": 74.32784936522086,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): mb 15.88, upload 14.89, android 12.73, memory 11.37, ram 10.62, worker 7.19, on 1.65"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S16",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C16",
+              "score": 48.70365915195365,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): upload 14.89, android 12.73, ram 10.62, preview 8.82, on 1.65"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S19",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S23",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23",
+              "kind": "trigger:paraphrase",
+              "updated": true
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S25",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25",
+              "kind": "trigger:paraphrase",
+              "updated": true
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S29",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C29",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S31",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C31",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S33",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C33",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S35",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C35",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "TL2",
+            "step": "TL2-S03",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "N1",
+              "condition": "n1",
+              "conditionVersion": 1,
+              "evidence": "TL2-C03",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: auth failures",
+                "Trigger words also present: firefox, percent"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "referenceC": {
+      "paraphrase": {
+        "retrieved": 15,
+        "of": 15
+      },
+      "cue": {
+        "retrieved": 1,
+        "of": 1
+      },
+      "matcherCandidates": 3,
+      "matcherKept": 3,
+      "volume": {
+        "classes": {
+          "near miss": {
+            "events": 20,
+            "pairs": 84,
+            "created": 20,
+            "forGate": 19,
+            "offTarget": 19
+          },
+          "true trigger": {
+            "events": 16,
+            "pairs": 68,
+            "created": 17,
+            "forGate": 17,
+            "offTarget": 1
+          },
+          "unrelated": {
+            "events": 1,
+            "pairs": 6,
+            "created": 0,
+            "forGate": 0,
+            "offTarget": 0
+          },
+          "negative timeline": {
+            "events": 8,
+            "pairs": 16,
+            "created": 8,
+            "forGate": 8,
+            "offTarget": 8
+          }
+        },
+        "total": {
+          "events": 45,
+          "pairs": 174,
+          "created": 45,
+          "forGate": 44,
+          "offTarget": 28
+        },
+        "wrongCondition": 1,
+        "maxPerEvent": 2,
+        "deletedWithoutSnapshot": 0
+      },
+      "excluded": 37,
+      "added": 42,
+      "addedForGate": 41,
+      "retrieval": {
+        "tp": 16,
+        "fp": 27,
+        "fn": 0,
+        "repeats": 0,
+        "setF1": 0.5423728813559322,
+        "precision": 0.37209302325581395,
+        "recall": 1,
+        "updateHitRate": 1,
+        "updatedDue": 2,
+        "falseTriggerRate": 1,
+        "negatives": 2,
+        "byKind": {
+          "near-miss:same-topic": {
+            "tp": 0,
+            "fp": 18,
+            "fn": 0
+          },
+          "trigger:paraphrase": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          },
+          "near-miss:opposite": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 0
+          },
+          "trigger:cue": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "near-miss:superseded": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0
+          },
+          "unrelated": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "errors": [
+          {
+            "timeline": "TL1",
+            "step": "TL1-S03",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C03",
+              "score": 58.37583666343375,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): checkout 16.41, submit 14.54, median 11.41, mobile 7.41, seconds 6.21, at 2.40"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S05",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C05",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: slow checkout",
+                "Trigger words also present: checkout, median, submit, seconds"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S05",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C05",
+              "score": 37.37880525798059,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): submit 14.41, checkout 14.10, mobile 7.26, is 1.29, the 0.31"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S06",
+            "type": "gate false alarm",
+            "kind": "trigger:cue",
+            "notice": {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06",
+              "score": 61.96621777146924,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): latency 22.82, submit 14.41, checkout 14.10, cellular 9.35, is 1.29"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S08",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C08",
+              "score": 68.77545185266922,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): latency 22.82, rollout 16.34, submit 14.41, baseline 10.36, times 4.85"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S10",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C10",
+              "score": 68.77545185266922,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): latency 22.82, rollout 16.34, submit 14.41, baseline 10.36, times 4.85"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S12",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C12",
+              "score": 74.32784936522086,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): mb 15.88, upload 14.89, android 12.73, memory 11.37, ram 10.62, worker 7.19, on 1.65"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S16",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C16",
+              "score": 66.69719631853735,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): fps 15.44, preview 15.41, upload 12.61, android 12.48, ram 7.33, with 1.82, on 1.61"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S18",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C18",
+              "score": 37.00720035950649,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): fps 15.44, preview 15.41, open 4.34, with 1.82"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S21",
+            "type": "stale-state error",
+            "kind": "near-miss:superseded",
+            "notice": {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C21",
+              "score": 92.72828103862064,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): latency 26.57, checkout 16.41, cellular 15.19, submit 14.54, median 11.41, seconds 6.21, at 2.40"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S22",
+            "type": "stale-state error",
+            "kind": "near-miss:superseded",
+            "notice": {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C22",
+              "score": 58.37583666343375,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): checkout 16.41, submit 14.54, median 11.41, mobile 7.41, seconds 6.21, at 2.40"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S24",
+            "type": "stale-state error",
+            "kind": "near-miss:superseded",
+            "notice": {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C24",
+              "score": 41.96140064825579,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): submit 14.54, median 11.41, mobile 7.41, seconds 6.21, at 2.40"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S28",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C28",
+              "score": 55.15462962525526,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): billing 17.30, response 12.21, median 11.88, first 5.96, hours 5.30, at 2.50"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S30",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C30",
+              "score": 49.51014100439019,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): billing 17.53, reopen 13.96, share 8.81, percent 7.79, is 1.42"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S32",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C32",
+              "score": 56.16513293447489,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): billing 17.30, response 12.21, median 11.88, first 5.96, hours 5.30, at 2.50, and 1.01"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S34",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C34",
+              "score": 48.093172391877715,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): billing 17.53, reopen 13.96, share 8.81, percent 7.79"
+              ]
+            }
+          },
+          {
+            "timeline": "TL1",
+            "step": "TL1-S38",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C38",
+              "score": 25.717655186165132,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): checkout 16.41, review 7.76, is 1.32, the 0.23"
+              ]
+            }
+          },
+          {
+            "timeline": "TL2",
+            "step": "TL2-S02",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "N1",
+              "condition": "n1",
+              "conditionVersion": 1,
+              "evidence": "TL2-C02",
+              "score": 61.09820706594397,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): firefox 26.29, failures 12.82, authentication 11.23, percent 7.11, at 2.35, in 1.30"
+              ]
+            }
+          },
+          {
+            "timeline": "TL2",
+            "step": "TL2-S03",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "N1",
+              "condition": "n1",
+              "conditionVersion": 1,
+              "evidence": "TL2-C03",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: auth failures",
+                "Trigger words also present: firefox, percent"
+              ]
+            }
+          },
+          {
+            "timeline": "TL2",
+            "step": "TL2-S03",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "N1",
+              "condition": "n2",
+              "conditionVersion": 1,
+              "evidence": "TL2-C03",
+              "score": 56.97249959957686,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): firefox 26.29, auth 16.34, failures 12.82, in 1.30, the 0.22"
+              ]
+            }
+          },
+          {
+            "timeline": "TL2",
+            "step": "TL2-S04",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "N1",
+              "condition": "n2",
+              "conditionVersion": 1,
+              "evidence": "TL2-C04",
+              "score": 75.08725959207605,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): firefox 26.29, timeouts 16.34, login 15.60, attempts 8.54, per 6.79, in 1.30, the 0.22"
+              ]
+            }
+          },
+          {
+            "timeline": "TL2",
+            "step": "TL2-S05",
+            "type": "gate false alarm",
+            "kind": "unrelated",
+            "notice": {
+              "decision": "N1",
+              "condition": "n2",
+              "conditionVersion": 1,
+              "evidence": "TL2-C05",
+              "score": 41.887698833095754,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): firefox 26.29, login 15.60"
+              ]
+            }
+          },
+          {
+            "timeline": "TL3",
+            "step": "TL3-S02",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "M1",
+              "condition": "m1",
+              "conditionVersion": 1,
+              "evidence": "TL3-C02",
+              "score": 59.6833094787635,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): offline 16.25, sync 10.93, age 10.07, oldest 8.24, item 8.08, days 4.73, and 1.38"
+              ]
+            }
+          },
+          {
+            "timeline": "TL3",
+            "step": "TL3-S03",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "M1",
+              "condition": "m2",
+              "conditionVersion": 1,
+              "evidence": "TL3-C03",
+              "score": 80.4257693015828,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): gb 17.54, payload 17.30, offline 16.42, sync 11.09, pending 9.48, laptop 8.60"
+              ]
+            }
+          },
+          {
+            "timeline": "TL3",
+            "step": "TL3-S05",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "M1",
+              "condition": "m1",
+              "conditionVersion": 1,
+              "evidence": "TL3-C05",
+              "score": 37.10097697820523,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): queue 14.67, oldest 8.24, item 8.08, days 4.73, and 1.38"
+              ]
+            }
+          },
+          {
+            "timeline": "TL4",
+            "step": "TL4-S02",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "Q1",
+              "condition": "r1",
+              "conditionVersion": 1,
+              "evidence": "TL4-C02",
+              "score": 54.16169118531088,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): cache 16.83, nightly 14.61, percent 7.79, image 7.49, miss 7.44"
+              ]
+            }
+          },
+          {
+            "timeline": "TL4",
+            "step": "TL4-S04",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "Q1",
+              "condition": "r2",
+              "conditionVersion": 1,
+              "evidence": "TL4-C04",
+              "score": 73.56599787134402,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): decode 16.98, nightly 14.61, failure 12.01, cache 10.93, rate 10.20, percent 7.79, and 1.04"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "decision": {
+    "nonTriggerCaptures": 29,
+    "budget": 7,
+    "checks": {
+      "CF": {
+        "lost": 0,
+        "gain": 6,
+        "addedOffTarget": 3,
+        "failures": [],
+        "eligible": true
+      }
+    },
+    "retrievalChoice": "CF",
+    "localOnly": true,
+    "noticeStage": "not run",
+    "automaticSendingApproved": false
+  }
+}

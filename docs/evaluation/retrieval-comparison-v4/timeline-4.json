@@ -1,0 +1,304 @@
+{
+  "timeline": "TL4",
+  "records": [
+    {
+      "step": "TL4-S01",
+      "type": "decision",
+      "notices": [],
+      "candidates": [],
+      "events": [],
+      "baseline": [],
+      "candidateStates": []
+    },
+    {
+      "step": "TL4-S02",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "TL4-C02",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "Q1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "TL4-C02",
+          "matchedVersion": 1,
+          "shared": [
+            "nightly",
+            "image"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "c0ef11df-f23a-4da8-9426-a84e87dbf2d4",
+          "blocked": false,
+          "latest": {
+            "ref": "Q1",
+            "decision_id": "c0ef11df-f23a-4da8-9426-a84e87dbf2d4",
+            "version": 1,
+            "state": "active",
+            "choice": "Separate cache-miss and decode-failure revisit conditions.",
+            "reasons": [
+              "Both rates can rise independently.",
+              "Each issue points to a different owner team."
+            ],
+            "conditions": [
+              {
+                "ref": "r1",
+                "id": "bcefa539-76f8-47fb-bc3a-4350a0e0982d",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Nightly cache miss rate",
+                "trigger": "In nightly image tests, cache miss rate is more than 30 percent.",
+                "cue_terms": [
+                  "cache misses up",
+                  "miss surge"
+                ]
+              },
+              {
+                "ref": "r2",
+                "id": "739a708a-bf0e-4fb9-a87b-2d2cc49b3032",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Nightly decode failure rate",
+                "trigger": "In nightly image tests, decode failure rate is more than 30 percent.",
+                "cue_terms": [
+                  "decode failures up",
+                  "decode surge"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "TL4-S03",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "TL4-C03",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "Q1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "TL4-C03",
+          "matchedVersion": 1,
+          "shared": [
+            "nightly",
+            "image"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "c0ef11df-f23a-4da8-9426-a84e87dbf2d4",
+          "blocked": false,
+          "latest": {
+            "ref": "Q1",
+            "decision_id": "c0ef11df-f23a-4da8-9426-a84e87dbf2d4",
+            "version": 1,
+            "state": "active",
+            "choice": "Separate cache-miss and decode-failure revisit conditions.",
+            "reasons": [
+              "Both rates can rise independently.",
+              "Each issue points to a different owner team."
+            ],
+            "conditions": [
+              {
+                "ref": "r1",
+                "id": "bcefa539-76f8-47fb-bc3a-4350a0e0982d",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Nightly cache miss rate",
+                "trigger": "In nightly image tests, cache miss rate is more than 30 percent.",
+                "cue_terms": [
+                  "cache misses up",
+                  "miss surge"
+                ]
+              },
+              {
+                "ref": "r2",
+                "id": "739a708a-bf0e-4fb9-a87b-2d2cc49b3032",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Nightly decode failure rate",
+                "trigger": "In nightly image tests, decode failure rate is more than 30 percent.",
+                "cue_terms": [
+                  "decode failures up",
+                  "decode surge"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "TL4-S04",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "TL4-C04",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "Q1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "TL4-C04",
+          "matchedVersion": 1,
+          "shared": [
+            "decode",
+            "failure",
+            "cache"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "c0ef11df-f23a-4da8-9426-a84e87dbf2d4",
+          "blocked": false,
+          "latest": {
+            "ref": "Q1",
+            "decision_id": "c0ef11df-f23a-4da8-9426-a84e87dbf2d4",
+            "version": 1,
+            "state": "active",
+            "choice": "Separate cache-miss and decode-failure revisit conditions.",
+            "reasons": [
+              "Both rates can rise independently.",
+              "Each issue points to a different owner team."
+            ],
+            "conditions": [
+              {
+                "ref": "r1",
+                "id": "bcefa539-76f8-47fb-bc3a-4350a0e0982d",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Nightly cache miss rate",
+                "trigger": "In nightly image tests, cache miss rate is more than 30 percent.",
+                "cue_terms": [
+                  "cache misses up",
+                  "miss surge"
+                ]
+              },
+              {
+                "ref": "r2",
+                "id": "739a708a-bf0e-4fb9-a87b-2d2cc49b3032",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Nightly decode failure rate",
+                "trigger": "In nightly image tests, decode failure rate is more than 30 percent.",
+                "cue_terms": [
+                  "decode failures up",
+                  "decode surge"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "TL4-S05",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "TL4-C05",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "Q1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "TL4-C05",
+          "matchedVersion": 1,
+          "shared": [
+            "nightly",
+            "image"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "c0ef11df-f23a-4da8-9426-a84e87dbf2d4",
+          "blocked": false,
+          "latest": {
+            "ref": "Q1",
+            "decision_id": "c0ef11df-f23a-4da8-9426-a84e87dbf2d4",
+            "version": 1,
+            "state": "active",
+            "choice": "Separate cache-miss and decode-failure revisit conditions.",
+            "reasons": [
+              "Both rates can rise independently.",
+              "Each issue points to a different owner team."
+            ],
+            "conditions": [
+              {
+                "ref": "r1",
+                "id": "bcefa539-76f8-47fb-bc3a-4350a0e0982d",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Nightly cache miss rate",
+                "trigger": "In nightly image tests, cache miss rate is more than 30 percent.",
+                "cue_terms": [
+                  "cache misses up",
+                  "miss surge"
+                ]
+              },
+              {
+                "ref": "r2",
+                "id": "739a708a-bf0e-4fb9-a87b-2d2cc49b3032",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Nightly decode failure rate",
+                "trigger": "In nightly image tests, decode failure rate is more than 30 percent.",
+                "cue_terms": [
+                  "decode failures up",
+                  "decode surge"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "finalCandidates": []
+}
