@@ -1,0 +1,58 @@
+{
+  "scope": "Round 2 retrieval comparison (retrieval plan section 11) on these authored fixtures. The control is the current cue-term and link matcher. Arm C+F is the control plus arm C's frozen ranking filtered by the fact check. Plain arm C is reported for reference and is not part of the decision.",
+  "codeCommit": "322af0112ebb060052490d9562ad04383102e77a",
+  "code": {
+    "control": "app/revisit-match.js and app/revisit.js",
+    "CF": "scripts/retrieval-arms/checked.cjs, fact-check.cjs and lexical.cjs",
+    "shared": "scripts/retrieval-arms/common.cjs and evaluate.cjs",
+    "checks": "Each evidence condition's checks in the fixture, keyed by trigger text, read by checksFromFixture in validate-round2.cjs",
+    "dependencies": "package-lock.json at codeCommit"
+  },
+  "lexical": {
+    "arm": "C",
+    "wordList": {
+      "file": "data/en_50k.txt",
+      "sha256": "5351ff405b1126ef555791dd4d9798a48e3e9a501a9fc481a9da957752cfb458",
+      "source": "https://github.com/hermitdave/FrequencyWords, commit 525f9b560de45753a5ea01069454e72e9aa541c6, content/2018/en/en_50k.txt",
+      "licence": "CC-BY-SA-4.0 (word data); see README.md"
+    },
+    "fold": "none",
+    "ignoreNumbers": true,
+    "k1": 1.2,
+    "b": 0.75,
+    "averageLength": 40,
+    "floor": 20,
+    "k": 1
+  },
+  "factCheck": {
+    "rules": "scripts/retrieval-arms/fact-check.cjs at codeCommit",
+    "order": "Remove every scored pair whose capture fails the condition's checks, then apply the floor and top k exactly as in round 1. A condition with empty checks passes. Never check or remove a control candidate."
+  },
+  "selection": {
+    "scope": "Score active evidence conditions on the latest active, unblocked decision version. Keep every control candidate. Exclude pairs already found by the control before ranking.",
+    "units": "C scores each paragraph against the trigger, label, choice and reasons. E scores each paragraph and each sentence of multi-sentence paragraphs against the trigger alone.",
+    "tieBreak": "Keep the first highest-scoring passage in source order, paragraph before its sentences. Include scores equal to the floor or tau. Sort by descending score, then ascending condition ID in JavaScript string order. Keep the first k per capture and record the rest.",
+    "duplicate": "Within a timeline, count an added candidate as a duplicate if the same condition version already has a candidate for the same normalized capture text. Use the same recorded control replay, including condition IDs, for both arms."
+  },
+  "sendPolicy": "Retrieval stage only. Candidates of a chosen method stay local-only until a notice-stage comparison and a separate consent exist (plan section 3).",
+  "invalidRun": {
+    "retrieval": "A failed acceptance check, hash mismatch, missing input or incomplete recording or score gives no decision. Preserve failures. Never replace a completed run or choose between recordings. Document the cause before any technical retry on identical frozen inputs."
+  },
+  "decisionTable": {
+    "minParaphrasePairs": 12,
+    "minGain": 3,
+    "nonTriggerCapturesPerAddedOffTarget": 4,
+    "rows": [
+      "Exclude C+F if it loses any cue-term or linked control candidate.",
+      "Exclude it if the increase in due paraphrase pairs retrieved over the control is below minGain.",
+      "Exclude it if its total added off-target candidates exceed floor(non-trigger captures / nonTriggerCapturesPerAddedOffTarget). Count pairs eligible for the gate, including wrong conditions on true triggers and pairs on near misses, unrelated captures and negative timelines. Count each capture once in the denominator.",
+      "If C+F qualifies, choose it, local-only (sendPolicy). Otherwise choose nothing."
+    ]
+  },
+  "developmentLimits": [
+    "Development, seen. On v1, v2, the development cases and v3, C+F found 17 of 23 paraphrase triggers and added 3 off-target candidates at floor 20, k 1 (plain C: 18 and 18).",
+    "v3's checks were written after reading v3's notes; its row is an upper bound.",
+    "On v1 and v2 the check removed 2 of the 6 paraphrase triggers plain C found, both through wording the checks did not list.",
+    "The parser patterns for ratios, rates and day ranges were added after reading v2's notes."
+  ]
+}
