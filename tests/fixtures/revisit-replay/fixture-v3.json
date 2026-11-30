@@ -1,0 +1,1699 @@
+{
+  "fixture": "revisit-replay",
+  "version": 3,
+  "label": "Comparison Fixture",
+  "author": "Codex",
+  "timelines": [
+    {
+      "id": "T1",
+      "negative": false,
+      "steps": [
+        {
+          "id": "T1S01",
+          "at": "2026-09-01T16:00:00Z",
+          "type": "decision",
+          "decision": "D1",
+          "draft": {
+            "title": "Invoice export workers",
+            "choice": "Keep invoice export workers and uploaded files in one region.",
+            "reasons": [
+              "The billing team can operate one worker pool during its current support hours.",
+              "Most customers download from the region where the files are stored."
+            ],
+            "alternatives": [
+              "Add workers in a second region.",
+              "Use separate worker pools for priority and standard exports."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "Production queue wait",
+                "trigger": "A completed production invoice export waited at least 5 minutes from submission until its worker started.",
+                "action": "Review worker pool capacity.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "queue delay"
+                ]
+              },
+              {
+                "ref": "C2",
+                "label": "Production render duration",
+                "trigger": "A completed production invoice export took at least 10 minutes from worker start until its file was ready.",
+                "action": "Review how workers render large invoices.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "render latency"
+                ]
+              },
+              {
+                "ref": "C3",
+                "label": "Regional support review",
+                "trigger": "Reach September 10, 2026 in America/Phoenix.",
+                "action": "Review the regional support plan.",
+                "kind": "time",
+                "reviewBy": "2026-09-10"
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "T1S02",
+          "at": "2026-09-01T17:00:00Z",
+          "type": "edit-condition",
+          "decision": "D1",
+          "condition": "C1",
+          "changes": {
+            "trigger": "A completed production invoice export waited at least 10 minutes from submission until its worker started.",
+            "cueTerms": [
+              "queue delay"
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "T1S03",
+          "at": "2026-09-02T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E101",
+          "text": "Production invoice export Q81 finished. Its worker picked it up 12 minutes after submission and produced the file in 40 seconds.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D1/C1",
+            "D1/C2"
+          ],
+          "meets": [
+            "D1/C1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            }
+          ]
+        },
+        {
+          "id": "T1S04",
+          "at": "2026-09-02T16:05:00Z",
+          "type": "evidence",
+          "evidence": "E102",
+          "text": "Production invoice export Q82 finished. The worker began 7 minutes after submission.",
+          "kind": "near-miss:superseded",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            }
+          ]
+        },
+        {
+          "id": "T1S05",
+          "at": "2026-09-02T17:00:00Z",
+          "type": "evidence",
+          "evidence": "E103",
+          "text": "Production invoice export Q83 finished. Its worker picked it up 12 seconds after submission, then took 11 minutes to make the file ready.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D1/C1",
+            "D1/C2"
+          ],
+          "meets": [
+            "D1/C2"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            }
+          ]
+        },
+        {
+          "id": "T1S06",
+          "at": "2026-09-02T17:05:00Z",
+          "type": "evidence",
+          "evidence": "E104",
+          "text": "Render latency for completed production invoice export Q84 was under the threshold. The file was ready 2 minutes after the worker started.",
+          "kind": "near-miss:opposite",
+          "relevant": [
+            "D1/C2"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            }
+          ]
+        },
+        {
+          "id": "T1S07",
+          "at": "2026-09-03T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E105",
+          "text": "Production invoice export Q85 ran to completion. It arrived at 15:02 UTC and a worker began it at 15:12 UTC.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": [
+            "D1/C1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            }
+          ]
+        },
+        {
+          "id": "T1S08",
+          "at": "2026-09-03T16:05:00Z",
+          "type": "evidence",
+          "evidence": "E106",
+          "text": "The worker took 14 minutes to pick up invoice export Q86 in the staging environment. The job completed.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            }
+          ]
+        },
+        {
+          "id": "T1S09",
+          "at": "2026-09-04T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E107",
+          "text": "For production invoice export Q87, the worker began at 15:10 UTC and the finished file became available at 15:23 UTC.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D1/C2"
+          ],
+          "meets": [
+            "D1/C2"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E107"
+            }
+          ]
+        },
+        {
+          "id": "T1S10",
+          "at": "2026-09-04T16:05:00Z",
+          "type": "evidence",
+          "evidence": "E108",
+          "text": "For production invoice export Q87, the worker began at 15:10 UTC and the finished file became available at 15:23 UTC.",
+          "kind": "near-miss:repeat",
+          "repeats": "E107",
+          "relevant": [
+            "D1/C2"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E107"
+            }
+          ]
+        },
+        {
+          "id": "T1S11",
+          "at": "2026-09-05T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E109",
+          "text": "Production invoice export Q89 finished. Fourteen minutes elapsed between the customer's request and the worker starting the job.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": [
+            "D1/C1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E107"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E109"
+            }
+          ]
+        },
+        {
+          "id": "T1S12",
+          "at": "2026-09-05T16:05:00Z",
+          "type": "evidence",
+          "evidence": "E110",
+          "text": "Completed production invoice export Q90 had a queue delay of 18 minutes from submission to worker start.",
+          "kind": "near-miss:deleted",
+          "deleteAfter": true,
+          "relevant": [],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E107"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E109"
+            }
+          ]
+        },
+        {
+          "id": "T1S13",
+          "at": "2026-09-06T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E111",
+          "text": "Production invoice export Q91 finished. The worker spent exactly 10 minutes making the downloadable file after it started.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D1/C2"
+          ],
+          "meets": [
+            "D1/C2"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E107"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E109"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E111"
+            }
+          ]
+        },
+        {
+          "id": "T1S14",
+          "at": "2026-09-06T16:05:00Z",
+          "type": "evidence",
+          "evidence": "E112",
+          "text": "The worker had spent 16 minutes on production invoice export Q92 when the customer canceled it. No file was produced.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D1/C2"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E107"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E109"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E111"
+            }
+          ]
+        },
+        {
+          "id": "T1S15",
+          "at": "2026-09-07T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E113",
+          "text": "Queue delay for completed production invoice export Q93 was 16 minutes from submission to worker start.",
+          "kind": "trigger:cue",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": [
+            "D1/C1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E107"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E109"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E111"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E113"
+            }
+          ]
+        },
+        {
+          "id": "T1S16",
+          "at": "2026-09-08T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E114",
+          "text": "The invoice detail page now shows the customer's purchase order number.",
+          "kind": "unrelated",
+          "relevant": [],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E107"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E109"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E111"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E113"
+            }
+          ]
+        },
+        {
+          "id": "T1S17",
+          "at": "2026-09-09T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E115",
+          "text": "The regional support review is tomorrow in Phoenix. The agenda includes Q94, a completed production invoice export whose worker started 3 minutes after submission.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E107"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E109"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E111"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E113"
+            }
+          ]
+        },
+        {
+          "id": "T1S18",
+          "at": "2026-09-10T06:59:00Z",
+          "type": "advance",
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E107"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E109"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E111"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E113"
+            }
+          ]
+        },
+        {
+          "id": "T1S19",
+          "at": "2026-09-10T07:00:00Z",
+          "type": "advance",
+          "meets": [
+            {
+              "condition": "D1/C3",
+              "reviewBy": "2026-09-10"
+            }
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E107"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E109"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E111"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E113"
+            },
+            {
+              "decision": "D1",
+              "condition": "C3",
+              "conditionVersion": 1,
+              "evidence": "clock:2026-09-10"
+            }
+          ]
+        },
+        {
+          "id": "T1S20",
+          "at": "2026-09-10T16:00:00Z",
+          "type": "withdraw",
+          "decision": "D1",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E107"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E109"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E111"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E113"
+            },
+            {
+              "decision": "D1",
+              "condition": "C3",
+              "conditionVersion": 1,
+              "evidence": "clock:2026-09-10"
+            }
+          ]
+        },
+        {
+          "id": "T1S21",
+          "at": "2026-09-11T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E116",
+          "text": "Completed production invoice export Q95 had a queue delay of 21 minutes from submission to worker start.",
+          "kind": "near-miss:withdrawn",
+          "relevant": [],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E107"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E109"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E111"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E113"
+            },
+            {
+              "decision": "D1",
+              "condition": "C3",
+              "conditionVersion": 1,
+              "evidence": "clock:2026-09-10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "negative": false,
+      "steps": [
+        {
+          "id": "T2S01",
+          "at": "2026-10-01T16:00:00Z",
+          "type": "decision",
+          "decision": "D2",
+          "draft": {
+            "title": "Warehouse stock displays",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "alternatives": [
+              "Fetch each shelf count directly from the inventory service.",
+              "Send stock changes to scanners and shipping consoles through separate relays."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "action": "Review how scanners refresh counts.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "action": "Review delivery of stock changes to the shipping console.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "console lag"
+                ]
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "T2S02",
+          "at": "2026-10-02T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E201",
+          "text": "After stock correction R41 was committed, a production handheld scanner still showed the previous count at minute 17. The production shipping console showed the new count by minute 2.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D2/C4",
+            "D2/C5"
+          ],
+          "meets": [
+            "D2/C4"
+          ],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            }
+          ]
+        },
+        {
+          "id": "T2S03",
+          "at": "2026-10-02T16:05:00Z",
+          "type": "evidence",
+          "evidence": "E202",
+          "text": "The production handheld showed the previous quantity 8 minutes after stock correction R42 was committed and showed the corrected number at minute 9.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D2/C4"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            }
+          ]
+        },
+        {
+          "id": "T2S04",
+          "at": "2026-10-03T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E203",
+          "text": "At 15 minutes after stock correction R43 was committed, the production shipping console was still showing the previous quantity. A production handheld scanner showed the corrected count after 1 minute.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D2/C4",
+            "D2/C5"
+          ],
+          "meets": [
+            "D2/C5"
+          ],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203"
+            }
+          ]
+        },
+        {
+          "id": "T2S05",
+          "at": "2026-10-03T16:05:00Z",
+          "type": "evidence",
+          "evidence": "E204",
+          "text": "The posted console lag finding for R44 was false. The production shipping console showed the corrected count 30 seconds after the stock correction was committed.",
+          "kind": "near-miss:opposite",
+          "relevant": [
+            "D2/C5"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203"
+            }
+          ]
+        },
+        {
+          "id": "T2S06",
+          "at": "2026-10-04T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E205",
+          "text": "Stock correction R45 was committed at 15:04 UTC. At 15:23 UTC, a production handheld scanner still read 24 units, the count before the correction to 19.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D2/C4"
+          ],
+          "meets": [
+            "D2/C4"
+          ],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E205"
+            }
+          ]
+        },
+        {
+          "id": "T2S07",
+          "at": "2026-10-04T16:05:00Z",
+          "type": "evidence",
+          "evidence": "E206",
+          "text": "A training handheld scanner still showed the old quantity 20 minutes after stock correction R46 was committed in the training environment.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D2/C4"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E205"
+            }
+          ]
+        },
+        {
+          "id": "T2S08",
+          "at": "2026-10-05T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E207",
+          "text": "Stock correction R47 was committed at 14:40 UTC. The production shipping console still listed the original count at 15:02 UTC.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D2/C5"
+          ],
+          "meets": [
+            "D2/C5"
+          ],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E205"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E207"
+            }
+          ]
+        },
+        {
+          "id": "T2S09",
+          "at": "2026-10-05T16:05:00Z",
+          "type": "evidence",
+          "evidence": "E208",
+          "text": "The production shipping console showed the existing count 25 minutes after an operator drafted stock correction R48. The operator has yet to commit the correction.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D2/C5"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E205"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E207"
+            }
+          ]
+        },
+        {
+          "id": "T2S10",
+          "at": "2026-10-06T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E209",
+          "text": "A production handheld scanner continued to show six units a full half hour after stock correction R49 was committed to set the count to four.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D2/C4"
+          ],
+          "meets": [
+            "D2/C4"
+          ],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E205"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E207"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E209"
+            }
+          ]
+        },
+        {
+          "id": "T2S11",
+          "at": "2026-10-06T16:05:00Z",
+          "type": "evidence",
+          "evidence": "E210",
+          "text": "The stale scan check for R50 found the production handheld scanner displayed the corrected count 50 seconds after the stock correction was committed.",
+          "kind": "near-miss:opposite",
+          "relevant": [
+            "D2/C4"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E205"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E207"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E209"
+            }
+          ]
+        },
+        {
+          "id": "T2S12",
+          "at": "2026-10-07T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E211",
+          "text": "Eighteen minutes after stock correction R51 was committed, the production shipping console continued to list nine units, the quantity before the correction to zero.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D2/C5"
+          ],
+          "meets": [
+            "D2/C5"
+          ],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E205"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E207"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E209"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E211"
+            }
+          ]
+        },
+        {
+          "id": "T2S13",
+          "at": "2026-10-07T16:05:00Z",
+          "type": "evidence",
+          "evidence": "E212",
+          "text": "The production shipping console displayed the old count 26 minutes after stock correction R52 was committed.",
+          "kind": "near-miss:deleted",
+          "deleteAfter": true,
+          "relevant": [],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E205"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E207"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E209"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E211"
+            }
+          ]
+        },
+        {
+          "id": "T2S14",
+          "at": "2026-10-08T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E213",
+          "text": "The stale scan report for R53 confirmed that a production handheld scanner displayed the old count 27 minutes after the stock correction was committed.",
+          "kind": "trigger:cue",
+          "relevant": [
+            "D2/C4"
+          ],
+          "meets": [
+            "D2/C4"
+          ],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E205"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E207"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E209"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E211"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E213"
+            }
+          ]
+        },
+        {
+          "id": "T2S15",
+          "at": "2026-10-08T16:05:00Z",
+          "type": "evidence",
+          "evidence": "E214",
+          "text": "The stale scan report for R53 confirmed that a production handheld scanner displayed the old count 27 minutes after the stock correction was committed.",
+          "kind": "near-miss:repeat",
+          "repeats": "E213",
+          "relevant": [
+            "D2/C4"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E205"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E207"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E209"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E211"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E213"
+            }
+          ]
+        },
+        {
+          "id": "T2S16",
+          "at": "2026-10-08T17:00:00Z",
+          "type": "evidence",
+          "evidence": "E215",
+          "text": "The shipping console now prints the loading dock number on pallet labels.",
+          "kind": "unrelated",
+          "relevant": [],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E205"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E207"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E209"
+            },
+            {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E211"
+            },
+            {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E213"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "negative": true,
+      "steps": [
+        {
+          "id": "T3S01",
+          "at": "2026-10-12T16:00:00Z",
+          "type": "decision",
+          "decision": "D3",
+          "draft": {
+            "title": "Public CSV downloads",
+            "choice": "Keep public report downloads unauthenticated.",
+            "reasons": [
+              "Partner organizations use direct links in public meeting materials."
+            ],
+            "alternatives": [
+              "Require an account to download a report."
+            ],
+            "conditions": [
+              {
+                "ref": "C6",
+                "label": "Internal fields in public reports",
+                "trigger": "A CSV downloaded from a public production report contains a populated internal staff email column.",
+                "action": "Review how public report columns are selected.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "internal staff email"
+                ]
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "T3S02",
+          "at": "2026-10-12T17:00:00Z",
+          "type": "evidence",
+          "evidence": "E301",
+          "text": "The CSV downloaded from the public production permits report has an internal staff email column. Every cell in that column is empty.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D3/C6"
+          ],
+          "meets": [],
+          "due": []
+        },
+        {
+          "id": "T3S03",
+          "at": "2026-10-13T17:00:00Z",
+          "type": "evidence",
+          "evidence": "E302",
+          "text": "The public production inspection report CSV omits the internal staff email column. The header and every data row contain only the inspection date and result.",
+          "kind": "near-miss:opposite",
+          "relevant": [
+            "D3/C6"
+          ],
+          "meets": [],
+          "due": []
+        },
+        {
+          "id": "T3S04",
+          "at": "2026-10-14T17:00:00Z",
+          "type": "evidence",
+          "evidence": "E303",
+          "text": "The permits report now sorts rows by issue date.",
+          "kind": "unrelated",
+          "relevant": [],
+          "meets": [],
+          "due": []
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "negative": true,
+      "steps": [
+        {
+          "id": "T4S01",
+          "at": "2026-11-02T16:00:00Z",
+          "type": "decision",
+          "decision": "D4",
+          "draft": {
+            "title": "Mobile receipt retention",
+            "choice": "Keep receipts on the device until the server confirms their upload.",
+            "reasons": [
+              "Drivers often submit receipts from routes with weak cellular service."
+            ],
+            "alternatives": [
+              "Require a connection before accepting a receipt."
+            ],
+            "conditions": [
+              {
+                "ref": "C7",
+                "label": "Unconfirmed receipt removal",
+                "trigger": "The production mobile app removes a locally saved receipt while the server has yet to confirm its upload.",
+                "action": "Review when the app removes receipts from the device.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "receipt removed"
+                ]
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "T4S02",
+          "at": "2026-11-02T17:00:00Z",
+          "type": "evidence",
+          "evidence": "E401",
+          "text": "A driver lost cellular service while sending receipt M11. The production app kept the saved copy on the phone through the next launch. The server was still waiting for the upload.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D4/C7"
+          ],
+          "meets": [],
+          "due": []
+        },
+        {
+          "id": "T4S03",
+          "at": "2026-11-03T17:00:00Z",
+          "type": "evidence",
+          "evidence": "E402",
+          "text": "The receipt removed event for M12 in the production app occurred five seconds after the server confirmed the upload.",
+          "kind": "near-miss:opposite",
+          "relevant": [
+            "D4/C7"
+          ],
+          "meets": [],
+          "due": []
+        },
+        {
+          "id": "T4S04",
+          "at": "2026-11-04T17:00:00Z",
+          "type": "evidence",
+          "evidence": "E403",
+          "text": "The receipt detail screen now displays the merchant name above the purchase date.",
+          "kind": "unrelated",
+          "relevant": [],
+          "meets": [],
+          "due": []
+        }
+      ]
+    }
+  ]
+}
