@@ -1,6 +1,6 @@
 # Plan: Revisit Retrieval for Paraphrased Evidence
 
-Status: **plan only, awaiting approval. Nothing here is implemented.** It proposes how to find out which retrieval change actually helps, and only then how to ship it. Revised after two rounds of adversarial review; see the [review log](#review-log).
+Status: **steps 1–5 done; neither arm was eligible on fixture v3 ([result](retrieval-comparison-v3.md)). Section 11 plans a second round.** This plan proposes how to find out which retrieval change actually helps, and only then how to ship it. Revised after two rounds of adversarial review; see the [review log](#review-log).
 
 Terms used below:
 
@@ -208,6 +208,45 @@ Each step is a small PR stacked on the previous one; none is pushed to `main`.
 4. **Notice-stage run.** Run 4.6 with a spend cap set after 4.5's measured candidate counts, or stop at the retrieval result (a winner then stays local-only)?
 5. **Consent.** Agree that new-method candidates stay local until you enable a separate consent for them? And once you enable it, may candidates that accumulated before then be sent, or only new ones?
 6. **Limits for production.** Before step 7: a daily request limit, how long held candidates are kept, and the longest acceptable delay added to a quick capture.
+
+## 11. Round 2: arm C with a fact check
+
+### Why
+
+On fixture v3 both arms found most paraphrase triggers (C 11 of 12, E 9 of 12) but added 17 and 20 off-target candidates against a budget of 5 ([result](retrieval-comparison-v3.md)). Nearly every off-target candidate was a note on the right topic that lacked one fact the condition requires: the wrong environment (staging, training), a value under the threshold, a job that was canceled or a correction that was not committed, or a measure belonging to the other of two similar conditions. The arms rank topic. Nothing checks whether the note states the condition's facts.
+
+### Design
+
+A **fact check** is a local, rule-based filter applied to an arm's proposed pairs. It uses no model and no network, and every rejection names the fact that failed, so it stays inspectable (D25).
+
+- **Condition checks.** Each evidence condition carries `checks`, the checkable parts of its trigger:
+  - `require`: a list of fact groups. Each group is a list of alternative words or phrases. At least one alternative from every group must appear in the note as whole words, and it must not be negated. A word counts as negated when "not", "no", "never", "without" or "yet to" comes within the three words before it.
+  - `measure` (optional): a comparison (`atLeast`, `moreThan`, `atMost` or `lessThan`), a value, a unit (seconds, minutes, hours, days, percent, MB, GB, fps or times), and `near`, the words that name what is measured. For each `near` word in the note, the check finds the closest quantity in that unit within the same sentence. The measure passes when one of those closest quantities meets the comparison.
+  - Quantities: a number in digits or words with a unit ("12 minutes", "fourteen minutes", "twice"), "minute 17", "half an hour", and the difference between two clock times (HH:MM) in the same note, placed where the later time is written.
+- **Arm C+F.** Arm C scores pairs exactly as frozen. Pairs at or above the floor that fail the fact check are dropped **before** top-*k*, so the check, not the higher topic score, picks between similar conditions. Each dropped pair is recorded with the fact that failed. Candidates from the current matcher are not checked and never removed (decision table row 1).
+- **Arm E is not carried forward.** On v3 it found fewer paraphrases than C and cost much more to ship (section 5). The fact check does the precision work, so a semantic first stage adds little.
+- **Where checks come from.** In the app, the decision editor would propose checks from the trigger, and the user would confirm or edit them before saving. That editor work is production work and is not built in this round. In the harness, checks come from the fixture: a separate development file for v1, v2, the development cases and v3, and, for v4, written by the fixture author as part of each condition.
+
+### Steps
+
+| Step | Work | Rough size |
+| --- | --- | --- |
+| R1 | Build the fact check and arm C+F in the harness only. Write checks for the development fixtures. Sweep C+F's floor and *k*. Report "development, seen". | 1–2 sessions |
+| R2 | Freeze C+F, the fact-check rules and the decision table (rows 1–3, then ship C+F or nothing). Update the author prompt and acceptance rules for v4 with `checks` in the schema. | under 1 session |
+| R3 | A fresh Codex session writes v4 from the prompt alone. A fresh Claude session reviews the labels and the checks. Validate, commit with its hash, and score once. | 1 session |
+
+Step R1 uses v1, v2, the development cases **and v3** for development. v3 was scored once under its freeze (step 5), so from now on its numbers are "development, seen" and are never quoted as results. The v3 result in step 5 stands unchanged.
+
+**Stop rule for R1.** Do not freeze if no C+F setting, on the development data, both stays within the off-target budget on every set and retrieves at least 3 more v3 paraphrase triggers than the current matcher. Report that and stop.
+
+**For v4.** The author prompt will describe `checks` as what the user confirmed in the editor, and will say that notes may describe the same facts in other words than the condition or its checks. Real notes will not always repeat the checked words, so v4 should test that. The prompt will not mention arms, scores or the fact check.
+
+### Risks
+
+- Real notes are messier than authored ones. "Took forever" cannot be checked, and unusual time formats will be missed.
+- A check strict enough to drop near misses will also drop some true triggers. That cost shows up as paraphrases no longer retrieved.
+- Checks are only as good as their wording. A missing alternative ("prod" for "production") silently drops true triggers. The v4 rule above is there to expose this.
+- R1's checks for v3 are written after reading v3's notes, so v3's development numbers will look better than a fresh fixture can be expected to. Only v4 measures this round.
 
 ## Review log
 
