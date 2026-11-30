@@ -6,3 +6,13 @@ Use the freeze commit as the parent or ancestor of every generation. In step 4 g
 2. Run `node scripts/retrieval-arms/validate-comparison.cjs <reviewed-fixture.json>`. It checks actual newly due condition/evidence pairs, production cue matching against each due condition version, coverage counts and the perfect-answer audit (the notices implied by the labels must exactly match those due). A trigger label without a due pair cannot satisfy a quota. Preserve every failure and reason. Reject a generation if these checks still fail after label review.
 
 Commit the accepted fixture and its reported SHA-256 (the content hash used by the replay) before scoring. Record the freeze and fixture commit IDs in the run record. Keep rejected generations and review records for inspection. The session that developed the methods must not open any generation or the accepted fixture until the frozen scoring entry point has produced the scores. Do not compare passing generations, change the freeze or rerun authorship in response to scores.
+
+## Round 2: fixture v4
+
+The same rules apply to fixture v4 (retrieval plan section 11), with these changes:
+
+- The freeze is the commit that first adds `scripts/retrieval-arms/freeze-round2.json`. Give a fresh Codex session only the [version 4 author prompt](retrieval-fixture-v4-author.md). Keep generations in `docs/evaluation/retrieval-fixture-v4/generation-NNN/`.
+- In check 1 the reviewer also confirms that each evidence condition's `checks` restate its trigger: every `require` group is a qualifier the trigger states, every `measure` is a threshold it states, and nothing was added from the captures. The reviewer may correct `checks` only to make them match the trigger, and records each such change with its reason. Labels follow what a capture means, never whether it repeats the wording of a condition or its checks.
+- In check 2 run `node scripts/retrieval-arms/validate-round2.cjs <reviewed-fixture.json>`. It runs the round 1 checks and also requires well-formed `checks` on every evidence condition version.
+- Commit the accepted fixture as `tests/fixtures/revisit-replay/fixture-v4.json` with its reported SHA-256, then score it once with `node scripts/retrieval-arms/score-round2.cjs <fixture.json> <approved-sha256> <new-output-directory>`. The session that built arm C+F must not open any v4 generation or the accepted fixture until that command has produced the scores.
+

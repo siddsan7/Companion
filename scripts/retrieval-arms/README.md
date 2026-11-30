@@ -41,6 +41,8 @@ node scripts/retrieval-arms-dev.cjs sweep
 
 Arm C+F is arm C's frozen scoring plus a local fact check (`fact-check.cjs`, `checked.cjs`): a proposed pair is kept only if the note states the condition's required facts and meets its threshold ([plan section 11](../../docs/retrieval-improvement-plan.md#11-round-2-arm-c-with-a-fact-check)). Development checks are in `data/dev-checks.json`. `node scripts/retrieval-arms/fact-check-dev.cjs` sweeps it offline over the recorded runs; see the [development results](../../docs/retrieval-fact-check-development.md). Nothing in round 2 changes a file the step 5 scorer checks.
 
+The round 2 comparison is frozen in [freeze-round2.json](freeze-round2.json): arm C+F at floor 20, *k* 1, the fact check at its code commit, and a decision table that chooses C+F (local-only) or nothing. Fixture v4 follows the [round 2 acceptance rules](../../docs/retrieval-fixture-acceptance.md#round-2-fixture-v4) and is scored once with `score-round2.cjs`.
+
 ## Third-party data and licences
 
 - `data/en_50k.txt` is copied unchanged from [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords), commit `525f9b560de45753a5ea01069454e72e9aa541c6`, file `content/2018/en/en_50k.txt` (the 50,000 most frequent words of the OpenSubtitles 2018 English corpus with their counts), by Hermit Dave. The word data is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); this file is distributed under the same licence. The repository's code is MIT-licensed.
