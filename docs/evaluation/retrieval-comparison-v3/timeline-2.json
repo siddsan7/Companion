@@ -1,0 +1,1440 @@
+{
+  "timeline": "T2",
+  "records": [
+    {
+      "step": "T2S01",
+      "type": "decision",
+      "notices": [],
+      "candidates": [],
+      "events": [],
+      "baseline": [],
+      "candidateStates": []
+    },
+    {
+      "step": "T2S02",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E201",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E201",
+          "matchedVersion": 1,
+          "shared": [
+            "stock",
+            "scanner"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T2S03",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E202",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E202",
+          "matchedVersion": 1,
+          "shared": [
+            "production",
+            "handheld",
+            "minutes",
+            "stock",
+            "correction",
+            "committed"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T2S04",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E203",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E203",
+          "matchedVersion": 1,
+          "shared": [
+            "stock",
+            "scanner"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T2S05",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [
+        {
+          "decision": "D2",
+          "condition": "C5",
+          "conditionVersion": 1,
+          "evidence": "E204",
+          "status": "pending",
+          "reasons": [
+            "Cue terms matched: console lag",
+            "Trigger words also present: production, shipping, console, count, stock, correction, committed"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "evidence": "E204",
+          "outcome": "candidates",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E204",
+          "matchedVersion": 1,
+          "shared": [
+            "console",
+            "shipping"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D2",
+          "condition": "C5",
+          "conditionVersion": 1,
+          "evidence": "E204",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T2S06",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E205",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E205",
+          "matchedVersion": 1,
+          "shared": [
+            "stock",
+            "scanner"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D2",
+          "condition": "C5",
+          "conditionVersion": 1,
+          "evidence": "E204",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T2S07",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E206",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E206",
+          "matchedVersion": 1,
+          "shared": [
+            "scanner",
+            "stock"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D2",
+          "condition": "C5",
+          "conditionVersion": 1,
+          "evidence": "E204",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T2S08",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E207",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E207",
+          "matchedVersion": 1,
+          "shared": [
+            "shipping",
+            "console",
+            "still"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D2",
+          "condition": "C5",
+          "conditionVersion": 1,
+          "evidence": "E204",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T2S09",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E208",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E208",
+          "matchedVersion": 1,
+          "shared": [
+            "existing",
+            "stock"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D2",
+          "condition": "C5",
+          "conditionVersion": 1,
+          "evidence": "E204",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T2S10",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E209",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E209",
+          "matchedVersion": 1,
+          "shared": [
+            "scanner",
+            "stock"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D2",
+          "condition": "C5",
+          "conditionVersion": 1,
+          "evidence": "E204",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T2S11",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [
+        {
+          "decision": "D2",
+          "condition": "C4",
+          "conditionVersion": 1,
+          "evidence": "E210",
+          "status": "pending",
+          "reasons": [
+            "Cue terms matched: stale scan",
+            "Trigger words also present: production, handheld, scanner, displayed, count, stock, correction, committed"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "evidence": "E210",
+          "outcome": "candidates",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E210",
+          "matchedVersion": 1,
+          "shared": [
+            "scanner",
+            "stock"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D2",
+          "condition": "C5",
+          "conditionVersion": 1,
+          "evidence": "E204",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D2",
+          "condition": "C4",
+          "conditionVersion": 1,
+          "evidence": "E210",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T2S12",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E211",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E211",
+          "matchedVersion": 1,
+          "shared": [
+            "shipping",
+            "console"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D2",
+          "condition": "C5",
+          "conditionVersion": 1,
+          "evidence": "E204",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D2",
+          "condition": "C4",
+          "conditionVersion": 1,
+          "evidence": "E210",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T2S13",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E212",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E212",
+          "matchedVersion": 1,
+          "shared": [
+            "shipping",
+            "console"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D2",
+          "condition": "C5",
+          "conditionVersion": 1,
+          "evidence": "E204",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D2",
+          "condition": "C4",
+          "conditionVersion": 1,
+          "evidence": "E210",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "atCapture": {
+        "evidence": "E212",
+        "notices": [],
+        "candidateStates": [
+          {
+            "candidate": "c1",
+            "decision": "D2",
+            "condition": "C5",
+            "conditionVersion": 1,
+            "evidence": "E204",
+            "status": "pending",
+            "outcome": null,
+            "attempts": 0,
+            "invalidReplies": 0
+          },
+          {
+            "candidate": "c2",
+            "decision": "D2",
+            "condition": "C4",
+            "conditionVersion": 1,
+            "evidence": "E210",
+            "status": "pending",
+            "outcome": null,
+            "attempts": 0,
+            "invalidReplies": 0
+          }
+        ]
+      },
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T2S14",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [
+        {
+          "decision": "D2",
+          "condition": "C4",
+          "conditionVersion": 1,
+          "evidence": "E213",
+          "status": "pending",
+          "reasons": [
+            "Cue terms matched: stale scan",
+            "Trigger words also present: production, handheld, scanner, displayed, count, minutes, stock, correction, committed"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "evidence": "E213",
+          "outcome": "candidates",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E213",
+          "matchedVersion": 1,
+          "shared": [
+            "scanner",
+            "stock"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D2",
+          "condition": "C5",
+          "conditionVersion": 1,
+          "evidence": "E204",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D2",
+          "condition": "C4",
+          "conditionVersion": 1,
+          "evidence": "E210",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c3",
+          "decision": "D2",
+          "condition": "C4",
+          "conditionVersion": 1,
+          "evidence": "E213",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T2S15",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [
+        {
+          "decision": "D2",
+          "condition": "C4",
+          "conditionVersion": 1,
+          "evidence": "E214",
+          "status": "duplicate",
+          "reasons": [
+            "Cue terms matched: stale scan",
+            "Trigger words also present: production, handheld, scanner, displayed, count, minutes, stock, correction, committed"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "evidence": "E214",
+          "outcome": "candidates",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E214",
+          "matchedVersion": 1,
+          "shared": [
+            "scanner",
+            "stock"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D2",
+          "condition": "C5",
+          "conditionVersion": 1,
+          "evidence": "E204",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D2",
+          "condition": "C4",
+          "conditionVersion": 1,
+          "evidence": "E210",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c3",
+          "decision": "D2",
+          "condition": "C4",
+          "conditionVersion": 1,
+          "evidence": "E213",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c4",
+          "decision": "D2",
+          "condition": "C4",
+          "conditionVersion": 1,
+          "evidence": "E214",
+          "status": "duplicate",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T2S16",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E215",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D2",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E215",
+          "matchedVersion": 1,
+          "shared": [
+            "shipping",
+            "console"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D2",
+          "condition": "C5",
+          "conditionVersion": 1,
+          "evidence": "E204",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c2",
+          "decision": "D2",
+          "condition": "C4",
+          "conditionVersion": 1,
+          "evidence": "E210",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c3",
+          "decision": "D2",
+          "condition": "C4",
+          "conditionVersion": 1,
+          "evidence": "E213",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        },
+        {
+          "candidate": "c4",
+          "decision": "D2",
+          "condition": "C4",
+          "conditionVersion": 1,
+          "evidence": "E214",
+          "status": "duplicate",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+          "blocked": false,
+          "latest": {
+            "ref": "D2",
+            "decision_id": "6da5f980-4c35-4d8d-88c5-3350b599fb2a",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep the scanner display cache and publish stock changes through the existing relay.",
+            "reasons": [
+              "Staff can still see shelf counts in aisles with intermittent Wi-Fi.",
+              "The shipping console already uses the relay."
+            ],
+            "conditions": [
+              {
+                "ref": "C4",
+                "id": "6cafe5dc-f95c-41aa-9809-c92761966191",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Scanner stock count age",
+                "trigger": "A production handheld scanner still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "stale scan"
+                ]
+              },
+              {
+                "ref": "C5",
+                "id": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Shipping console stock count age",
+                "trigger": "A production shipping console still displayed the old count at least 15 minutes after a stock correction was committed.",
+                "cue_terms": [
+                  "console lag"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "finalCandidates": [
+    {
+      "condition": "C5",
+      "conditionVersion": 1,
+      "decision": "D2",
+      "evidence": "E204",
+      "status": "pending"
+    },
+    {
+      "condition": "C4",
+      "conditionVersion": 1,
+      "decision": "D2",
+      "evidence": "E210",
+      "status": "pending"
+    },
+    {
+      "condition": "C4",
+      "conditionVersion": 1,
+      "decision": "D2",
+      "evidence": "E213",
+      "status": "pending"
+    },
+    {
+      "condition": "C4",
+      "conditionVersion": 1,
+      "decision": "D2",
+      "evidence": "E214",
+      "status": "duplicate"
+    }
+  ]
+}

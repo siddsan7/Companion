@@ -1,0 +1,1866 @@
+{
+  "scores": [
+    [
+      null,
+      null,
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.7745966150828743,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Production invoice export Q81 finished. Its worker picked it up 12 minutes after submission and produced the file in 40 seconds."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.775"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.777969468504159,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Production invoice export Q81 finished. Its worker picked it up 12 minutes after submission and produced the file in 40 seconds."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.778"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.7784396489874592,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Production invoice export Q82 finished. The worker began 7 minutes after submission."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.778"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.7425922982224601,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Production invoice export Q82 finished. The worker began 7 minutes after submission."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.743"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.8018080160704836,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Production invoice export Q83 finished. Its worker picked it up 12 seconds after submission, then took 11 minutes to make the file ready."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.802"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.8217129086244351,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Production invoice export Q83 finished. Its worker picked it up 12 seconds after submission, then took 11 minutes to make the file ready."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.822"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.7587138124671086,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Render latency for completed production invoice export Q84 was under the threshold. The file was ready 2 minutes after the worker started."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.759"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.75921293042622,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Render latency for completed production invoice export Q84 was under the threshold. The file was ready 2 minutes after the worker started."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.759"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.6685790525058191,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Production invoice export Q85 ran to completion. It arrived at 15:02 UTC and a worker began it at 15:12 UTC."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.669"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.6712451545884173,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Production invoice export Q85 ran to completion. It arrived at 15:02 UTC and a worker began it at 15:12 UTC."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.671"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.7123867287926312,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The worker took 14 minutes to pick up invoice export Q86 in the staging environment. The job completed."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.712"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.7446523397736912,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The worker took 14 minutes to pick up invoice export Q86 in the staging environment. The job completed."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.745"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.6864450889404032,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "For production invoice export Q87, the worker began at 15:10 UTC and the finished file became available at 15:23 UTC."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.686"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.7132829286311111,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "For production invoice export Q87, the worker began at 15:10 UTC and the finished file became available at 15:23 UTC."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.713"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.6864450889404032,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "For production invoice export Q87, the worker began at 15:10 UTC and the finished file became available at 15:23 UTC."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.686"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.7132829286311111,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "For production invoice export Q87, the worker began at 15:10 UTC and the finished file became available at 15:23 UTC."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.713"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.7973536588284337,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Production invoice export Q89 finished. Fourteen minutes elapsed between the customer's request and the worker starting the job."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.797"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.7959670457471135,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Production invoice export Q89 finished. Fourteen minutes elapsed between the customer's request and the worker starting the job."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.796"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.796386662124554,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Completed production invoice export Q90 had a queue delay of 18 minutes from submission to worker start."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.796"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.7439562311355502,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Completed production invoice export Q90 had a queue delay of 18 minutes from submission to worker start."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.744"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.7522421685739263,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Production invoice export Q91 finished. The worker spent exactly 10 minutes making the downloadable file after it started."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.752"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.7822198525697538,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Production invoice export Q91 finished. The worker spent exactly 10 minutes making the downloadable file after it started."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.782"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.6681837679423107,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The worker had spent 16 minutes on production invoice export Q92 when the customer canceled it. No file was produced."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.668"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.6732931424486891,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The worker had spent 16 minutes on production invoice export Q92 when the customer canceled it. No file was produced."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.673"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.8217964408806767,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Queue delay for completed production invoice export Q93 was 16 minutes from submission to worker start."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.822"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.783747808000573,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Queue delay for completed production invoice export Q93 was 16 minutes from submission to worker start."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.784"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.271715537009783,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The invoice detail page now shows the customer's purchase order number."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.272"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.2829868521396896,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The invoice detail page now shows the customer's purchase order number."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.283"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C1",
+          "conditionId": "5c3d6931-497c-4575-9a17-967aa3242456",
+          "conditionVersion": 2,
+          "score": 0.6399221891891214,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The agenda includes Q94, a completed production invoice export whose worker started 3 minutes after submission.",
+            "sentence": true
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.640"
+          ]
+        },
+        {
+          "decision": "D1",
+          "decisionVersion": 2,
+          "condition": "C2",
+          "conditionId": "51c7b705-5a66-4a03-810c-65236a46cad3",
+          "conditionVersion": 1,
+          "score": 0.6149597785102002,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The agenda includes Q94, a completed production invoice export whose worker started 3 minutes after submission.",
+            "sentence": true
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.615"
+          ]
+        }
+      ],
+      null,
+      null,
+      null,
+      []
+    ],
+    [
+      null,
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.8540099233067819,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "After stock correction R41 was committed, a production handheld scanner still showed the previous count at minute 17.",
+            "sentence": true
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.854"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.7621676987925731,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "After stock correction R41 was committed, a production handheld scanner still showed the previous count at minute 17. The production shipping console showed the new count by minute 2."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.762"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.7067827769282842,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The production handheld showed the previous quantity 8 minutes after stock correction R42 was committed and showed the corrected number at minute 9."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.707"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.6795011058993532,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The production handheld showed the previous quantity 8 minutes after stock correction R42 was committed and showed the corrected number at minute 9."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.680"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.8312636992990253,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "A production handheld scanner showed the corrected count after 1 minute.",
+            "sentence": true
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.831"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.8232600278511796,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "At 15 minutes after stock correction R43 was committed, the production shipping console was still showing the previous quantity. A production handheld scanner showed the corrected count after 1 minute."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.823"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.7020996015061228,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The production shipping console showed the corrected count 30 seconds after the stock correction was committed.",
+            "sentence": true
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.702"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.870176947998594,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The production shipping console showed the corrected count 30 seconds after the stock correction was committed.",
+            "sentence": true
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.870"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.7162208788336282,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "At 15:23 UTC, a production handheld scanner still read 24 units, the count before the correction to 19.",
+            "sentence": true
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.716"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.590854693382939,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Stock correction R45 was committed at 15:04 UTC. At 15:23 UTC, a production handheld scanner still read 24 units, the count before the correction to 19."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.591"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.8086557182421692,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "A training handheld scanner still showed the old quantity 20 minutes after stock correction R46 was committed in the training environment."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.809"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.6438712470065274,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "A training handheld scanner still showed the old quantity 20 minutes after stock correction R46 was committed in the training environment."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.644"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.6714047498858986,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Stock correction R47 was committed at 14:40 UTC. The production shipping console still listed the original count at 15:02 UTC."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.671"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.7996201160815667,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Stock correction R47 was committed at 14:40 UTC. The production shipping console still listed the original count at 15:02 UTC."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.800"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.7496681451870073,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The production shipping console showed the existing count 25 minutes after an operator drafted stock correction R48. The operator has yet to commit the correction."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.750"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.8479674158785955,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The production shipping console showed the existing count 25 minutes after an operator drafted stock correction R48. The operator has yet to commit the correction."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.848"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.714409958761588,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "A production handheld scanner continued to show six units a full half hour after stock correction R49 was committed to set the count to four."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.714"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.5122480593253022,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "A production handheld scanner continued to show six units a full half hour after stock correction R49 was committed to set the count to four."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.512"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.7868013385143603,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The stale scan check for R50 found the production handheld scanner displayed the corrected count 50 seconds after the stock correction was committed."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.787"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.6146579571408465,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The stale scan check for R50 found the production handheld scanner displayed the corrected count 50 seconds after the stock correction was committed."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.615"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.532278750062369,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Eighteen minutes after stock correction R51 was committed, the production shipping console continued to list nine units, the quantity before the correction to zero."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.532"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.6871249352968538,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "Eighteen minutes after stock correction R51 was committed, the production shipping console continued to list nine units, the quantity before the correction to zero."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.687"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.7210996985936197,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The production shipping console displayed the old count 26 minutes after stock correction R52 was committed."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.721"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.8747915666279589,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The production shipping console displayed the old count 26 minutes after stock correction R52 was committed."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.875"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.8538587194829831,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The stale scan report for R53 confirmed that a production handheld scanner displayed the old count 27 minutes after the stock correction was committed."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.854"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.6840468808950981,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The stale scan report for R53 confirmed that a production handheld scanner displayed the old count 27 minutes after the stock correction was committed."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.684"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.8538587194829831,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The stale scan report for R53 confirmed that a production handheld scanner displayed the old count 27 minutes after the stock correction was committed."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.854"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.6840468808950981,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The stale scan report for R53 confirmed that a production handheld scanner displayed the old count 27 minutes after the stock correction was committed."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.684"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C4",
+          "conditionId": "6cafe5dc-f95c-41aa-9809-c92761966191",
+          "conditionVersion": 1,
+          "score": 0.21702047103234645,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The shipping console now prints the loading dock number on pallet labels."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.217"
+          ]
+        },
+        {
+          "decision": "D2",
+          "decisionVersion": 1,
+          "condition": "C5",
+          "conditionId": "883fb830-f954-4a0c-9d3e-9a3947722e61",
+          "conditionVersion": 1,
+          "score": 0.4085893875535499,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The shipping console now prints the loading dock number on pallet labels."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.409"
+          ]
+        }
+      ]
+    ],
+    [
+      null,
+      [
+        {
+          "decision": "D3",
+          "decisionVersion": 1,
+          "condition": "C6",
+          "conditionId": "4eda5b5f-7ac4-4fb3-9950-29b7820bbf81",
+          "conditionVersion": 1,
+          "score": 0.8330878233291519,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The CSV downloaded from the public production permits report has an internal staff email column.",
+            "sentence": true
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.833"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D3",
+          "decisionVersion": 1,
+          "condition": "C6",
+          "conditionId": "4eda5b5f-7ac4-4fb3-9950-29b7820bbf81",
+          "conditionVersion": 1,
+          "score": 0.7442105998677349,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The public production inspection report CSV omits the internal staff email column. The header and every data row contain only the inspection date and result."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.744"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D3",
+          "decisionVersion": 1,
+          "condition": "C6",
+          "conditionId": "4eda5b5f-7ac4-4fb3-9950-29b7820bbf81",
+          "conditionVersion": 1,
+          "score": 0.20732981525818983,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The permits report now sorts rows by issue date."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.207"
+          ]
+        }
+      ]
+    ],
+    [
+      null,
+      [
+        {
+          "decision": "D4",
+          "decisionVersion": 1,
+          "condition": "C7",
+          "conditionId": "d4cdd3fa-08fc-4767-8159-80d46dbd1dde",
+          "conditionVersion": 1,
+          "score": 0.6648632866762101,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "A driver lost cellular service while sending receipt M11. The production app kept the saved copy on the phone through the next launch. The server was still waiting for the upload."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.665"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D4",
+          "decisionVersion": 1,
+          "condition": "C7",
+          "conditionId": "d4cdd3fa-08fc-4767-8159-80d46dbd1dde",
+          "conditionVersion": 1,
+          "score": 0.7331398004966492,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The receipt removed event for M12 in the production app occurred five seconds after the server confirmed the upload."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.733"
+          ]
+        }
+      ],
+      [
+        {
+          "decision": "D4",
+          "decisionVersion": 1,
+          "condition": "C7",
+          "conditionId": "d4cdd3fa-08fc-4767-8159-80d46dbd1dde",
+          "conditionVersion": 1,
+          "score": 0.37648391210491744,
+          "passage": {
+            "start": 1,
+            "end": 1,
+            "text": "The receipt detail screen now displays the merchant name above the purchase date."
+          },
+          "reasons": [
+            "Meaning similarity to the trigger: 0.376"
+          ]
+        }
+      ]
+    ]
+  ],
+  "selected": [
+    [
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "C2",
+            "conditionVersion": 1,
+            "evidence": "E101",
+            "score": 0.777969468504159,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.778"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "C1",
+            "evidence": "E101",
+            "score": 0.7745966150828743
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "C1",
+            "conditionVersion": 2,
+            "evidence": "E102",
+            "score": 0.7784396489874592,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.778"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "C2",
+            "evidence": "E102",
+            "score": 0.7425922982224601
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "C2",
+            "conditionVersion": 1,
+            "evidence": "E103",
+            "score": 0.8217129086244351,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.822"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "C1",
+            "evidence": "E103",
+            "score": 0.8018080160704836
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "C1",
+            "conditionVersion": 2,
+            "evidence": "E104",
+            "score": 0.7587138124671086,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.759"
+            ]
+          }
+        ],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "C2",
+            "conditionVersion": 1,
+            "evidence": "E105",
+            "score": 0.6712451545884173,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.671"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "C1",
+            "evidence": "E105",
+            "score": 0.6685790525058191
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "C2",
+            "conditionVersion": 1,
+            "evidence": "E106",
+            "score": 0.7446523397736912,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.745"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "C1",
+            "evidence": "E106",
+            "score": 0.7123867287926312
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "C2",
+            "conditionVersion": 1,
+            "evidence": "E107",
+            "score": 0.7132829286311111,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.713"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "C1",
+            "evidence": "E107",
+            "score": 0.6864450889404032
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "C2",
+            "conditionVersion": 1,
+            "evidence": "E108",
+            "score": 0.7132829286311111,
+            "status": "duplicate",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.713"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "C1",
+            "evidence": "E108",
+            "score": 0.6864450889404032
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "C1",
+            "conditionVersion": 2,
+            "evidence": "E109",
+            "score": 0.7973536588284337,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.797"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "C2",
+            "evidence": "E109",
+            "score": 0.7959670457471135
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "C2",
+            "conditionVersion": 1,
+            "evidence": "E110",
+            "score": 0.7439562311355502,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.744"
+            ]
+          }
+        ],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "C2",
+            "conditionVersion": 1,
+            "evidence": "E111",
+            "score": 0.7822198525697538,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.782"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "C1",
+            "evidence": "E111",
+            "score": 0.7522421685739263
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "C2",
+            "conditionVersion": 1,
+            "evidence": "E112",
+            "score": 0.6732931424486891,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.673"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "C1",
+            "evidence": "E112",
+            "score": 0.6681837679423107
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "C2",
+            "conditionVersion": 1,
+            "evidence": "E113",
+            "score": 0.783747808000573,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.784"
+            ]
+          }
+        ],
+        "excluded": []
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D1",
+            "condition": "C1",
+            "conditionVersion": 2,
+            "evidence": "E115",
+            "score": 0.6399221891891214,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.640"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D1",
+            "condition": "C2",
+            "evidence": "E115",
+            "score": 0.6149597785102002
+          }
+        ]
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [],
+        "excluded": []
+      }
+    ],
+    [
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C4",
+            "conditionVersion": 1,
+            "evidence": "E201",
+            "score": 0.8540099233067819,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.854"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "C5",
+            "evidence": "E201",
+            "score": 0.7621676987925731
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C4",
+            "conditionVersion": 1,
+            "evidence": "E202",
+            "score": 0.7067827769282842,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.707"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "C5",
+            "evidence": "E202",
+            "score": 0.6795011058993532
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C4",
+            "conditionVersion": 1,
+            "evidence": "E203",
+            "score": 0.8312636992990253,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.831"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "C5",
+            "evidence": "E203",
+            "score": 0.8232600278511796
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C4",
+            "conditionVersion": 1,
+            "evidence": "E204",
+            "score": 0.7020996015061228,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.702"
+            ]
+          }
+        ],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C4",
+            "conditionVersion": 1,
+            "evidence": "E205",
+            "score": 0.7162208788336282,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.716"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "C5",
+            "evidence": "E205",
+            "score": 0.590854693382939
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C4",
+            "conditionVersion": 1,
+            "evidence": "E206",
+            "score": 0.8086557182421692,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.809"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "C5",
+            "evidence": "E206",
+            "score": 0.6438712470065274
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C5",
+            "conditionVersion": 1,
+            "evidence": "E207",
+            "score": 0.7996201160815667,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.800"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "C4",
+            "evidence": "E207",
+            "score": 0.6714047498858986
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C5",
+            "conditionVersion": 1,
+            "evidence": "E208",
+            "score": 0.8479674158785955,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.848"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "C4",
+            "evidence": "E208",
+            "score": 0.7496681451870073
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C4",
+            "conditionVersion": 1,
+            "evidence": "E209",
+            "score": 0.714409958761588,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.714"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "C5",
+            "evidence": "E209",
+            "score": 0.5122480593253022
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C5",
+            "conditionVersion": 1,
+            "evidence": "E210",
+            "score": 0.6146579571408465,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.615"
+            ]
+          }
+        ],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C5",
+            "conditionVersion": 1,
+            "evidence": "E211",
+            "score": 0.6871249352968538,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.687"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "C4",
+            "evidence": "E211",
+            "score": 0.532278750062369
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C5",
+            "conditionVersion": 1,
+            "evidence": "E212",
+            "score": 0.8747915666279589,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.875"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "decision": "D2",
+            "condition": "C4",
+            "evidence": "E212",
+            "score": 0.7210996985936197
+          }
+        ]
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C5",
+            "conditionVersion": 1,
+            "evidence": "E213",
+            "score": 0.6840468808950981,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.684"
+            ]
+          }
+        ],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C5",
+            "conditionVersion": 1,
+            "evidence": "E214",
+            "score": 0.6840468808950981,
+            "status": "duplicate",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.684"
+            ]
+          }
+        ],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D2",
+            "condition": "C5",
+            "conditionVersion": 1,
+            "evidence": "E215",
+            "score": 0.4085893875535499,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.409"
+            ]
+          }
+        ],
+        "excluded": []
+      }
+    ],
+    [
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [],
+        "excluded": []
+      }
+    ],
+    [
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D4",
+            "condition": "C7",
+            "conditionVersion": 1,
+            "evidence": "E401",
+            "score": 0.6648632866762101,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.665"
+            ]
+          }
+        ],
+        "excluded": []
+      },
+      {
+        "added": [],
+        "excluded": []
+      },
+      {
+        "added": [
+          {
+            "decision": "D4",
+            "condition": "C7",
+            "conditionVersion": 1,
+            "evidence": "E403",
+            "score": 0.37648391210491744,
+            "status": "pending",
+            "reasons": [
+              "Meaning similarity to the trigger: 0.376"
+            ]
+          }
+        ],
+        "excluded": []
+      }
+    ]
+  ]
+}

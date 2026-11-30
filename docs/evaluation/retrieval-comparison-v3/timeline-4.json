@@ -1,0 +1,218 @@
+{
+  "timeline": "T4",
+  "records": [
+    {
+      "step": "T4S01",
+      "type": "decision",
+      "notices": [],
+      "candidates": [],
+      "events": [],
+      "baseline": [],
+      "candidateStates": []
+    },
+    {
+      "step": "T4S02",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E401",
+          "outcome": "no candidate",
+          "considered": 1
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D4",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E401",
+          "matchedVersion": 1,
+          "shared": [
+            "server",
+            "upload"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "f27b8ef2-7556-455e-94c4-d70d6a106ebd",
+          "blocked": false,
+          "latest": {
+            "ref": "D4",
+            "decision_id": "f27b8ef2-7556-455e-94c4-d70d6a106ebd",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep receipts on the device until the server confirms their upload.",
+            "reasons": [
+              "Drivers often submit receipts from routes with weak cellular service."
+            ],
+            "conditions": [
+              {
+                "ref": "C7",
+                "id": "d4cdd3fa-08fc-4767-8159-80d46dbd1dde",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Unconfirmed receipt removal",
+                "trigger": "The production mobile app removes a locally saved receipt while the server has yet to confirm its upload.",
+                "cue_terms": [
+                  "receipt removed"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T4S03",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [
+        {
+          "decision": "D4",
+          "condition": "C7",
+          "conditionVersion": 1,
+          "evidence": "E402",
+          "status": "pending",
+          "reasons": [
+            "Cue terms matched: receipt removed",
+            "Trigger words also present: production, receipt, server, upload"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "evidence": "E402",
+          "outcome": "candidates",
+          "considered": 1
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "D4",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "E402",
+          "matchedVersion": 1,
+          "shared": [
+            "server",
+            "upload"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D4",
+          "condition": "C7",
+          "conditionVersion": 1,
+          "evidence": "E402",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "f27b8ef2-7556-455e-94c4-d70d6a106ebd",
+          "blocked": false,
+          "latest": {
+            "ref": "D4",
+            "decision_id": "f27b8ef2-7556-455e-94c4-d70d6a106ebd",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep receipts on the device until the server confirms their upload.",
+            "reasons": [
+              "Drivers often submit receipts from routes with weak cellular service."
+            ],
+            "conditions": [
+              {
+                "ref": "C7",
+                "id": "d4cdd3fa-08fc-4767-8159-80d46dbd1dde",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Unconfirmed receipt removal",
+                "trigger": "The production mobile app removes a locally saved receipt while the server has yet to confirm its upload.",
+                "cue_terms": [
+                  "receipt removed"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "T4S04",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "E403",
+          "outcome": "no candidate",
+          "considered": 1
+        }
+      ],
+      "baseline": [],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "D4",
+          "condition": "C7",
+          "conditionVersion": 1,
+          "evidence": "E402",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "f27b8ef2-7556-455e-94c4-d70d6a106ebd",
+          "blocked": false,
+          "latest": {
+            "ref": "D4",
+            "decision_id": "f27b8ef2-7556-455e-94c4-d70d6a106ebd",
+            "version": 1,
+            "state": "active",
+            "choice": "Keep receipts on the device until the server confirms their upload.",
+            "reasons": [
+              "Drivers often submit receipts from routes with weak cellular service."
+            ],
+            "conditions": [
+              {
+                "ref": "C7",
+                "id": "d4cdd3fa-08fc-4767-8159-80d46dbd1dde",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Unconfirmed receipt removal",
+                "trigger": "The production mobile app removes a locally saved receipt while the server has yet to confirm its upload.",
+                "cue_terms": [
+                  "receipt removed"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "finalCandidates": [
+    {
+      "condition": "C7",
+      "conditionVersion": 1,
+      "decision": "D4",
+      "evidence": "E402",
+      "status": "pending"
+    }
+  ]
+}

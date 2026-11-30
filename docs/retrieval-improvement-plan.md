@@ -184,7 +184,7 @@ Each step is a small PR stacked on the previous one; none is pushed to `main`.
 | 2 | Arms C and E in the harness only; E prototype checks that a runtime loads under packaged Electron; development numbers on v1/v2 ([development results](retrieval-arms-development.md)) | 2 sessions |
 | 3 | Freeze configuration and decision rule (4.3) | under 1 session |
 | 4 | Write, review and freeze v3 (4.4) | 1 session |
-| 5 | Score retrieval on v3; report (4.5) | under 1 session |
+| 5 | Score retrieval on v3; report (4.5) ([result: neither arm eligible](retrieval-comparison-v3.md)) | under 1 session |
 | 6 | Optional: harness changes and notice-stage run on v3 (4.6), after spend approval | 1–2 sessions |
 | 7 | If an arm wins: ADR and D59, then production work (section 5) | C: 2–3 sessions; E: 5–7 sessions |
 

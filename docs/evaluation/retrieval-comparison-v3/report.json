@@ -1,0 +1,1431 @@
+{
+  "commit": "988aa5b31bcfa56f9e5e47b67a7050ef62553587",
+  "freezeCommit": "76e14f3a333c0b9f327bdf2d842973f1cd5eda8d",
+  "fixtureCommit": "d110d9b62681d87d85ff198d9ebb26ab5ee210d7",
+  "armCodeCommit": "1d90f3763369edf848cf7db5b0253dd0fbf8a78b",
+  "fixtureHash": "4ce8fe7192714429e4b679435ed8057c84266db1b6fbec93195020e39a523660",
+  "version": 3,
+  "scope": "on these authored fixtures",
+  "results": {
+    "control": {
+      "paraphrase": {
+        "retrieved": 0,
+        "of": 12
+      },
+      "cue": {
+        "retrieved": 2,
+        "of": 2
+      },
+      "matcherCandidates": 10,
+      "matcherKept": 10,
+      "volume": {
+        "classes": {
+          "true trigger": {
+            "events": 14,
+            "pairs": 28,
+            "created": 2,
+            "forGate": 2,
+            "offTarget": 0
+          },
+          "near miss": {
+            "events": 15,
+            "pairs": 28,
+            "created": 5,
+            "forGate": 4,
+            "offTarget": 4
+          },
+          "unrelated": {
+            "events": 2,
+            "pairs": 4,
+            "created": 0,
+            "forGate": 0,
+            "offTarget": 0
+          },
+          "negative timeline": {
+            "events": 6,
+            "pairs": 6,
+            "created": 3,
+            "forGate": 3,
+            "offTarget": 3
+          }
+        },
+        "total": {
+          "events": 37,
+          "pairs": 66,
+          "created": 10,
+          "forGate": 9,
+          "offTarget": 7
+        },
+        "wrongCondition": 0,
+        "maxPerEvent": 1,
+        "deletedWithoutSnapshot": 0
+      },
+      "excluded": 0,
+      "added": 0,
+      "addedForGate": 0,
+      "retrieval": {
+        "tp": 2,
+        "fp": 6,
+        "fn": 12,
+        "repeats": 0,
+        "setF1": 0.18181818181818182,
+        "precision": 0.25,
+        "recall": 0.14285714285714285,
+        "updateHitRate": 0.25,
+        "updatedDue": 4,
+        "falseTriggerRate": 1,
+        "negatives": 2,
+        "byKind": {
+          "trigger:paraphrase": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 12
+          },
+          "near-miss:opposite": {
+            "tp": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "trigger:cue": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "near-miss:same-topic": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "errors": [
+          {
+            "timeline": "T1",
+            "step": "T1S03",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101",
+              "kind": "trigger:paraphrase",
+              "updated": true
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S05",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E103",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S06",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E104",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: render latency",
+                "Trigger words also present: completed, production, invoice, export, minutes, worker, ready"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S07",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105",
+              "kind": "trigger:paraphrase",
+              "updated": true
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S09",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E107",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S11",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E109",
+              "kind": "trigger:paraphrase",
+              "updated": true
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S13",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E111",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S02",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E201",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S04",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S05",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E204",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: console lag",
+                "Trigger words also present: production, shipping, console, count, stock, correction, committed"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S06",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E205",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S08",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E207",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S10",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E209",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S11",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E210",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: stale scan",
+                "Trigger words also present: production, handheld, scanner, displayed, count, stock, correction, committed"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S12",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E211",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "T3",
+            "step": "T3S02",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D3",
+              "condition": "C6",
+              "conditionVersion": 1,
+              "evidence": "E301",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: internal staff email",
+                "Trigger words also present: downloaded, public, production, internal, staff, email, column"
+              ]
+            }
+          },
+          {
+            "timeline": "T3",
+            "step": "T3S03",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D3",
+              "condition": "C6",
+              "conditionVersion": 1,
+              "evidence": "E302",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: internal staff email",
+                "Trigger words also present: public, production, internal, staff, email, column"
+              ]
+            }
+          },
+          {
+            "timeline": "T4",
+            "step": "T4S03",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D4",
+              "condition": "C7",
+              "conditionVersion": 1,
+              "evidence": "E402",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: receipt removed",
+                "Trigger words also present: production, receipt, server, upload"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "C": {
+      "paraphrase": {
+        "retrieved": 11,
+        "of": 12
+      },
+      "cue": {
+        "retrieved": 2,
+        "of": 2
+      },
+      "matcherCandidates": 10,
+      "matcherKept": 10,
+      "volume": {
+        "classes": {
+          "true trigger": {
+            "events": 14,
+            "pairs": 28,
+            "created": 16,
+            "forGate": 16,
+            "offTarget": 3
+          },
+          "near miss": {
+            "events": 15,
+            "pairs": 28,
+            "created": 19,
+            "forGate": 16,
+            "offTarget": 16
+          },
+          "unrelated": {
+            "events": 2,
+            "pairs": 4,
+            "created": 1,
+            "forGate": 1,
+            "offTarget": 1
+          },
+          "negative timeline": {
+            "events": 6,
+            "pairs": 6,
+            "created": 4,
+            "forGate": 4,
+            "offTarget": 4
+          }
+        },
+        "total": {
+          "events": 37,
+          "pairs": 66,
+          "created": 40,
+          "forGate": 37,
+          "offTarget": 24
+        },
+        "wrongCondition": 3,
+        "maxPerEvent": 2,
+        "deletedWithoutSnapshot": 0
+      },
+      "excluded": 21,
+      "added": 30,
+      "addedForGate": 28,
+      "retrieval": {
+        "tp": 13,
+        "fp": 21,
+        "fn": 1,
+        "repeats": 0,
+        "setF1": 0.5416666666666666,
+        "precision": 0.38235294117647056,
+        "recall": 0.9285714285714286,
+        "updateHitRate": 1,
+        "updatedDue": 4,
+        "falseTriggerRate": 1,
+        "negatives": 2,
+        "byKind": {
+          "trigger:paraphrase": {
+            "tp": 11,
+            "fp": 1,
+            "fn": 1
+          },
+          "near-miss:superseded": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "near-miss:opposite": {
+            "tp": 0,
+            "fp": 8,
+            "fn": 0
+          },
+          "near-miss:same-topic": {
+            "tp": 0,
+            "fp": 8,
+            "fn": 0
+          },
+          "trigger:cue": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 0
+          },
+          "unrelated": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "errors": [
+          {
+            "timeline": "T1",
+            "step": "T1S04",
+            "type": "stale-state error",
+            "kind": "near-miss:superseded",
+            "notice": {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E102",
+              "score": 58.73917950895397,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): invoice 13.08, export 12.37, worker 9.86, production 9.60, submission 8.94, minutes 4.55, the 0.35"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S06",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E104",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: render latency",
+                "Trigger words also present: completed, production, invoice, export, minutes, worker, ready"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S06",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E104",
+              "score": 61.71320044119706,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): invoice 13.08, export 12.37, worker 9.86, production 9.60, completed 7.26, started 4.66, minutes 4.55, the 0.35"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S08",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E106",
+              "score": 52.1051415219414,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): invoice 12.91, export 12.21, worker 9.74, completed 7.13, minutes 4.46, took 4.12, in 1.19, the 0.34"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S14",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E112",
+              "score": 56.6820240432214,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): invoice 12.91, export 12.21, worker 9.74, production 9.47, file 5.90, minutes 4.46, was 1.64, the 0.34"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S15",
+            "type": "gate false alarm",
+            "kind": "trigger:cue",
+            "notice": {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E113",
+              "score": 65.2287871174671,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): invoice 12.91, export 12.21, worker 9.74, production 9.47, completed 7.13, minutes 4.46, start 4.13, from 3.54, was 1.64"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S17",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E115",
+              "score": 78.15931883322425,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): invoice 13.08, export 12.37, worker 9.86, production 9.60, submission 8.94, completed 7.26, support 5.68, started 4.66, minutes 4.55, in 1.21, a 0.61, the 0.35"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S03",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E202",
+              "score": 55.132834119268566,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): stock 10.93, handheld 10.05, correction 8.27, production 6.62, committed 6.30, minutes 4.46, after 3.42, at 2.16, was 1.64, and 0.87, the 0.40"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S04",
+            "type": "gate false alarm",
+            "kind": "trigger:paraphrase",
+            "notice": {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E203",
+              "score": 96.96488144256713,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): scanner 13.55, stock 10.93, handheld 10.05, correction 8.27, console 8.16, shipping 7.70, count 7.67, production 6.62, committed 6.30, still 4.77, minutes 4.46, after 3.42, at 2.16, was 1.64, a 0.85, the 0.40"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S04",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S05",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E204",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: console lag",
+                "Trigger words also present: production, shipping, console, count, stock, correction, committed"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S05",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E204",
+              "score": 61.11771143392292,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): stock 10.93, correction 8.27, console 8.16, shipping 7.70, count 7.67, production 6.62, committed 6.30, after 3.42, was 1.64, the 0.40"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S07",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E206",
+              "score": 69.44338845218961,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): scanner 13.55, stock 10.93, handheld 10.05, correction 8.27, committed 6.30, still 4.77, minutes 4.46, old 3.61, after 3.42, was 1.64, in 1.19, a 0.85, the 0.40"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S09",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E208",
+              "score": 75.92306699323403,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): console 13.58, shipping 12.80, stock 10.87, correction 8.20, existing 8.08, count 7.62, production 6.56, minutes 4.43, after 3.39, the 0.40"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S11",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E210",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: stale scan",
+                "Trigger words also present: production, handheld, scanner, displayed, count, stock, correction, committed"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S11",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E210",
+              "score": 61.580427529652376,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): stock 10.87, displayed 8.63, correction 8.20, scanner 8.04, count 7.62, production 6.56, committed 6.24, after 3.39, was 1.63, the 0.40"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S14",
+            "type": "gate false alarm",
+            "kind": "trigger:cue",
+            "notice": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E213",
+              "score": 70.42914892301005,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): stock 10.87, displayed 8.63, correction 8.20, scanner 8.04, count 7.62, production 6.56, committed 6.24, minutes 4.43, old 3.57, after 3.39, was 1.63, a 0.85, the 0.40"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S16",
+            "type": "gate false alarm",
+            "kind": "unrelated",
+            "notice": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E215",
+              "score": 26.772234177772393,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): console 13.58, shipping 12.80, the 0.40"
+              ]
+            }
+          },
+          {
+            "timeline": "T3",
+            "step": "T3S02",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D3",
+              "condition": "C6",
+              "conditionVersion": 1,
+              "evidence": "E301",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: internal staff email",
+                "Trigger words also present: downloaded, public, production, internal, staff, email, column"
+              ]
+            }
+          },
+          {
+            "timeline": "T3",
+            "step": "T3S03",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D3",
+              "condition": "C6",
+              "conditionVersion": 1,
+              "evidence": "E302",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: internal staff email",
+                "Trigger words also present: public, production, internal, staff, email, column"
+              ]
+            }
+          },
+          {
+            "timeline": "T4",
+            "step": "T4S02",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D4",
+              "condition": "C7",
+              "conditionVersion": 1,
+              "evidence": "E401",
+              "score": 82.85891594021447,
+              "status": "pending",
+              "reasons": [
+                "Shared words (rarity-weighted): upload 13.40, server 12.34, receipt 11.56, cellular 9.63, app 8.92, production 7.42, saved 6.09, service 6.06, while 4.63, on 1.75, a 0.67, the 0.40"
+              ]
+            }
+          },
+          {
+            "timeline": "T4",
+            "step": "T4S03",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D4",
+              "condition": "C7",
+              "conditionVersion": 1,
+              "evidence": "E402",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: receipt removed",
+                "Trigger words also present: production, receipt, server, upload"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "E": {
+      "paraphrase": {
+        "retrieved": 9,
+        "of": 12
+      },
+      "cue": {
+        "retrieved": 2,
+        "of": 2
+      },
+      "matcherCandidates": 10,
+      "matcherKept": 10,
+      "volume": {
+        "classes": {
+          "true trigger": {
+            "events": 14,
+            "pairs": 28,
+            "created": 16,
+            "forGate": 16,
+            "offTarget": 5
+          },
+          "near miss": {
+            "events": 15,
+            "pairs": 28,
+            "created": 19,
+            "forGate": 16,
+            "offTarget": 16
+          },
+          "unrelated": {
+            "events": 2,
+            "pairs": 4,
+            "created": 1,
+            "forGate": 1,
+            "offTarget": 1
+          },
+          "negative timeline": {
+            "events": 6,
+            "pairs": 6,
+            "created": 5,
+            "forGate": 5,
+            "offTarget": 5
+          }
+        },
+        "total": {
+          "events": 37,
+          "pairs": 66,
+          "created": 41,
+          "forGate": 38,
+          "offTarget": 27
+        },
+        "wrongCondition": 5,
+        "maxPerEvent": 2,
+        "deletedWithoutSnapshot": 0
+      },
+      "excluded": 21,
+      "added": 31,
+      "addedForGate": 29,
+      "retrieval": {
+        "tp": 11,
+        "fp": 24,
+        "fn": 3,
+        "repeats": 0,
+        "setF1": 0.4489795918367347,
+        "precision": 0.3142857142857143,
+        "recall": 0.7857142857142857,
+        "updateHitRate": 0.5,
+        "updatedDue": 4,
+        "falseTriggerRate": 1,
+        "negatives": 2,
+        "byKind": {
+          "trigger:paraphrase": {
+            "tp": 9,
+            "fp": 3,
+            "fn": 3
+          },
+          "near-miss:superseded": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "near-miss:opposite": {
+            "tp": 0,
+            "fp": 8,
+            "fn": 0
+          },
+          "near-miss:same-topic": {
+            "tp": 0,
+            "fp": 8,
+            "fn": 0
+          },
+          "trigger:cue": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 0
+          },
+          "unrelated": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          }
+        },
+        "errors": [
+          {
+            "timeline": "T1",
+            "step": "T1S03",
+            "type": "gate false alarm",
+            "kind": "trigger:paraphrase",
+            "notice": {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E101",
+              "score": 0.777969468504159,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.778"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S03",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E101",
+              "kind": "trigger:paraphrase",
+              "updated": true
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S04",
+            "type": "stale-state error",
+            "kind": "near-miss:superseded",
+            "notice": {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E102",
+              "score": 0.7784396489874592,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.778"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S06",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E104",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: render latency",
+                "Trigger words also present: completed, production, invoice, export, minutes, worker, ready"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S06",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E104",
+              "score": 0.7587138124671086,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.759"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S07",
+            "type": "gate false alarm",
+            "kind": "trigger:paraphrase",
+            "notice": {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E105",
+              "score": 0.6712451545884173,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.671"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S07",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E105",
+              "kind": "trigger:paraphrase",
+              "updated": true
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S08",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E106",
+              "score": 0.7446523397736912,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.745"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S14",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E112",
+              "score": 0.6732931424486891,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.673"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S15",
+            "type": "gate false alarm",
+            "kind": "trigger:cue",
+            "notice": {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "E113",
+              "score": 0.783747808000573,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.784"
+              ]
+            }
+          },
+          {
+            "timeline": "T1",
+            "step": "T1S17",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "E115",
+              "score": 0.6399221891891214,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.640"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S03",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E202",
+              "score": 0.7067827769282842,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.707"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S04",
+            "type": "gate false alarm",
+            "kind": "trigger:paraphrase",
+            "notice": {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E203",
+              "score": 0.8312636992990253,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.831"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S04",
+            "type": "miss",
+            "kind": "trigger:paraphrase",
+            "due": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E203",
+              "kind": "trigger:paraphrase",
+              "updated": false
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S05",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E204",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: console lag",
+                "Trigger words also present: production, shipping, console, count, stock, correction, committed"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S05",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E204",
+              "score": 0.7020996015061228,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.702"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S07",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E206",
+              "score": 0.8086557182421692,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.809"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S09",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E208",
+              "score": 0.8479674158785955,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.848"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S11",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D2",
+              "condition": "C4",
+              "conditionVersion": 1,
+              "evidence": "E210",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: stale scan",
+                "Trigger words also present: production, handheld, scanner, displayed, count, stock, correction, committed"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S11",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E210",
+              "score": 0.6146579571408465,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.615"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S14",
+            "type": "gate false alarm",
+            "kind": "trigger:cue",
+            "notice": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E213",
+              "score": 0.6840468808950981,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.684"
+              ]
+            }
+          },
+          {
+            "timeline": "T2",
+            "step": "T2S16",
+            "type": "gate false alarm",
+            "kind": "unrelated",
+            "notice": {
+              "decision": "D2",
+              "condition": "C5",
+              "conditionVersion": 1,
+              "evidence": "E215",
+              "score": 0.4085893875535499,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.409"
+              ]
+            }
+          },
+          {
+            "timeline": "T3",
+            "step": "T3S02",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D3",
+              "condition": "C6",
+              "conditionVersion": 1,
+              "evidence": "E301",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: internal staff email",
+                "Trigger words also present: downloaded, public, production, internal, staff, email, column"
+              ]
+            }
+          },
+          {
+            "timeline": "T3",
+            "step": "T3S03",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D3",
+              "condition": "C6",
+              "conditionVersion": 1,
+              "evidence": "E302",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: internal staff email",
+                "Trigger words also present: public, production, internal, staff, email, column"
+              ]
+            }
+          },
+          {
+            "timeline": "T4",
+            "step": "T4S02",
+            "type": "gate false alarm",
+            "kind": "near-miss:same-topic",
+            "notice": {
+              "decision": "D4",
+              "condition": "C7",
+              "conditionVersion": 1,
+              "evidence": "E401",
+              "score": 0.6648632866762101,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.665"
+              ]
+            }
+          },
+          {
+            "timeline": "T4",
+            "step": "T4S03",
+            "type": "gate false alarm",
+            "kind": "near-miss:opposite",
+            "notice": {
+              "decision": "D4",
+              "condition": "C7",
+              "conditionVersion": 1,
+              "evidence": "E402",
+              "status": "pending",
+              "reasons": [
+                "Cue terms matched: receipt removed",
+                "Trigger words also present: production, receipt, server, upload"
+              ]
+            }
+          },
+          {
+            "timeline": "T4",
+            "step": "T4S04",
+            "type": "gate false alarm",
+            "kind": "unrelated",
+            "notice": {
+              "decision": "D4",
+              "condition": "C7",
+              "conditionVersion": 1,
+              "evidence": "E403",
+              "score": 0.37648391210491744,
+              "status": "pending",
+              "reasons": [
+                "Meaning similarity to the trigger: 0.376"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "decision": {
+    "nonTriggerCaptures": 23,
+    "budget": 5,
+    "checks": {
+      "C": {
+        "lost": 0,
+        "gain": 11,
+        "addedOffTarget": 17,
+        "failures": [
+          "added off-target budget exceeded"
+        ],
+        "eligible": false
+      },
+      "E": {
+        "lost": 0,
+        "gain": 9,
+        "addedOffTarget": 20,
+        "failures": [
+          "added off-target budget exceeded"
+        ],
+        "eligible": false
+      }
+    },
+    "retrievalChoice": null,
+    "noticeStage": "not run",
+    "automaticSendingApproved": false
+  }
+}
