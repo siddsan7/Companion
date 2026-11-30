@@ -37,6 +37,10 @@ node scripts/retrieval-arms-dev.cjs sweep
 
 `runtime-probe.cjs` loads arm E's runtime and model in a given process (Node, the Electron main process, or a packaged-layout `Companion.exe` without a window) and reports load time, memory and a hash of the vectors. `packaged-probe.cjs` lays out a temporary folder the way the MSI installs Companion, adds only the runtime files and model arm E needs, runs that probe twice as `Companion.exe` with no window, and deletes the folder.
 
+## Round 2: arm C+F (development only)
+
+Arm C+F is arm C's frozen scoring plus a local fact check (`fact-check.cjs`, `checked.cjs`): a proposed pair is kept only if the note states the condition's required facts and meets its threshold ([plan section 11](../../docs/retrieval-improvement-plan.md#11-round-2-arm-c-with-a-fact-check)). Development checks are in `data/dev-checks.json`. `node scripts/retrieval-arms/fact-check-dev.cjs` sweeps it offline over the recorded runs; see the [development results](../../docs/retrieval-fact-check-development.md). Nothing in round 2 changes a file the step 5 scorer checks.
+
 ## Third-party data and licences
 
 - `data/en_50k.txt` is copied unchanged from [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords), commit `525f9b560de45753a5ea01069454e72e9aa541c6`, file `content/2018/en/en_50k.txt` (the 50,000 most frequent words of the OpenSubtitles 2018 English corpus with their counts), by Hermit Dave. The word data is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); this file is distributed under the same licence. The repository's code is MIT-licensed.
