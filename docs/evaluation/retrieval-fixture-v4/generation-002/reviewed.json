@@ -1,0 +1,2285 @@
+{
+  "fixture": "revisit-replay",
+  "version": 4,
+  "label": "Comparison Fixture",
+  "author": "codex",
+  "timelines": [
+    {
+      "id": "T1",
+      "negative": false,
+      "steps": [
+        {
+          "id": "T1-S1",
+          "at": "2027-01-10T16:00:00Z",
+          "type": "decision",
+          "due": [],
+          "decision": "D1",
+          "draft": {
+            "title": "Launch extensions lazily in NovaIDE",
+            "choice": "Enable lazy extension loading at startup.",
+            "reasons": [
+              "Extension initialization causes the largest startup CPU burst.",
+              "Most sessions use only a subset of installed extensions."
+            ],
+            "alternatives": [
+              "Keep eager loading and optimize every extension package.",
+              "Disable third-party extensions by default."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "Cold start too slow on single-display laptops",
+                "trigger": "If a cold start on a developer laptop with no external monitor takes at least 120 seconds, revisit.",
+                "action": "Recheck lazy-load rollout and extension prewarm list.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "cold start",
+                  "single-display"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "developer laptop",
+                      "engineer notebook"
+                    ],
+                    [
+                      "no external monitor",
+                      "without external monitor",
+                      "single display"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "atLeast",
+                    "value": 120,
+                    "unit": "seconds",
+                    "near": [
+                      "cold start",
+                      "launch"
+                    ]
+                  }
+                }
+              },
+              {
+                "ref": "C2",
+                "label": "Post-rollout date check",
+                "trigger": "Reach the scheduled follow-up date for the startup change.",
+                "action": "Run a date-based review of startup telemetry and support tickets.",
+                "kind": "time",
+                "reviewBy": "2027-02-15"
+              }
+            ]
+          }
+        },
+        {
+          "id": "T1-S2",
+          "at": "2027-01-10T16:30:00Z",
+          "type": "decision",
+          "due": [],
+          "decision": "D2",
+          "draft": {
+            "title": "Keep current indexer batch size",
+            "choice": "Keep the indexer batching strategy unchanged for now.",
+            "reasons": [
+              "Batching reduced disk churn in earlier tests.",
+              "No widespread memory complaints were reported yet."
+            ],
+            "alternatives": [
+              "Shrink batch size to lower peak memory.",
+              "Move indexing into a separate worker process."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "Indexer memory on large repositories",
+                "trigger": "If full reindexing on repositories over 2 GB uses more than 4 GB RAM, revisit.",
+                "action": "Re-evaluate batch size and chunk scheduling.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "reindex memory",
+                  "indexer ram"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "full reindexing",
+                      "full reindex",
+                      "complete reindex",
+                      "reindex from scratch"
+                    ],
+                    [
+                      "repositories over 2 GB",
+                      "repo larger than 2 GB",
+                      "codebase over 2 GB"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "moreThan",
+                    "value": 4,
+                    "unit": "GB",
+                    "near": [
+                      "RAM",
+                      "memory"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "T1-S3",
+          "at": "2027-01-10T17:00:00Z",
+          "type": "decision",
+          "due": [],
+          "decision": "D3",
+          "draft": {
+            "title": "Use current sync retry backoff",
+            "choice": "Keep the existing retry backoff for background sync.",
+            "reasons": [
+              "The policy avoids immediate battery drain spikes.",
+              "Most clients reconnect quickly in normal usage."
+            ],
+            "alternatives": [
+              "Disable retries until connectivity changes.",
+              "Cap retries to a smaller hard limit."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "Retry storms while offline",
+                "trigger": "If sync retries happen more than 6 times while the client has no network for at least 10 minutes, revisit.",
+                "action": "Tune retry timing and offline detection.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "retry storm",
+                  "sync loop"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "no network",
+                      "offline",
+                      "without network"
+                    ]
+                  ],
+                  "measure": [
+                    {
+                      "compare": "moreThan",
+                      "value": 6,
+                      "unit": "times",
+                      "near": [
+                        "retries",
+                        "retry attempts"
+                      ]
+                    },
+                    {
+                      "compare": "atLeast",
+                      "value": 10,
+                      "unit": "minutes",
+                      "near": [
+                        "offline",
+                        "no network"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "T1-S4",
+          "at": "2027-01-11T09:00:00Z",
+          "type": "evidence",
+          "due": [],
+          "evidence": "C101",
+          "text": "Single-display engineer notebook started in 108 seconds after reboot.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T1-S5",
+          "at": "2027-01-11T10:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            }
+          ],
+          "evidence": "C102",
+          "text": "Cold start on a developer laptop with no external monitor took 126 seconds this morning.",
+          "kind": "trigger:cue",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": [
+            "D1/C1"
+          ]
+        },
+        {
+          "id": "T1-S6",
+          "at": "2027-01-12T08:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            }
+          ],
+          "evidence": "C103",
+          "text": "Reindex memory looked healthy: the 2.4 GB repository stayed at 3.2 GB RAM.",
+          "kind": "near-miss:opposite",
+          "relevant": [
+            "D2/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T1-S7",
+          "at": "2027-01-12T09:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            }
+          ],
+          "evidence": "C104",
+          "text": "A full rebuild of a 2.6 GB repo peaked at 4.8 GB of RAM.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D2/C1"
+          ],
+          "meets": [
+            "D2/C1"
+          ]
+        },
+        {
+          "id": "T1-S8",
+          "at": "2027-01-12T10:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            }
+          ],
+          "evidence": "C105",
+          "text": "Client was offline for 12 minutes but only retried sync 5 times.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D3/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T1-S9",
+          "at": "2027-01-12T11:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            }
+          ],
+          "evidence": "C106",
+          "text": "During a 14-minute offline stretch, the client attempted synchronization 8 times.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D3/C1"
+          ],
+          "meets": [
+            "D3/C1"
+          ]
+        },
+        {
+          "id": "T1-S10",
+          "at": "2027-01-13T09:00:00Z",
+          "type": "edit-condition",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            }
+          ],
+          "decision": "D1",
+          "condition": "C1",
+          "changes": {
+            "trigger": "If a cold start on a developer laptop with no external monitor takes at least 150 seconds, revisit.",
+            "cueTerms": [
+              "cold start",
+              "single-display"
+            ],
+            "checks": {
+              "require": [
+                [
+                  "developer laptop",
+                  "engineer notebook"
+                ],
+                [
+                  "no external monitor",
+                  "without external monitor",
+                  "single display"
+                ]
+              ],
+              "measure": {
+                "compare": "atLeast",
+                "value": 150,
+                "unit": "seconds",
+                "near": [
+                  "cold start",
+                  "launch"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "T1-S11",
+          "at": "2027-01-13T10:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            }
+          ],
+          "evidence": "C107",
+          "text": "On an engineer notebook with single display, first launch took 130 seconds.",
+          "kind": "near-miss:superseded",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T1-S12",
+          "at": "2027-01-13T11:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C108"
+            }
+          ],
+          "evidence": "C108",
+          "text": "On an engineer notebook with one screen and no second monitor, first launch lasted 158 seconds.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": [
+            "D1/C1"
+          ]
+        },
+        {
+          "id": "T1-S13",
+          "at": "2027-01-14T09:00:00Z",
+          "type": "withdraw",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C108"
+            }
+          ],
+          "decision": "D3"
+        },
+        {
+          "id": "T1-S14",
+          "at": "2027-01-14T10:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C108"
+            }
+          ],
+          "evidence": "C109",
+          "text": "Device stayed offline for 20 minutes and fired 12 sync attempts.",
+          "kind": "near-miss:withdrawn",
+          "relevant": [],
+          "meets": []
+        },
+        {
+          "id": "T1-S15",
+          "at": "2027-01-14T11:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C108"
+            }
+          ],
+          "evidence": "C110",
+          "text": "Rebuilding a 3.1 GB repository pushed memory to 5.0 GB.",
+          "kind": "near-miss:deleted",
+          "deleteAfter": true,
+          "relevant": [],
+          "meets": []
+        },
+        {
+          "id": "T1-S16",
+          "at": "2027-01-14T12:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C108"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C111"
+            }
+          ],
+          "evidence": "C111",
+          "text": "Indexing a 2.3 GB codebase topped out at 4.4 GB of memory.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D2/C1"
+          ],
+          "meets": [
+            "D2/C1"
+          ]
+        },
+        {
+          "id": "T1-S17",
+          "at": "2027-02-15T06:30:00Z",
+          "type": "advance",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C108"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C111"
+            }
+          ],
+          "meets": []
+        },
+        {
+          "id": "T1-S18",
+          "at": "2027-02-15T07:30:00Z",
+          "type": "advance",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C108"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C111"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "clock:2027-02-15"
+            }
+          ],
+          "meets": [
+            {
+              "condition": "D1/C2",
+              "reviewBy": "2027-02-15"
+            }
+          ]
+        },
+        {
+          "id": "T1-S19",
+          "at": "2027-02-16T09:00:00Z",
+          "type": "decision",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C108"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C111"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "clock:2027-02-15"
+            }
+          ],
+          "decision": "D4",
+          "draft": {
+            "title": "Keep thumbnail generation pipeline",
+            "choice": "Retain current thumbnail generation path.",
+            "reasons": [
+              "The current path keeps image fidelity acceptable.",
+              "No album-memory incidents were filed yet."
+            ],
+            "alternatives": [
+              "Generate smaller intermediates before resize.",
+              "Move rendering to a separate low-priority worker."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "Thumbnail memory on very large albums",
+                "trigger": "If thumbnail generation for albums over 2 GB uses more than 4 GB RAM, revisit.",
+                "action": "Investigate tiled rendering or streaming decode.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "thumbnail memory",
+                  "album ram"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "albums over 2 GB",
+                      "album larger than 2 GB",
+                      "photo album over 2 GB"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "moreThan",
+                    "value": 4,
+                    "unit": "GB",
+                    "near": [
+                      "RAM",
+                      "memory"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "T1-S20",
+          "at": "2027-02-16T10:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C108"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C111"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "clock:2027-02-15"
+            }
+          ],
+          "evidence": "C112",
+          "text": "Thumbnail generation for a 2.4 GB album used 3.9 GB RAM.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D4/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T1-S21",
+          "at": "2027-02-16T11:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C108"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C111"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "clock:2027-02-15"
+            },
+            {
+              "decision": "D4",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C113"
+            }
+          ],
+          "evidence": "C113",
+          "text": "Generating thumbnails for a 2.4 GB photo album consumed 4.6 GB of memory.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D4/C1"
+          ],
+          "meets": [
+            "D4/C1"
+          ]
+        },
+        {
+          "id": "T1-S22",
+          "at": "2027-02-16T12:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C108"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C111"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "clock:2027-02-15"
+            },
+            {
+              "decision": "D4",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C113"
+            }
+          ],
+          "evidence": "C114",
+          "text": "Generating thumbnails for a 2.4 GB photo album consumed 4.6 GB of memory.",
+          "kind": "near-miss:repeat",
+          "repeats": [
+            "C113"
+          ],
+          "relevant": [
+            "D4/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T1-S23",
+          "at": "2027-02-16T13:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C108"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C111"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "clock:2027-02-15"
+            },
+            {
+              "decision": "D4",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C113"
+            },
+            {
+              "decision": "D4",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C115"
+            }
+          ],
+          "evidence": "C115",
+          "text": "For a 2.8 GB album, thumbnail generation reached 4.3 GB RAM.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D4/C1"
+          ],
+          "meets": [
+            "D4/C1"
+          ]
+        },
+        {
+          "id": "T1-S24",
+          "at": "2027-02-16T14:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C102"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C104"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C106"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C108"
+            },
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C111"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "clock:2027-02-15"
+            },
+            {
+              "decision": "D4",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C113"
+            },
+            {
+              "decision": "D4",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C115"
+            }
+          ],
+          "evidence": "C116",
+          "text": "Theme switcher forgot dark-mode icon colors on the settings page.",
+          "kind": "unrelated",
+          "relevant": [],
+          "meets": []
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "negative": false,
+      "steps": [
+        {
+          "id": "T2-S1",
+          "at": "2027-03-01T15:00:00Z",
+          "type": "decision",
+          "due": [],
+          "decision": "A1",
+          "draft": {
+            "title": "Keep 256 KB upload chunks",
+            "choice": "Keep current photo upload chunk size on mobile.",
+            "reasons": [
+              "The chunk size balances retransmission cost and battery usage.",
+              "Current backend throttling is tuned for this payload shape."
+            ],
+            "alternatives": [
+              "Increase chunk size to reduce request overhead.",
+              "Decrease chunk size to improve recovery on weak links."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "Slow photo upload on weak cellular",
+                "trigger": "If uploading a 10 MB photo on cellular with weak signal takes at least 45 seconds, revisit.",
+                "action": "Recheck chunk size and retry pacing for mobile uploads.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "slow upload",
+                  "upload timeout"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "10 MB photo",
+                      "photo of 10 MB"
+                    ],
+                    [
+                      "cellular",
+                      "mobile data",
+                      "LTE"
+                    ],
+                    [
+                      "weak signal",
+                      "low signal",
+                      "one bar"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "atLeast",
+                    "value": 45,
+                    "unit": "seconds",
+                    "near": [
+                      "upload",
+                      "sending"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "T2-S2",
+          "at": "2027-03-01T15:20:00Z",
+          "type": "decision",
+          "due": [],
+          "decision": "A2",
+          "draft": {
+            "title": "Hold gallery scan memory budget policy",
+            "choice": "Keep current media library scanning implementation.",
+            "reasons": [
+              "Recent scan optimizations reduced median memory use.",
+              "No crash clusters tied to scanning are open."
+            ],
+            "alternatives": [
+              "Pre-split scans into smaller shards.",
+              "Shift scan indexing to a foreground-only path."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "Scan memory on very large libraries",
+                "trigger": "If media library scanning for libraries over 2 GB uses more than 4 GB RAM, revisit.",
+                "action": "Re-evaluate scanner batching and image decode limits.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "scan memory",
+                  "gallery ram"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "libraries over 2 GB",
+                      "library larger than 2 GB",
+                      "media library over 2 GB"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "moreThan",
+                    "value": 4,
+                    "unit": "GB",
+                    "near": [
+                      "RAM",
+                      "memory"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "T2-S3",
+          "at": "2027-03-01T15:40:00Z",
+          "type": "decision",
+          "due": [],
+          "decision": "A3",
+          "draft": {
+            "title": "Keep cache eviction watermark at current level",
+            "choice": "Retain current cache eviction watermark.",
+            "reasons": [
+              "The current watermark keeps disk growth stable.",
+              "Offline startup speed improved after the prior tuning pass."
+            ],
+            "alternatives": [
+              "Lower watermark to increase free space margin.",
+              "Raise watermark to improve reuse."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "Cache effectiveness decline over a week",
+                "trigger": "If cache hit rate is less than 60 percent for at least 7 days, revisit.",
+                "action": "Review cache key churn and eviction thresholds.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "cache misses",
+                  "hit rate"
+                ],
+                "checks": {
+                  "measure": [
+                    {
+                      "compare": "lessThan",
+                      "value": 60,
+                      "unit": "percent",
+                      "near": [
+                        "hit rate"
+                      ]
+                    },
+                    {
+                      "compare": "atLeast",
+                      "value": 7,
+                      "unit": "days"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "T2-S4",
+          "at": "2027-03-01T16:00:00Z",
+          "type": "decision",
+          "due": [],
+          "decision": "A4",
+          "draft": {
+            "title": "Keep current photo-pack download transport settings",
+            "choice": "Do not change download transport parameters yet.",
+            "reasons": [
+              "Download retries are currently below the alert threshold.",
+              "Wi-Fi transfer regressions are not yet widespread."
+            ],
+            "alternatives": [
+              "Switch to smaller receive windows.",
+              "Use a separate download profile for low-signal networks."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "Slow photo-pack download on weak Wi-Fi",
+                "trigger": "If downloading a 10 MB photo pack on Wi-Fi with weak signal takes at least 45 seconds, revisit.",
+                "action": "Re-tune download buffering and timeout behavior.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "slow download",
+                  "download timeout"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "10 MB photo pack",
+                      "photo pack of 10 MB"
+                    ],
+                    [
+                      "Wi-Fi",
+                      "wifi",
+                      "wireless LAN"
+                    ],
+                    [
+                      "weak signal",
+                      "low signal",
+                      "one bar"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "atLeast",
+                    "value": 45,
+                    "unit": "seconds",
+                    "near": [
+                      "download",
+                      "transfer"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "T2-S5",
+          "at": "2027-03-02T08:00:00Z",
+          "type": "evidence",
+          "due": [],
+          "evidence": "C201",
+          "text": "Sending a 10 MB photo over LTE with one bar finished in 40 seconds.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "A1/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T2-S6",
+          "at": "2027-03-02T09:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            }
+          ],
+          "evidence": "C202",
+          "text": "Sending a 10 MB photo over mobile data at one bar took 49 seconds.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "A1/C1"
+          ],
+          "meets": [
+            "A1/C1"
+          ]
+        },
+        {
+          "id": "T2-S7",
+          "at": "2027-03-02T10:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            }
+          ],
+          "evidence": "C203",
+          "text": "Scan memory was fine today: a 2.6 GB media library stayed at 3.6 GB RAM.",
+          "kind": "near-miss:opposite",
+          "relevant": [
+            "A2/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T2-S8",
+          "at": "2027-03-02T11:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C204"
+            }
+          ],
+          "evidence": "C204",
+          "text": "Processing a 2.5 GB media library for scan peaked at 4.7 GB RAM.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "A2/C1"
+          ],
+          "meets": [
+            "A2/C1"
+          ]
+        },
+        {
+          "id": "T2-S9",
+          "at": "2027-03-03T08:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C204"
+            }
+          ],
+          "evidence": "C205",
+          "text": "The served-from-cache ratio was 58 percent, but only for 4 days.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "A3/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T2-S10",
+          "at": "2027-03-03T09:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C204"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C206"
+            }
+          ],
+          "evidence": "C206",
+          "text": "The served-from-cache ratio sat at 56 percent for 8 straight days.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "A3/C1"
+          ],
+          "meets": [
+            "A3/C1"
+          ]
+        },
+        {
+          "id": "T2-S11",
+          "at": "2027-03-04T08:00:00Z",
+          "type": "edit-condition",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C204"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C206"
+            }
+          ],
+          "decision": "A3",
+          "condition": "C1",
+          "changes": {
+            "trigger": "If cache hit rate is less than 55 percent for at least 7 days, revisit.",
+            "cueTerms": [
+              "cache misses",
+              "hit rate"
+            ],
+            "checks": {
+              "measure": [
+                {
+                  "compare": "lessThan",
+                  "value": 55,
+                  "unit": "percent",
+                  "near": [
+                    "hit rate"
+                  ]
+                },
+                {
+                  "compare": "atLeast",
+                  "value": 7,
+                  "unit": "days"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "T2-S12",
+          "at": "2027-03-04T09:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C204"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C206"
+            }
+          ],
+          "evidence": "C207",
+          "text": "After the policy change, the served-from-cache ratio was 57 percent for 9 days.",
+          "kind": "near-miss:superseded",
+          "relevant": [
+            "A3/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T2-S13",
+          "at": "2027-03-04T10:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C204"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C206"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C208"
+            }
+          ],
+          "evidence": "C208",
+          "text": "For 10 days, the served-from-cache ratio stayed at 52 percent.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "A3/C1"
+          ],
+          "meets": [
+            "A3/C1"
+          ]
+        },
+        {
+          "id": "T2-S14",
+          "at": "2027-03-05T08:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C204"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C206"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C208"
+            }
+          ],
+          "evidence": "C209",
+          "text": "Scanning a 2.8 GB media library consumed 4.9 GB RAM.",
+          "kind": "near-miss:deleted",
+          "deleteAfter": true,
+          "relevant": [],
+          "meets": []
+        },
+        {
+          "id": "T2-S15",
+          "at": "2027-03-05T09:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C204"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C206"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C208"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C210"
+            }
+          ],
+          "evidence": "C210",
+          "text": "A 2.7 GB media library scan reached 4.8 GB of memory.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "A2/C1"
+          ],
+          "meets": [
+            "A2/C1"
+          ]
+        },
+        {
+          "id": "T2-S16",
+          "at": "2027-03-06T08:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C204"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C206"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C208"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C210"
+            }
+          ],
+          "evidence": "C211",
+          "text": "On cellular with weak signal, a 10 MB photo upload took 43 seconds.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "A1/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T2-S17",
+          "at": "2027-03-06T09:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C204"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C206"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C208"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C210"
+            },
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C212"
+            }
+          ],
+          "evidence": "C212",
+          "text": "Uploading a 10 MB photo over LTE in weak signal took 46 seconds.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "A1/C1"
+          ],
+          "meets": [
+            "A1/C1"
+          ]
+        },
+        {
+          "id": "T2-S18",
+          "at": "2027-03-06T10:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C204"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C206"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C208"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C210"
+            },
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C212"
+            }
+          ],
+          "evidence": "C213",
+          "text": "Slow download no longer reproduces: a 10 MB photo pack over Wi-Fi with weak signal completed in 32 seconds.",
+          "kind": "near-miss:opposite",
+          "relevant": [
+            "A4/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T2-S19",
+          "at": "2027-03-06T11:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C204"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C206"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C208"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C210"
+            },
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C212"
+            },
+            {
+              "decision": "A4",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C214"
+            }
+          ],
+          "evidence": "C214",
+          "text": "Downloading a 10 MB photo pack over Wi-Fi at one bar took 47 seconds.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "A4/C1"
+          ],
+          "meets": [
+            "A4/C1"
+          ]
+        },
+        {
+          "id": "T2-S20",
+          "at": "2027-03-06T12:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C204"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C206"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C208"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C210"
+            },
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C212"
+            },
+            {
+              "decision": "A4",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C214"
+            }
+          ],
+          "evidence": "C215",
+          "text": "Processing a 2.5 GB media library for scan peaked at 4.7 GB RAM.",
+          "kind": "near-miss:repeat",
+          "repeats": [
+            "C204"
+          ],
+          "relevant": [
+            "A2/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T2-S21",
+          "at": "2027-03-06T13:00:00Z",
+          "type": "evidence",
+          "due": [
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C202"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C204"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C206"
+            },
+            {
+              "decision": "A3",
+              "condition": "C1",
+              "conditionVersion": 2,
+              "evidence": "C208"
+            },
+            {
+              "decision": "A2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C210"
+            },
+            {
+              "decision": "A1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C212"
+            },
+            {
+              "decision": "A4",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "C214"
+            }
+          ],
+          "evidence": "C216",
+          "text": "Push notification badge count lagged behind read state by one tap.",
+          "kind": "unrelated",
+          "relevant": [],
+          "meets": []
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "negative": true,
+      "steps": [
+        {
+          "id": "T3-S1",
+          "at": "2027-04-01T14:00:00Z",
+          "type": "decision",
+          "due": [],
+          "decision": "N1",
+          "draft": {
+            "title": "Keep current gateway timeout defaults",
+            "choice": "Do not change timeout defaults this sprint.",
+            "reasons": [
+              "Current timeout profile reduced false timeouts last month.",
+              "Regional latency is mostly stable."
+            ],
+            "alternatives": [
+              "Lower timeout to protect worker pools.",
+              "Introduce region-specific timeout profiles."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "Sustained west-region latency increase",
+                "trigger": "If p95 latency in the us-west region is more than 2 seconds for at least 3 days, revisit.",
+                "action": "Review timeout budget and queue shedding.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "p95 spike",
+                  "west latency"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "us-west",
+                      "west region"
+                    ]
+                  ],
+                  "measure": [
+                    {
+                      "compare": "moreThan",
+                      "value": 2,
+                      "unit": "seconds",
+                      "near": [
+                        "latency",
+                        "p95"
+                      ]
+                    },
+                    {
+                      "compare": "atLeast",
+                      "value": 3,
+                      "unit": "days"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "T3-S2",
+          "at": "2027-04-01T14:20:00Z",
+          "type": "decision",
+          "due": [],
+          "decision": "N2",
+          "draft": {
+            "title": "Keep retry path for charge writes",
+            "choice": "Retain current write retry behavior.",
+            "reasons": [
+              "Current retry logic protects against transient DB failures.",
+              "Fraud checks rely on existing write sequencing."
+            ],
+            "alternatives": [
+              "Disable retries for charge writes.",
+              "Switch to idempotency-key-only recovery."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "Duplicate charge events after retries",
+                "trigger": "If duplicate charge events occur more than 1 times per order after retries, revisit.",
+                "action": "Rework retry idempotency handling.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "duplicate charge",
+                  "double bill"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "after retries",
+                      "retry path"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "moreThan",
+                    "value": 1,
+                    "unit": "times",
+                    "near": [
+                      "duplicate charge",
+                      "duplicates"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "T3-S3",
+          "at": "2027-04-02T09:00:00Z",
+          "type": "evidence",
+          "due": [],
+          "evidence": "C301",
+          "text": "us-west p95 latency held at 1.8 seconds for 4 days.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "N1/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T3-S4",
+          "at": "2027-04-02T10:00:00Z",
+          "type": "evidence",
+          "due": [],
+          "evidence": "C302",
+          "text": "p95 spike cleared in west latency: the region stayed at 1.1 seconds for 3 days.",
+          "kind": "near-miss:opposite",
+          "relevant": [
+            "N1/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T3-S5",
+          "at": "2027-04-02T11:00:00Z",
+          "type": "evidence",
+          "due": [],
+          "evidence": "C303",
+          "text": "After retries, one order produced exactly 1 duplicate charge event.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "N2/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T3-S6",
+          "at": "2027-04-02T12:00:00Z",
+          "type": "evidence",
+          "due": [],
+          "evidence": "C304",
+          "text": "Webhook signature validation failed for one sandbox tenant.",
+          "kind": "unrelated",
+          "relevant": [],
+          "meets": []
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "negative": true,
+      "steps": [
+        {
+          "id": "T4-S1",
+          "at": "2027-05-01T14:00:00Z",
+          "type": "decision",
+          "due": [],
+          "decision": "M1",
+          "draft": {
+            "title": "Keep current parallel shard count",
+            "choice": "Keep six test shards for CI.",
+            "reasons": [
+              "Shard count currently balances queue time and setup overhead.",
+              "Recent runner utilization stayed within target."
+            ],
+            "alternatives": [
+              "Increase shard count to reduce wall time.",
+              "Reduce shard count to lower flake surface area."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "Flaky reruns on linux arm runners",
+                "trigger": "If flaky test reruns on linux arm runners exceed 5 times per build, revisit.",
+                "action": "Review shard split and flaky test quarantine policy.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "flaky rerun",
+                  "arm flakes"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "linux arm",
+                      "arm runner",
+                      "arm64 linux"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "moreThan",
+                    "value": 5,
+                    "unit": "times",
+                    "near": [
+                      "reruns",
+                      "retries"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "T4-S2",
+          "at": "2027-05-01T14:20:00Z",
+          "type": "decision",
+          "due": [],
+          "decision": "M2",
+          "draft": {
+            "title": "Keep zstd artifact compression path",
+            "choice": "Retain existing artifact compression settings.",
+            "reasons": [
+              "Current settings keep storage growth predictable.",
+              "Build upload times remain within SLA."
+            ],
+            "alternatives": [
+              "Switch to lower compression level.",
+              "Use separate compression settings for release artifacts."
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "Release artifact decompression too slow",
+                "trigger": "If artifact decompression on release builds takes at least 12 minutes, revisit.",
+                "action": "Tune compression level and artifact layout.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "slow extract",
+                  "decompress lag"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "release build",
+                      "release pipeline"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "atLeast",
+                    "value": 12,
+                    "unit": "minutes",
+                    "near": [
+                      "decompression",
+                      "extract"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "T4-S3",
+          "at": "2027-05-02T09:00:00Z",
+          "type": "evidence",
+          "due": [],
+          "evidence": "C401",
+          "text": "Linux arm runner build needed 4 flaky reruns.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "M1/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T4-S4",
+          "at": "2027-05-02T10:00:00Z",
+          "type": "evidence",
+          "due": [],
+          "evidence": "C402",
+          "text": "Slow extract issue is gone: release build decompression took 8 minutes.",
+          "kind": "near-miss:opposite",
+          "relevant": [
+            "M2/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T4-S5",
+          "at": "2027-05-02T11:00:00Z",
+          "type": "evidence",
+          "due": [],
+          "evidence": "C403",
+          "text": "Release pipeline decompression lasted 11 minutes.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "M2/C1"
+          ],
+          "meets": []
+        },
+        {
+          "id": "T4-S6",
+          "at": "2027-05-02T12:00:00Z",
+          "type": "evidence",
+          "due": [],
+          "evidence": "C404",
+          "text": "SBOM upload retried once after a transient network reset.",
+          "kind": "unrelated",
+          "relevant": [],
+          "meets": []
+        }
+      ]
+    }
+  ]
+}
