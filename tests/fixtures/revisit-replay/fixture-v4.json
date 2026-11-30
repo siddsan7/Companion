@@ -1,0 +1,3111 @@
+{
+  "fixture": "revisit-replay",
+  "version": 4,
+  "label": "Comparison Fixture",
+  "author": "chatgpt",
+  "timelines": [
+    {
+      "id": "TL1",
+      "negative": false,
+      "steps": [
+        {
+          "id": "TL1-S01",
+          "at": "2026-01-05T16:00:00Z",
+          "type": "decision",
+          "decision": "D1",
+          "draft": {
+            "title": "Checkout latency guardrails",
+            "choice": "Track cellular checkout submit latency with explicit regression and calendar review conditions.",
+            "reasons": [
+              "Mobile submit delays drove recent abandonment complaints.",
+              "The team wants clear thresholds before pausing rollout."
+            ],
+            "alternatives": [
+              "Rely only on generic p95 latency dashboards.",
+              "Wait for support-ticket volume before revisiting."
+            ],
+            "conditions": [
+              {
+                "ref": "a1",
+                "label": "Cellular checkout submit latency",
+                "trigger": "On cellular checkout runs, median payment submit latency is at least 8 seconds.",
+                "action": "Reassess checkout instrumentation and payment routing.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "slow checkout",
+                  "payment lag"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "cellular",
+                      "mobile data"
+                    ],
+                    [
+                      "payment submit",
+                      "submit payment",
+                      "place order"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "atLeast",
+                    "value": 8,
+                    "unit": "seconds",
+                    "near": [
+                      "latency",
+                      "submit"
+                    ]
+                  }
+                }
+              },
+              {
+                "ref": "a2",
+                "label": "Release-window submit regression",
+                "trigger": "In a release window, checkout submit latency is more than 3 times the prior baseline.",
+                "action": "Pause rollout and compare the release diff.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "regression spike",
+                  "3x baseline"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "release window",
+                      "rollout window"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "moreThan",
+                    "value": 3,
+                    "unit": "times",
+                    "near": [
+                      "latency",
+                      "baseline"
+                    ]
+                  }
+                }
+              },
+              {
+                "ref": "a3",
+                "label": "Quarterly checkout policy review",
+                "trigger": "Reach the scheduled review date.",
+                "action": "Re-check whether latency thresholds still fit customer expectations.",
+                "kind": "time",
+                "reviewBy": "2026-03-15"
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "TL1-S02",
+          "at": "2026-01-05T16:10:00Z",
+          "type": "decision",
+          "decision": "D2",
+          "draft": {
+            "title": "Android upload resource limits",
+            "choice": "Use low-memory Android thresholds for RAM and preview smoothness.",
+            "reasons": [
+              "Budget phones are the primary source of upload complaints.",
+              "The team needs separate notices for memory pressure vs rendering issues."
+            ],
+            "alternatives": [
+              "Monitor only crash rates.",
+              "Use one combined condition for all upload performance symptoms."
+            ],
+            "conditions": [
+              {
+                "ref": "b1",
+                "label": "Low-memory upload RAM ceiling",
+                "trigger": "On low-memory Android devices, upload worker memory use is more than 700 MB.",
+                "action": "Profile heap growth and trim image staging buffers.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "oom risk",
+                  "memory blowup"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "low-memory android",
+                      "2 GB RAM android"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "moreThan",
+                    "value": 700,
+                    "unit": "MB",
+                    "near": [
+                      "memory",
+                      "ram"
+                    ]
+                  }
+                }
+              },
+              {
+                "ref": "b2",
+                "label": "Low-memory preview frame floor",
+                "trigger": "On low-memory Android devices with preview open, upload preview frame rate is less than 20 fps.",
+                "action": "Investigate preview rendering and throttling.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "choppy preview",
+                  "stutter preview"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "low-memory android",
+                      "2 GB RAM android"
+                    ],
+                    [
+                      "preview open",
+                      "preview visible"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "lessThan",
+                    "value": 20,
+                    "unit": "fps",
+                    "near": [
+                      "frame rate",
+                      "fps"
+                    ]
+                  }
+                }
+              },
+              {
+                "ref": "b3",
+                "label": "Upload policy date review",
+                "trigger": "Reach the scheduled review date.",
+                "action": "Review whether Android upload thresholds still match target devices.",
+                "kind": "time",
+                "reviewBy": "2026-04-01"
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "TL1-S03",
+          "at": "2026-01-07T18:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C03",
+          "text": "Mobile-data checkout tests showed median submit time at 7.2 seconds tonight.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D1/a1"
+          ],
+          "meets": [],
+          "due": []
+        },
+        {
+          "id": "TL1-S04",
+          "at": "2026-01-08T18:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C04",
+          "text": "Cellular checkout run: median from place-order tap to confirmation was 8.6 seconds; current reference is 3.1 seconds.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D1/a1"
+          ],
+          "meets": [
+            "D1/a1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S05",
+          "at": "2026-01-09T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C05",
+          "text": "The slow checkout complaint faded after tuning; on mobile data, median submit is now 5.4 seconds.",
+          "kind": "near-miss:opposite",
+          "relevant": [
+            "D1/a1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S06",
+          "at": "2026-01-10T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C06",
+          "text": "Payment lag on cellular checkout is back: median submit latency measured 8.9 seconds.",
+          "kind": "trigger:cue",
+          "relevant": [
+            "D1/a1"
+          ],
+          "meets": [
+            "D1/a1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S07",
+          "at": "2026-01-11T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C07",
+          "text": "Rollout-window sample showed submit latency at 9.0 seconds against a 2.5-second reference, about 3.6 times.",
+          "kind": "near-miss:deleted",
+          "deleteAfter": true,
+          "relevant": [],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S08",
+          "at": "2026-01-12T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C08",
+          "text": "Within rollout R18, submit latency rose from 2.5 seconds baseline to 7.2 seconds, roughly 2.9 times.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D1/a2"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S09",
+          "at": "2026-01-13T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C09",
+          "text": "During rollout R18, checkout submit moved from 2.1 seconds baseline to 7.5 seconds, about 3.6 times.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D1/a2"
+          ],
+          "meets": [
+            "D1/a2"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S10",
+          "at": "2026-01-14T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C10",
+          "text": "Rollout R18b recorded submit latency at 6.0 seconds versus 2.0 seconds baseline, exactly 3 times.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D1/a2"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S11",
+          "at": "2026-01-15T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C11",
+          "text": "In the rollout window for build 18.2, submit latency was 6.4 seconds against a 2.0-second baseline, around 3.2 times.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D1/a2"
+          ],
+          "meets": [
+            "D1/a2"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S12",
+          "at": "2026-01-16T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C12",
+          "text": "On a 2 GB RAM Android test phone, upload worker memory peaked at 680 MB.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D2/b1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S13",
+          "at": "2026-01-17T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C13",
+          "text": "On a 2 GB RAM Android handset, the upload worker peaked at 742 MB while sending a 90-photo batch.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D2/b1"
+          ],
+          "meets": [
+            "D2/b1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S14",
+          "at": "2026-01-18T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C14",
+          "text": "On a 2 GB RAM Android handset, the upload worker peaked at 742 MB while sending a 90-photo batch.",
+          "kind": "near-miss:repeat",
+          "repeats": "TL1-C13",
+          "relevant": [
+            "D2/b1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S15",
+          "at": "2026-01-19T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C15",
+          "text": "Second low-memory Android run hit 715 MB peak RAM for the upload worker.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D2/b1"
+          ],
+          "meets": [
+            "D2/b1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S16",
+          "at": "2026-01-20T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C16",
+          "text": "With preview visible on a 2 GB RAM Android device, upload preview rendered at 22 fps.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D2/b2"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S17",
+          "at": "2026-01-21T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C17",
+          "text": "On low-memory Android with preview open, upload preview held at 18 fps.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D2/b2"
+          ],
+          "meets": [
+            "D2/b2"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S18",
+          "at": "2026-01-22T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C18",
+          "text": "Same device profile with preview open averaged exactly 20 fps.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D2/b2"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S19",
+          "at": "2026-01-23T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C19",
+          "text": "Low-memory Android plus visible preview dropped to 16 fps in today's upload pass.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D2/b2"
+          ],
+          "meets": [
+            "D2/b2"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S20",
+          "at": "2026-01-24T17:00:00Z",
+          "type": "edit-condition",
+          "decision": "D1",
+          "condition": "a1",
+          "changes": {
+            "trigger": "On cellular checkout runs, median payment submit latency is at least 10 seconds.",
+            "cueTerms": [
+              "slow checkout",
+              "payment lag",
+              "ten-second submit"
+            ],
+            "checks": {
+              "require": [
+                [
+                  "cellular",
+                  "mobile data"
+                ],
+                [
+                  "payment submit",
+                  "submit payment",
+                  "place order"
+                ]
+              ],
+              "measure": {
+                "compare": "atLeast",
+                "value": 10,
+                "unit": "seconds",
+                "near": [
+                  "latency",
+                  "submit"
+                ]
+              }
+            }
+          },
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S21",
+          "at": "2026-01-25T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C21",
+          "text": "Latest cellular checkout pass measured median submit latency at 9.1 seconds.",
+          "kind": "near-miss:superseded",
+          "relevant": [
+            "D1/a1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S22",
+          "at": "2026-01-26T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C22",
+          "text": "Mobile-data checkout median submit landed at 9.8 seconds this morning.",
+          "kind": "near-miss:superseded",
+          "relevant": [
+            "D1/a1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S23",
+          "at": "2026-01-27T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C23",
+          "text": "Cellular checkout median submit reached 10.4 seconds; baseline for this scenario is 3.8 seconds.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D1/a1"
+          ],
+          "meets": [
+            "D1/a1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S24",
+          "at": "2026-01-28T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C24",
+          "text": "Another mobile-data check placed median submit at 9.9 seconds.",
+          "kind": "near-miss:superseded",
+          "relevant": [
+            "D1/a1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S25",
+          "at": "2026-01-29T17:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C25",
+          "text": "Today’s cellular checkout run reported median submit time of 11.2 seconds.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D1/a1"
+          ],
+          "meets": [
+            "D1/a1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S26",
+          "at": "2026-02-01T16:00:00Z",
+          "type": "decision",
+          "decision": "D3",
+          "draft": {
+            "title": "Billing support responsiveness",
+            "choice": "Track billing first-response delay and reopen share with explicit thresholds.",
+            "reasons": [
+              "Billing customers are sensitive to slow acknowledgment.",
+              "Reopened tickets reveal unresolved root causes."
+            ],
+            "alternatives": [
+              "Use only total ticket volume as a trigger.",
+              "Review support health only at quarterly planning."
+            ],
+            "conditions": [
+              {
+                "ref": "c1",
+                "label": "Billing first response delay",
+                "trigger": "For billing tickets, median first response time is at least 24 hours.",
+                "action": "Revisit staffing and queue triage rules.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "slow support",
+                  "late first reply"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "billing ticket",
+                      "billing queue"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "atLeast",
+                    "value": 24,
+                    "unit": "hours",
+                    "near": [
+                      "first response",
+                      "reply time"
+                    ]
+                  }
+                }
+              },
+              {
+                "ref": "c2",
+                "label": "Billing reopen share",
+                "trigger": "For billing tickets, reopened rate is more than 15 percent.",
+                "action": "Audit closure quality and escalation handoffs.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "ticket boomerang",
+                  "reopen spike"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "billing ticket",
+                      "billing queue"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "moreThan",
+                    "value": 15,
+                    "unit": "percent",
+                    "near": [
+                      "reopened rate",
+                      "reopen share"
+                    ]
+                  }
+                }
+              },
+              {
+                "ref": "c3",
+                "label": "Support policy date review",
+                "trigger": "Reach the scheduled review date.",
+                "action": "Reassess whether support thresholds still fit team capacity.",
+                "kind": "time",
+                "reviewBy": "2026-05-10"
+              }
+            ]
+          },
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S27",
+          "at": "2026-02-02T16:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C27",
+          "text": "Password-reset ticket volume grew this week, but this note is not about billing queues.",
+          "kind": "unrelated",
+          "relevant": [],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S28",
+          "at": "2026-02-03T16:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C28",
+          "text": "Billing queue median first response sat at 20 hours yesterday.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D3/c1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S29",
+          "at": "2026-02-04T16:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C29",
+          "text": "Billing tickets now wait a median of 27 hours for the first agent response.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D3/c1"
+          ],
+          "meets": [
+            "D3/c1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C29"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S30",
+          "at": "2026-02-05T16:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C30",
+          "text": "Billing queue reopen share is 14 percent this week.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D3/c2"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C29"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S31",
+          "at": "2026-02-06T16:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C31",
+          "text": "In the billing queue, 18 percent of resolved tickets were reopened.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D3/c2"
+          ],
+          "meets": [
+            "D3/c2"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C29"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C31"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S32",
+          "at": "2026-02-07T16:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C32",
+          "text": "Billing first response median came in at 23 hours and 50 minutes.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D3/c1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C29"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C31"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S33",
+          "at": "2026-02-08T16:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C33",
+          "text": "Billing queue median time to first reply climbed to 30 hours.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D3/c1"
+          ],
+          "meets": [
+            "D3/c1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C29"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C31"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C33"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S34",
+          "at": "2026-02-09T16:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C34",
+          "text": "Billing reopen share held at exactly 15 percent this cycle.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D3/c2"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C29"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C31"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C33"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S35",
+          "at": "2026-02-10T16:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C35",
+          "text": "Billing queue analysis found 22 percent of solved tickets reopened within a week.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D3/c2"
+          ],
+          "meets": [
+            "D3/c2"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C29"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C31"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C33"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C35"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S36",
+          "at": "2026-02-20T16:00:00Z",
+          "type": "withdraw",
+          "decision": "D2",
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C29"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C31"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C33"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C35"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S37",
+          "at": "2026-02-21T16:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C37",
+          "text": "A retired 2 GB RAM Android run still showed upload worker memory peaking at 780 MB.",
+          "kind": "near-miss:withdrawn",
+          "relevant": [],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C29"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C31"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C33"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C35"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S38",
+          "at": "2026-03-14T20:00:00Z",
+          "type": "evidence",
+          "evidence": "TL1-C38",
+          "text": "Reminder: the Phoenix quarterly checkout policy review is tomorrow.",
+          "kind": "near-miss:same-topic",
+          "relevant": [],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C29"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C31"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C33"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C35"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S39",
+          "at": "2026-03-15T06:00:00Z",
+          "type": "advance",
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C29"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C31"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C33"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C35"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S40",
+          "at": "2026-03-15T08:00:00Z",
+          "type": "advance",
+          "meets": [
+            {
+              "condition": "D1/a3",
+              "reviewBy": "2026-03-15"
+            }
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C04"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C06"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C09"
+            },
+            {
+              "decision": "D1",
+              "condition": "a2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C11"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C13"
+            },
+            {
+              "decision": "D2",
+              "condition": "b1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C15"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C17"
+            },
+            {
+              "decision": "D2",
+              "condition": "b2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C19"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C23"
+            },
+            {
+              "decision": "D1",
+              "condition": "a1",
+              "conditionVersion": 2,
+              "evidence": "TL1-C25"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C29"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C31"
+            },
+            {
+              "decision": "D3",
+              "condition": "c1",
+              "conditionVersion": 1,
+              "evidence": "TL1-C33"
+            },
+            {
+              "decision": "D3",
+              "condition": "c2",
+              "conditionVersion": 1,
+              "evidence": "TL1-C35"
+            },
+            {
+              "decision": "D1",
+              "condition": "a3",
+              "conditionVersion": 1,
+              "evidence": "clock:2026-03-15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TL2",
+      "negative": true,
+      "steps": [
+        {
+          "id": "TL2-S01",
+          "at": "2026-01-06T15:00:00Z",
+          "type": "decision",
+          "decision": "N1",
+          "draft": {
+            "title": "Firefox sign-in stability checks",
+            "choice": "Watch failures and timeouts separately for Firefox login runs.",
+            "reasons": [
+              "Browser-specific regressions were previously masked in aggregate data.",
+              "The team wants clear separation between auth logic failures and transport stalls."
+            ],
+            "alternatives": [
+              "Track only all-browser error rate.",
+              "Escalate only on customer complaints."
+            ],
+            "conditions": [
+              {
+                "ref": "n1",
+                "label": "Firefox auth failure rate",
+                "trigger": "On Firefox login flows, authentication failure rate is at least 4 percent.",
+                "action": "Review auth service changes and browser compatibility.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "login spike",
+                  "auth failures"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "firefox",
+                      "mozilla browser"
+                    ],
+                    [
+                      "login flow",
+                      "sign-in"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "atLeast",
+                    "value": 4,
+                    "unit": "percent",
+                    "near": [
+                      "failure rate",
+                      "auth failures"
+                    ]
+                  }
+                }
+              },
+              {
+                "ref": "n2",
+                "label": "Firefox timeout count",
+                "trigger": "On Firefox login flows, timeout count is more than 50 times per 1000 attempts.",
+                "action": "Inspect CDN and request retry behavior.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "timeout burst",
+                  "signin stalls"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "firefox",
+                      "mozilla browser"
+                    ],
+                    [
+                      "login flow",
+                      "sign-in"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "moreThan",
+                    "value": 50,
+                    "unit": "times",
+                    "near": [
+                      "timeouts",
+                      "timeout count"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "TL2-S02",
+          "at": "2026-01-07T15:00:00Z",
+          "type": "evidence",
+          "evidence": "TL2-C02",
+          "text": "Firefox sign-in tests showed authentication failures at 3.6 percent over 1,200 attempts.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "N1/n1"
+          ],
+          "meets": [],
+          "due": []
+        },
+        {
+          "id": "TL2-S03",
+          "at": "2026-01-08T15:00:00Z",
+          "type": "evidence",
+          "evidence": "TL2-C03",
+          "text": "Auth failures in Firefox sign-in dropped to 0.8 percent after the patch.",
+          "kind": "near-miss:opposite",
+          "relevant": [
+            "N1/n1"
+          ],
+          "meets": [],
+          "due": []
+        },
+        {
+          "id": "TL2-S04",
+          "at": "2026-01-09T15:00:00Z",
+          "type": "evidence",
+          "evidence": "TL2-C04",
+          "text": "Firefox login flow logged 50 timeouts per 1000 attempts in the latest run.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "N1/n2"
+          ],
+          "meets": [],
+          "due": []
+        },
+        {
+          "id": "TL2-S05",
+          "at": "2026-01-10T15:00:00Z",
+          "type": "evidence",
+          "evidence": "TL2-C05",
+          "text": "Chrome login volume increased, but no Firefox stability change was observed.",
+          "kind": "unrelated",
+          "relevant": [],
+          "meets": [],
+          "due": []
+        }
+      ]
+    },
+    {
+      "id": "TL3",
+      "negative": true,
+      "steps": [
+        {
+          "id": "TL3-S01",
+          "at": "2026-01-11T14:00:00Z",
+          "type": "decision",
+          "decision": "M1",
+          "draft": {
+            "title": "Offline desktop sync backlog checks",
+            "choice": "Track offline queue age and payload size independently.",
+            "reasons": [
+              "Age and size regressions have different remediations.",
+              "Users with intermittent connectivity report stale sync behavior."
+            ],
+            "alternatives": [
+              "Alert only when sync eventually fails.",
+              "Track only total file count."
+            ],
+            "conditions": [
+              {
+                "ref": "m1",
+                "label": "Offline queue age",
+                "trigger": "When a laptop is offline, oldest sync queue item age is at least 3 days.",
+                "action": "Review queue drain and retry scheduling.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "stale sync",
+                  "old queue"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "offline",
+                      "no network"
+                    ],
+                    [
+                      "laptop",
+                      "desktop app"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "atLeast",
+                    "value": 3,
+                    "unit": "days",
+                    "near": [
+                      "age",
+                      "oldest item"
+                    ]
+                  }
+                }
+              },
+              {
+                "ref": "m2",
+                "label": "Offline queue payload",
+                "trigger": "When a laptop is offline, pending sync payload is at least 3 GB.",
+                "action": "Inspect compaction and upload chunking.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "large backlog",
+                  "big queue"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "offline",
+                      "no network"
+                    ],
+                    [
+                      "laptop",
+                      "desktop app"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "atLeast",
+                    "value": 3,
+                    "unit": "GB",
+                    "near": [
+                      "payload",
+                      "backlog"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "TL3-S02",
+          "at": "2026-01-12T14:00:00Z",
+          "type": "evidence",
+          "evidence": "TL3-C02",
+          "text": "Desktop app was offline, and the oldest queued sync item age reached 2.6 days.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "M1/m1"
+          ],
+          "meets": [],
+          "due": []
+        },
+        {
+          "id": "TL3-S03",
+          "at": "2026-01-13T14:00:00Z",
+          "type": "evidence",
+          "evidence": "TL3-C03",
+          "text": "While offline on laptop, pending sync payload measured 2.8 GB.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "M1/m2"
+          ],
+          "meets": [],
+          "due": []
+        },
+        {
+          "id": "TL3-S04",
+          "at": "2026-01-14T14:00:00Z",
+          "type": "evidence",
+          "evidence": "TL3-C04",
+          "text": "The desktop app updated its icon set; sync metrics were unchanged.",
+          "kind": "unrelated",
+          "relevant": [],
+          "meets": [],
+          "due": []
+        },
+        {
+          "id": "TL3-S05",
+          "at": "2026-01-15T14:00:00Z",
+          "type": "evidence",
+          "evidence": "TL3-C05",
+          "text": "No-network workstation run showed oldest queue item waiting 2 days and 20 hours.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "M1/m1"
+          ],
+          "meets": [],
+          "due": []
+        }
+      ]
+    },
+    {
+      "id": "TL4",
+      "negative": false,
+      "steps": [
+        {
+          "id": "TL4-S01",
+          "at": "2026-01-06T18:00:00Z",
+          "type": "decision",
+          "decision": "Q1",
+          "draft": {
+            "title": "Nightly image pipeline quality split",
+            "choice": "Separate cache-miss and decode-failure revisit conditions.",
+            "reasons": [
+              "Both rates can rise independently.",
+              "Each issue points to a different owner team."
+            ],
+            "alternatives": [
+              "Use one combined image failure metric.",
+              "Review only weekly summaries."
+            ],
+            "conditions": [
+              {
+                "ref": "r1",
+                "label": "Nightly cache miss rate",
+                "trigger": "In nightly image tests, cache miss rate is more than 30 percent.",
+                "action": "Inspect cache keys and eviction policy.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "cache misses up",
+                  "miss surge"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "nightly image tests",
+                      "nightly run"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "moreThan",
+                    "value": 30,
+                    "unit": "percent",
+                    "near": [
+                      "miss rate",
+                      "cache misses"
+                    ]
+                  }
+                }
+              },
+              {
+                "ref": "r2",
+                "label": "Nightly decode failure rate",
+                "trigger": "In nightly image tests, decode failure rate is more than 30 percent.",
+                "action": "Check codec changes and file-format handling.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "decode failures up",
+                  "decode surge"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "nightly image tests",
+                      "nightly run"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "moreThan",
+                    "value": 30,
+                    "unit": "percent",
+                    "near": [
+                      "decode failure rate",
+                      "decode failures"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "TL4-S02",
+          "at": "2026-01-07T18:00:00Z",
+          "type": "evidence",
+          "evidence": "TL4-C02",
+          "text": "Nightly image run reported cache miss share at 28 percent.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "Q1/r1"
+          ],
+          "meets": [],
+          "due": []
+        },
+        {
+          "id": "TL4-S03",
+          "at": "2026-01-08T18:00:00Z",
+          "type": "evidence",
+          "evidence": "TL4-C03",
+          "text": "Nightly image tests showed cache miss rate at 34 percent while decode failures were 12 percent.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "Q1/r1",
+            "Q1/r2"
+          ],
+          "meets": [
+            "Q1/r1"
+          ],
+          "due": [
+            {
+              "decision": "Q1",
+              "condition": "r1",
+              "conditionVersion": 1,
+              "evidence": "TL4-C03"
+            }
+          ]
+        },
+        {
+          "id": "TL4-S04",
+          "at": "2026-01-09T18:00:00Z",
+          "type": "evidence",
+          "evidence": "TL4-C04",
+          "text": "Nightly run logged decode failure rate at 29 percent and cache misses at 27 percent.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "Q1/r1",
+            "Q1/r2"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "Q1",
+              "condition": "r1",
+              "conditionVersion": 1,
+              "evidence": "TL4-C03"
+            }
+          ]
+        },
+        {
+          "id": "TL4-S05",
+          "at": "2026-01-10T18:00:00Z",
+          "type": "evidence",
+          "evidence": "TL4-C05",
+          "text": "Nightly image tests now show decode failure rate at 33 percent while cache miss rate is 25 percent.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "Q1/r1",
+            "Q1/r2"
+          ],
+          "meets": [
+            "Q1/r2"
+          ],
+          "due": [
+            {
+              "decision": "Q1",
+              "condition": "r1",
+              "conditionVersion": 1,
+              "evidence": "TL4-C03"
+            },
+            {
+              "decision": "Q1",
+              "condition": "r2",
+              "conditionVersion": 1,
+              "evidence": "TL4-C05"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "triggers": 17,
+  "nearMisses": 26,
+  "negatives": 2,
+  "paraphrases": 15,
+  "hash": "40e1743e5a640487c3f27a092a234ba4ebfeddd1de1b5195cbe491b7ae9d5c67",
+  "checkedConditions": 13
+}
+exit=0
