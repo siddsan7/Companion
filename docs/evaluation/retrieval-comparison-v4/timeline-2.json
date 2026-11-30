@@ -1,0 +1,360 @@
+{
+  "timeline": "TL2",
+  "records": [
+    {
+      "step": "TL2-S01",
+      "type": "decision",
+      "notices": [],
+      "candidates": [],
+      "events": [],
+      "baseline": [],
+      "candidateStates": []
+    },
+    {
+      "step": "TL2-S02",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "TL2-C02",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "N1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "TL2-C02",
+          "matchedVersion": 1,
+          "shared": [
+            "firefox",
+            "sign"
+          ]
+        }
+      ],
+      "candidateStates": [],
+      "ledgerAtCapture": [
+        {
+          "id": "326341bf-098b-46d8-bada-c29dbd56e324",
+          "blocked": false,
+          "latest": {
+            "ref": "N1",
+            "decision_id": "326341bf-098b-46d8-bada-c29dbd56e324",
+            "version": 1,
+            "state": "active",
+            "choice": "Watch failures and timeouts separately for Firefox login runs.",
+            "reasons": [
+              "Browser-specific regressions were previously masked in aggregate data.",
+              "The team wants clear separation between auth logic failures and transport stalls."
+            ],
+            "conditions": [
+              {
+                "ref": "n1",
+                "id": "99dc0832-5b6a-470e-b264-836ad48e60dd",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Firefox auth failure rate",
+                "trigger": "On Firefox login flows, authentication failure rate is at least 4 percent.",
+                "cue_terms": [
+                  "login spike",
+                  "auth failures"
+                ]
+              },
+              {
+                "ref": "n2",
+                "id": "2683edae-8aa9-4f25-b736-087bea3e4e9f",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Firefox timeout count",
+                "trigger": "On Firefox login flows, timeout count is more than 50 times per 1000 attempts.",
+                "cue_terms": [
+                  "timeout burst",
+                  "signin stalls"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "TL2-S03",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [
+        {
+          "decision": "N1",
+          "condition": "n1",
+          "conditionVersion": 1,
+          "evidence": "TL2-C03",
+          "status": "pending",
+          "reasons": [
+            "Cue terms matched: auth failures",
+            "Trigger words also present: firefox, percent"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "evidence": "TL2-C03",
+          "outcome": "candidates",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "N1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "TL2-C03",
+          "matchedVersion": 1,
+          "shared": [
+            "firefox",
+            "sign"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "N1",
+          "condition": "n1",
+          "conditionVersion": 1,
+          "evidence": "TL2-C03",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "326341bf-098b-46d8-bada-c29dbd56e324",
+          "blocked": false,
+          "latest": {
+            "ref": "N1",
+            "decision_id": "326341bf-098b-46d8-bada-c29dbd56e324",
+            "version": 1,
+            "state": "active",
+            "choice": "Watch failures and timeouts separately for Firefox login runs.",
+            "reasons": [
+              "Browser-specific regressions were previously masked in aggregate data.",
+              "The team wants clear separation between auth logic failures and transport stalls."
+            ],
+            "conditions": [
+              {
+                "ref": "n1",
+                "id": "99dc0832-5b6a-470e-b264-836ad48e60dd",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Firefox auth failure rate",
+                "trigger": "On Firefox login flows, authentication failure rate is at least 4 percent.",
+                "cue_terms": [
+                  "login spike",
+                  "auth failures"
+                ]
+              },
+              {
+                "ref": "n2",
+                "id": "2683edae-8aa9-4f25-b736-087bea3e4e9f",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Firefox timeout count",
+                "trigger": "On Firefox login flows, timeout count is more than 50 times per 1000 attempts.",
+                "cue_terms": [
+                  "timeout burst",
+                  "signin stalls"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "TL2-S04",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "TL2-C04",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "N1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "TL2-C04",
+          "matchedVersion": 1,
+          "shared": [
+            "firefox",
+            "login",
+            "timeouts"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "N1",
+          "condition": "n1",
+          "conditionVersion": 1,
+          "evidence": "TL2-C03",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "326341bf-098b-46d8-bada-c29dbd56e324",
+          "blocked": false,
+          "latest": {
+            "ref": "N1",
+            "decision_id": "326341bf-098b-46d8-bada-c29dbd56e324",
+            "version": 1,
+            "state": "active",
+            "choice": "Watch failures and timeouts separately for Firefox login runs.",
+            "reasons": [
+              "Browser-specific regressions were previously masked in aggregate data.",
+              "The team wants clear separation between auth logic failures and transport stalls."
+            ],
+            "conditions": [
+              {
+                "ref": "n1",
+                "id": "99dc0832-5b6a-470e-b264-836ad48e60dd",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Firefox auth failure rate",
+                "trigger": "On Firefox login flows, authentication failure rate is at least 4 percent.",
+                "cue_terms": [
+                  "login spike",
+                  "auth failures"
+                ]
+              },
+              {
+                "ref": "n2",
+                "id": "2683edae-8aa9-4f25-b736-087bea3e4e9f",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Firefox timeout count",
+                "trigger": "On Firefox login flows, timeout count is more than 50 times per 1000 attempts.",
+                "cue_terms": [
+                  "timeout burst",
+                  "signin stalls"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "TL2-S05",
+      "type": "evidence",
+      "notices": [],
+      "candidates": [],
+      "events": [
+        {
+          "evidence": "TL2-C05",
+          "outcome": "no candidate",
+          "considered": 2
+        }
+      ],
+      "baseline": [
+        {
+          "decision": "N1",
+          "condition": null,
+          "conditionVersion": null,
+          "evidence": "TL2-C05",
+          "matchedVersion": 1,
+          "shared": [
+            "firefox",
+            "stability"
+          ]
+        }
+      ],
+      "candidateStates": [
+        {
+          "candidate": "c1",
+          "decision": "N1",
+          "condition": "n1",
+          "conditionVersion": 1,
+          "evidence": "TL2-C03",
+          "status": "pending",
+          "outcome": null,
+          "attempts": 0,
+          "invalidReplies": 0
+        }
+      ],
+      "ledgerAtCapture": [
+        {
+          "id": "326341bf-098b-46d8-bada-c29dbd56e324",
+          "blocked": false,
+          "latest": {
+            "ref": "N1",
+            "decision_id": "326341bf-098b-46d8-bada-c29dbd56e324",
+            "version": 1,
+            "state": "active",
+            "choice": "Watch failures and timeouts separately for Firefox login runs.",
+            "reasons": [
+              "Browser-specific regressions were previously masked in aggregate data.",
+              "The team wants clear separation between auth logic failures and transport stalls."
+            ],
+            "conditions": [
+              {
+                "ref": "n1",
+                "id": "99dc0832-5b6a-470e-b264-836ad48e60dd",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Firefox auth failure rate",
+                "trigger": "On Firefox login flows, authentication failure rate is at least 4 percent.",
+                "cue_terms": [
+                  "login spike",
+                  "auth failures"
+                ]
+              },
+              {
+                "ref": "n2",
+                "id": "2683edae-8aa9-4f25-b736-087bea3e4e9f",
+                "version": 1,
+                "state": "active",
+                "kind": "evidence",
+                "label": "Firefox timeout count",
+                "trigger": "On Firefox login flows, timeout count is more than 50 times per 1000 attempts.",
+                "cue_terms": [
+                  "timeout burst",
+                  "signin stalls"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "finalCandidates": [
+    {
+      "condition": "n1",
+      "conditionVersion": 1,
+      "decision": "N1",
+      "evidence": "TL2-C03",
+      "status": "pending"
+    }
+  ]
+}

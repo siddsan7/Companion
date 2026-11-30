@@ -233,7 +233,7 @@ A **fact check** is a local, rule-based filter applied to an arm's proposed pair
 | --- | --- | --- |
 | R1 | Build the fact check and arm C+F in the harness only. Write checks for the development fixtures. Sweep C+F's floor and *k*. Report "development, seen" ([development results](retrieval-fact-check-development.md)). | 1–2 sessions |
 | R2 | Freeze C+F, the fact-check rules and the decision table (rows 1–3, then ship C+F or nothing). Update the author prompt and acceptance rules for v4 with `checks` in the schema ([freeze](../scripts/retrieval-arms/freeze-round2.json), [author prompt](retrieval-fixture-v4-author.md), [acceptance](retrieval-fixture-acceptance.md#round-2-fixture-v4)). | under 1 session |
-| R3 | A fresh Codex session writes v4 from the prompt alone. A fresh Claude session reviews the labels and the checks. Validate, commit with its hash, and score once. | 1 session |
+| R3 | A fresh Codex session writes v4 from the prompt alone. A fresh Claude session reviews the labels and the checks. Validate, commit with its hash, and score once ([result: C+F chosen, local-only; 6 of 15 paraphrases](retrieval-comparison-v4.md)). | 1 session |
 
 Step R1 uses v1, v2, the development cases **and v3** for development. v3 was scored once under its freeze (step 5), so from now on its numbers are "development, seen" and are never quoted as results. The v3 result in step 5 stands unchanged.
 
