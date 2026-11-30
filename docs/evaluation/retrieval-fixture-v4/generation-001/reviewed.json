@@ -1,0 +1,690 @@
+{
+  "fixture": "revisit-replay",
+  "version": 4,
+  "label": "Comparison Fixture",
+  "author": "codex-session-fresh",
+  "timelines": [
+    {
+      "id": "TL1",
+      "negative": false,
+      "steps": [
+        {
+          "id": "TL1-S1",
+          "at": "2026-03-01T15:00:00Z",
+          "type": "decision",
+          "decision": "D1",
+          "draft": {
+            "title": "Mobile checkout reliability guardrails",
+            "choice": "Keep current checkout flow and revisit when concrete production risk signals appear.",
+            "reasons": [
+              "Avoid costly rewrite before clear evidence",
+              "Team can monitor production behavior quickly"
+            ],
+            "alternatives": [
+              "Immediate full checkout rewrite",
+              "Rollback to older webview checkout"
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "High payment timeout on LTE",
+                "trigger": "Revisit if Android checkout payment timeout rate is at least 5 percent on LTE users in one week.",
+                "action": "Review payment network stack and fallback behavior.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "timeout",
+                  "LTE",
+                  "5 percent"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "android"
+                    ],
+                    [
+                      "LTE",
+                      "cellular"
+                    ]
+                  ],
+                  "measure": [
+                    {
+                      "compare": "atLeast",
+                      "value": 5,
+                      "unit": "percent",
+                      "near": [
+                        "timeout rate",
+                        "payment timeout"
+                      ]
+                    },
+                    {
+                      "compare": "atLeast",
+                      "value": 7,
+                      "unit": "days"
+                    }
+                  ]
+                }
+              },
+              {
+                "ref": "C2",
+                "label": "Quarterly posture review",
+                "trigger": "Review by local date 2026-04-15.",
+                "action": "Run quarterly checkout architecture review.",
+                "kind": "time",
+                "reviewBy": "2026-04-15"
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "TL1-S2",
+          "at": "2026-03-03T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E1",
+          "text": "Android checkout logs this week show payment timeout rate at 6.2% for LTE users.",
+          "kind": "trigger:cue",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": [
+            "D1/C1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E1"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S3",
+          "at": "2026-03-04T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E2",
+          "text": "On Android over the last 7 days, payment requests on cellular stalled in 5.4 percent of checkout attempts.",
+          "kind": "trigger:paraphrase",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": [
+            "D1/C1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E1"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E2"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S4",
+          "at": "2026-03-05T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E3",
+          "text": "Android checkout on LTE had only 4.7% payment timeout this week.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E1"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E2"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S5",
+          "at": "2026-03-06T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E4",
+          "text": "Timeout alerts cleared; Android LTE payments are healthy at 1.1% this week.",
+          "kind": "near-miss:opposite",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E1"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E2"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S6",
+          "at": "2026-03-07T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E5",
+          "text": "Android checkout over 7 days shows payment step failures at 5.8 percent on LTE links.",
+          "kind": "near-miss:deleted",
+          "deleteAfter": true,
+          "relevant": [],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E1"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E2"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S7",
+          "at": "2026-03-10T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E6",
+          "text": "On Android over the last 7 days, payment requests on cellular stalled in 5.4 percent of checkout attempts.",
+          "kind": "near-miss:repeat",
+          "repeats": "E2",
+          "relevant": [
+            "D1/C1"
+          ],
+          "meets": [
+            "D1/C1"
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E1"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E2"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S8",
+          "at": "2026-04-16T07:30:00Z",
+          "type": "advance",
+          "meets": [
+            {
+              "condition": "D1/C2",
+              "reviewBy": "2026-04-15"
+            }
+          ],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E1"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E2"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "clock:2026-04-15"
+            }
+          ]
+        },
+        {
+          "id": "TL1-S9",
+          "at": "2026-04-17T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E7",
+          "text": "Investigated coupon rendering lag in cart sidebar; no payment failures noted.",
+          "kind": "unrelated",
+          "relevant": [],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E1"
+            },
+            {
+              "decision": "D1",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E2"
+            },
+            {
+              "decision": "D1",
+              "condition": "C2",
+              "conditionVersion": 1,
+              "evidence": "clock:2026-04-15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TL2",
+      "negative": false,
+      "steps": [
+        {
+          "id": "TL2-S1",
+          "at": "2026-05-01T15:00:00Z",
+          "type": "decision",
+          "decision": "D2",
+          "draft": {
+            "title": "Video upload pipeline thresholds",
+            "choice": "Keep encoder settings unless sustained processing regressions appear.",
+            "reasons": [
+              "Current quality is acceptable",
+              "Regression response should be data driven"
+            ],
+            "alternatives": [
+              "Lower default bitrate now",
+              "Move all jobs to premium queue"
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "4K encode latency",
+                "trigger": "Revisit if 4K upload encode time is more than 45 minutes in the us-east region.",
+                "action": "Rebalance workers and reevaluate codec profile.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "4K",
+                  "45 minutes",
+                  "us-east"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "4K"
+                    ],
+                    [
+                      "us-east",
+                      "east region"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "moreThan",
+                    "value": 45,
+                    "unit": "minutes",
+                    "near": [
+                      "encode time",
+                      "processing time"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "TL2-S2",
+          "at": "2026-05-01T15:30:00Z",
+          "type": "decision",
+          "decision": "D3",
+          "draft": {
+            "title": "Video upload queue health",
+            "choice": "Track queue pressure separately from encode latency.",
+            "reasons": [
+              "Queueing and encode are different bottlenecks",
+              "Need distinct interventions"
+            ],
+            "alternatives": [
+              "Single combined alert",
+              "No queue-based revisit condition"
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "4K queue delay",
+                "trigger": "Revisit if 4K upload waits at least 45 minutes before encoding in the us-east region.",
+                "action": "Scale queue consumers and inspect scheduler.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "4K",
+                  "waits",
+                  "45 minutes",
+                  "us-east"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "4K"
+                    ],
+                    [
+                      "before encoding",
+                      "queue wait"
+                    ],
+                    [
+                      "us-east",
+                      "east region"
+                    ]
+                  ],
+                  "measure": {
+                    "compare": "atLeast",
+                    "value": 45,
+                    "unit": "minutes",
+                    "near": [
+                      "wait",
+                      "queue delay"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "TL2-S3",
+          "at": "2026-05-03T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E1",
+          "text": "In us-east, 4K uploads now spend 49 minutes encoding after start.",
+          "kind": "trigger:cue",
+          "relevant": [
+            "D2/C1",
+            "D3/C1"
+          ],
+          "meets": [
+            "D2/C1"
+          ],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E1"
+            }
+          ]
+        },
+        {
+          "id": "TL2-S4",
+          "at": "2026-05-04T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E2",
+          "text": "In us-east, 4K uploads are sitting 47 minutes in queue before any encoder picks them up.",
+          "kind": "trigger:cue",
+          "relevant": [
+            "D2/C1",
+            "D3/C1"
+          ],
+          "meets": [
+            "D3/C1"
+          ],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E1"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E2"
+            }
+          ]
+        },
+        {
+          "id": "TL2-S5",
+          "at": "2026-05-05T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E3",
+          "text": "4K processing in us-east takes exactly 45 minutes.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D2/C1",
+            "D3/C1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E1"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E2"
+            }
+          ]
+        },
+        {
+          "id": "TL2-S6",
+          "at": "2026-05-06T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E4",
+          "text": "Queue delay alerts resolved; us-east 4K jobs now wait only 6 minutes before encoding.",
+          "kind": "near-miss:opposite",
+          "relevant": [
+            "D3/C1"
+          ],
+          "meets": [],
+          "due": [
+            {
+              "decision": "D2",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E1"
+            },
+            {
+              "decision": "D3",
+              "condition": "C1",
+              "conditionVersion": 1,
+              "evidence": "E2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TL3",
+      "negative": true,
+      "steps": [
+        {
+          "id": "TL3-S1",
+          "at": "2026-06-01T15:00:00Z",
+          "type": "decision",
+          "decision": "D4",
+          "draft": {
+            "title": "Desktop sync memory watch",
+            "choice": "Retain current cache policy pending concrete memory pressure signs.",
+            "reasons": [
+              "No crash trend yet"
+            ],
+            "alternatives": [
+              "Reduce cache aggressively now"
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "Memory ceiling breach",
+                "trigger": "Revisit if desktop sync process memory is at least 800 MB for two hours.",
+                "action": "Tune cache eviction and object pooling.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "800 MB",
+                  "two hours",
+                  "desktop sync"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "desktop sync"
+                    ]
+                  ],
+                  "measure": [
+                    {
+                      "compare": "atLeast",
+                      "value": 800,
+                      "unit": "MB",
+                      "near": [
+                        "memory",
+                        "RSS"
+                      ]
+                    },
+                    {
+                      "compare": "atLeast",
+                      "value": 2,
+                      "unit": "hours"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "TL3-S2",
+          "at": "2026-06-02T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E1",
+          "text": "Desktop sync RSS peaked at 780 MB for about 90 minutes during indexing.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D4/C1"
+          ],
+          "meets": [],
+          "due": []
+        },
+        {
+          "id": "TL3-S3",
+          "at": "2026-06-03T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E2",
+          "text": "Updated tray icon animation timing and tooltip copy for sync status.",
+          "kind": "unrelated",
+          "relevant": [],
+          "meets": [],
+          "due": []
+        }
+      ]
+    },
+    {
+      "id": "TL4",
+      "negative": true,
+      "steps": [
+        {
+          "id": "TL4-S1",
+          "at": "2026-07-01T15:00:00Z",
+          "type": "decision",
+          "decision": "D5",
+          "draft": {
+            "title": "API gateway error-budget monitor",
+            "choice": "Stay on present gateway config unless server-side fault budget is exceeded.",
+            "reasons": [
+              "Latency improved after last deploy"
+            ],
+            "alternatives": [
+              "Immediate rollback",
+              "Split traffic by tenant"
+            ],
+            "conditions": [
+              {
+                "ref": "C1",
+                "label": "5xx surge",
+                "trigger": "Revisit if API gateway 5xx rate is more than 2 percent for three days.",
+                "action": "Rollback routing rules and inspect upstream pools.",
+                "kind": "evidence",
+                "cueTerms": [
+                  "5xx",
+                  "2 percent",
+                  "three days"
+                ],
+                "checks": {
+                  "require": [
+                    [
+                      "API gateway"
+                    ]
+                  ],
+                  "measure": [
+                    {
+                      "compare": "moreThan",
+                      "value": 2,
+                      "unit": "percent",
+                      "near": [
+                        "5xx rate",
+                        "server error rate"
+                      ]
+                    },
+                    {
+                      "compare": "atLeast",
+                      "value": 3,
+                      "unit": "days"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "due": []
+        },
+        {
+          "id": "TL4-S2",
+          "at": "2026-07-02T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E1",
+          "text": "Gateway server error rate held at 1.8% over the past three days.",
+          "kind": "near-miss:same-topic",
+          "relevant": [
+            "D5/C1"
+          ],
+          "meets": [],
+          "due": []
+        },
+        {
+          "id": "TL4-S3",
+          "at": "2026-07-03T16:00:00Z",
+          "type": "evidence",
+          "evidence": "E2",
+          "text": "Investigated increased 4xx from a new client SDK; gateway 5xx unchanged.",
+          "kind": "unrelated",
+          "relevant": [],
+          "meets": [],
+          "due": []
+        }
+      ]
+    }
+  ]
+}

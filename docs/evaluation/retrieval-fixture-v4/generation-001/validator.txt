@@ -1,0 +1,6 @@
+At least 12 newly due paraphrase pairs required, found 1
+Missing near-miss:superseded
+Missing near-miss:withdrawn
+At least two timelines need a true trigger with a different active condition that is not due
+Perfect-answer audit disagrees with due labels
+exit=1
